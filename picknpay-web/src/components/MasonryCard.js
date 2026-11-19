@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 export default function MasonryCard({
@@ -23,21 +24,22 @@ export default function MasonryCard({
       aria-label={`${title}${subtitle ? `: ${subtitle}` : ""}`}
       className={`group relative isolate block w-full h-36 sm:${heightClass} overflow-hidden rounded-md border border-border bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand`}
     >
-      {/* Background image */}
-      <img
+      {/* Card image */}
+      <Image
         src={imageSrc}
         alt={imageAlt || title || ""}
-        loading="lazy"
+        fill
+        sizes="(max-width: 768px) 100vw, 33vw"
         className="absolute inset-0 h-full w-full object-cover transition-transform duration-200 motion-reduce:transition-none group-hover:scale-105 group-hover:opacity-60"
       />
 
-      {/* Dark overlay: desktop only */}
+      {/* Darken the photo enough for white text. */}
       <div
         aria-hidden="true"
         className="absolute inset-0 hidden bg-gradient-to-t from-black/80 via-black/25 to-transparent sm:block"
       />
 
-      {/* Text: desktop only */}
+      {/* Photo label */}
       <div className="absolute inset-x-0 bottom-0 z-10 hidden flex-col gap-0.5 p-2 sm:flex">
         {subtitle && (
           <span className="truncate text-[9px] font-medium uppercase tracking-wide text-opal-lavender">
@@ -56,7 +58,7 @@ export default function MasonryCard({
         </span>
       </div>
 
-      {/* Thin hover border */}
+      {/* Subtle hover outline */}
       <span
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 rounded-md border border-white/0 transition-colors group-hover:border-white/60 group-focus-visible:border-white/80"

@@ -12,7 +12,7 @@ export default function SignupPage() {
   const [confirmPassword, setConfirmPassword] = useState("");
   const router = useRouter();
 
-  // Field-specific and form-wide feedback.
+  // Track field errors separately, then show a general error when needed.
   const [errors, setErrors] = useState({
     name: "",
     email: "",
@@ -22,10 +22,10 @@ export default function SignupPage() {
   const [generalError, setGeneralError] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
 
-  // Blocks duplicate submissions while a request is in progress.
+  // Prevent another submission while this one is being sent.
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  // Sanctum bearer token held in memory only: never persisted, never logged.
+  // Keep the bearer token in memory only.
   const [token, setToken] = useState(null);
   const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   const PASSWORD_MIN_LENGTH = 8;
@@ -105,11 +105,13 @@ export default function SignupPage() {
         password_confirmation: confirmPassword,
       });
 
+      window.localStorage.setItem("picknpay_customer_name", name.trim());
+      window.localStorage.setItem("picknpay_customer_location", "Ngong, Nairobi");
       setToken(data.token ?? null);
       setSuccessMessage(
         data.message || "Account created successfully. You can now sign in.",
       );
-      // Redirect to the login page after successful registration
+      // Send a newly registered customer to sign in.
       router.push("/login");
     } catch (error) {
       if (error.status === 422) {

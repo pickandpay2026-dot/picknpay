@@ -1,40 +1,33 @@
-"use client";
-
-import { useState, useEffect } from "react";
 import Link from "next/link";
 
 const quickLinks = [
-  { label: "Home", href: "/" },
-  { label: "About PicknPay", href: "/#about" },
-  { label: "How it works", href: "/#how-it-works" },
-  { label: "Explore shops", href: "/shops" },
-  { label: "Find services", href: "/services" },
+  { label: "Home", href: "/dashboard" },
+  { label: "Marketplace", href: "/marketplace" },
+  { label: "Shops", href: "/shops" },
+  { label: "Services", href: "/services" },
+  { label: "Orders", href: "/orders" },
+  { label: "Account", href: "/profile" },
 ];
 
-const marketplaceLinks = [
-  { label: "Local merchants", href: "/shops" },
-  { label: "Local services", href: "/services" },
-  { label: "Delivery & pickup", href: "/delivery" },
+const supportLinks = [
+  { label: "Help and support", href: "/help" },
+  { label: "Terms of service", href: "/terms" },
+  { label: "Privacy policy", href: "/privacy" },
 ];
 
 const accountLinks = [
   { label: "Sign in", href: "/login" },
   { label: "Create an account", href: "/signup" },
+  { label: "Dashboard", href: "/dashboard" },
 ];
 
 export default function Footer() {
-  // `new Date()` is not stable during prerendering, so the year is computed
-  // on the client. The rendered output is identical after hydration.
-  const [year, setYear] = useState("");
-
-  useEffect(() => {
-    setYear(new Date().getFullYear().toString());
-  }, []);
+  const year = "2026";
 
   return (
     <footer className="border-t border-border bg-surface px-4 py-8 sm:px-6 sm:py-10">
       <div className="mx-auto max-w-6xl">
-        {/* Brand and introduction */}
+        {/* Brand and links */}
         <div className="grid grid-cols-2 gap-7 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           <div className="col-span-2 lg:col-span-1">
             <Link href="/" className="text-xl font-bold text-brand">
@@ -42,8 +35,8 @@ export default function Footer() {
             </Link>
 
             <p className="mt-3 max-w-xs text-sm leading-6 text-muted">
-              Your local world, all in one place. Discover nearby merchants,
-              everyday essential delivered, and local service providers.
+              Shop from nearby merchants, get everyday essentials, and find
+              local service providers.
             </p>
           </div>
 
@@ -65,12 +58,12 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Marketplace links */}
+          {/* Support */}
           <div>
-            <h3 className="text-sm font-bold text-ink">Marketplace</h3>
+            <h3 className="text-sm font-bold text-ink">Support</h3>
 
             <ul className="mt-3 space-y-2">
-              {marketplaceLinks.map((link) => (
+              {supportLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
@@ -83,7 +76,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Account and support */}
+          {/* Account and contact */}
           <div>
             <h3 className="text-sm font-bold text-ink">Your account</h3>
 
@@ -103,16 +96,14 @@ export default function Footer() {
             <h3 className="mt-5 text-sm font-bold text-ink">Need help?</h3>
 
             <p className="mt-2 text-sm text-muted">
-              Email:pickandpay2026@gmail.com
+              Email: support@picknpay.co.ke
               <br />
-              Telephone:0119801199
-              <br />
-              Whatsapp No. :+254727555076
+              Telephone: +254 727 555 076
             </p>
           </div>
         </div>
 
-        {/* Bottom bar */}
+        {/* Small print */}
         <div className="mt-8 flex flex-col gap-3 border-t border-border pt-5 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>© {year} PicknPay. All rights reserved.</p>
 

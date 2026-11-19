@@ -7,27 +7,27 @@ import { useRouter } from "next/navigation";
 
 export default function LoginPage() {
   const router = useRouter();
-  // Store the values entered by the user.
+  // Keep the form values in state while the user types.
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  // Control password visibility and form feedback.
+  // Password visibility and form messages.
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   async function handleSubmit(event) {
-    // Stop the browser from reloading the page.
+    // Handle the form here instead of sending a page reload.
     event.preventDefault();
 
-    // Clear feedback from any previous attempt.
+    // Clear the previous attempt before checking the fields.
     setError("");
     setMessage("");
 
     const cleanEmail = email.trim();
 
-    // Basic frontend validation.
+    // Check the obvious input problems first.
     if (!cleanEmail || !password) {
       setError("Enter both your email and password.");
       return;
@@ -47,6 +47,11 @@ export default function LoginPage() {
 
     try {
       const data = await authApi.login({ email: cleanEmail, password });
+      const customerName =
+        data?.user?.name || cleanEmail.split("@")[0] || "Ryt";
+
+      window.localStorage.setItem("picknpay_customer_name", customerName);
+      window.localStorage.setItem("picknpay_customer_location", "Ngong, Nairobi");
       setMessage(data.message || "Login successful. Redirecting...");
 
       router.push("/dashboard");
@@ -165,7 +170,7 @@ export default function LoginPage() {
             </Link>
           </div>
 
-          {/* Accessible feedback for validation and submission */}
+          {/* Inline form feedback */}
           {error && (
             <p
               role="alert"

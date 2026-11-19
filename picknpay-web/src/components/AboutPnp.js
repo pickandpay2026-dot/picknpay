@@ -4,19 +4,19 @@ export default function AboutPnp() {
       number: "01",
       title: "Shop local",
       description:
-        "Picknpay connects you with nearby shops and local merchants.",
+        "Shop with nearby merchants and find the essentials you need.",
     },
     {
       number: "02",
       title: "Find services",
       description:
-        "Picknpay enables you to get help from the comfort of your home with just a click.",
+        "Book local help for repairs, cleaning, beauty, and daily tasks.",
     },
     {
       number: "03",
       title: "Choose convenience",
       description:
-        "Picknpay makes it easy to choose convenient delivery or pickup options when shopping locally.",
+        "Choose delivery or pickup when it is offered by a local business.",
     },
   ];
 
@@ -26,25 +26,24 @@ export default function AboutPnp() {
       className="border-t border-border bg-pearl px-3 py-8 sm:px-6 sm:py-12"
     >
       <div className="mx-auto max-w-6xl">
-        {/* Section introduction */}
+        {/* Intro */}
         <div className="max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-wider text-brand sm:text-sm">
             About PicknPay
           </p>
 
           <h2 className="mt-2 text-2xl font-bold tracking-tight text-ink sm:text-4xl">
-            Your local world, all in one place.
+            Local finds, everyday needs, in one place.
           </h2>
 
           <p className="mt-3 text-sm leading-6 text-muted sm:text-base sm:leading-7">
-            PicknPay connects customers with nearby merchants and service
-            providers, making it easier to discover everyday essentials, explore
-            local options, and arrange convenient delivery or pickup where
-            available.
+            PicknPay brings nearby merchants and service providers together.
+            Browse local options, order everyday items, and arrange delivery
+            or pickup with the businesses that offer it.
           </p>
         </div>
 
-        {/* The three pillars */}
+        {/* Three reasons to use PicknPay */}
         <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
           {pillars.map((pillar) => (
             <article

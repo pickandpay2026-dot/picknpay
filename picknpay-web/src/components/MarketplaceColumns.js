@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 
-// Controls the shape of each masonry tile.
+// Card proportions are kept in one place for easy swapping.
 const SHAPE = {
   tall: "aspect-[4/5]",
   square: "aspect-square",
@@ -13,7 +13,7 @@ const SHAPE = {
   tiny: "aspect-[3/2]",
 };
 
-// Replace placeholder image paths with files that exist in /public/images.
+
 const COLUMNS = [
   {
     title: "Local Services",
@@ -141,7 +141,7 @@ export default function MarketplaceColumns() {
   const [active, setActive] = useState(0);
   const [filters, setFilters] = useState({});
 
-  // Identify the card closest to the left edge while swiping on mobile.
+  // Update the category indicator after a mobile swipe.
   function handleScroll() {
     const track = trackRef.current;
     if (!track) return;
@@ -161,7 +161,7 @@ export default function MarketplaceColumns() {
     setActive(nearestIndex);
   }
 
-  // Move to the selected marketplace category.
+  // Scroll to the tapped category on mobile.
   function goTo(index) {
     const track = trackRef.current;
     const card = track?.children[index];
@@ -182,7 +182,7 @@ export default function MarketplaceColumns() {
       aria-labelledby="marketplace-showcase-title"
       className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 lg:px-8"
     >
-      {/* Section introduction uses PicknPay's existing theme tokens. */}
+      {/* Intro */}
       <p className="text-xs font-bold uppercase tracking-[0.18em] text-aqua">
         One local marketplace
       </p>
@@ -209,7 +209,7 @@ export default function MarketplaceColumns() {
             type="button"
             aria-current={active === index ? "true" : undefined}
             onClick={() => goTo(index)}
-            className={`shrink-0 rounded-2×1 border px-2 py-1.5 text-xs font-semibold transition ${active === index ? "border-brand bg-brand/20 text-ink" : "border-border bg-surface/70 text-muted"}`}
+            className={`shrink-0 rounded-2xl border px-2 py-1.5 text-xs font-semibold transition ${active === index ? "border-brand bg-brand/20 text-ink" : "border-border bg-surface/70 text-muted"}`}
           >
             {column.title === "Local Services"
               ? "Services"
@@ -220,16 +220,16 @@ export default function MarketplaceColumns() {
         ))}
       </nav>
 
-      {/* Mobile: snap between peekaboo columns; each column scrolls independently. */}
+      {/* On mobile, each column peeks from the next one. */}
       <div
         ref={trackRef}
         onScroll={handleScroll}
-        className="mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:grid md:grid-cols-3 md:gap-4 md:overflow-visible"
+        className="mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:grid md:grid-cols-3 md:gap-5 md:overflow-visible"
       >
         {COLUMNS.map((column) => (
           <article
             key={column.title}
-            className="glass-panel flex h-[min(38rem,72vh)] min-h-[28rem] w-[88%] shrink-0 snap-center flex-col rounded-1xl.5 border border-border p-3 sm:p-4 md:h-[38rem] md:min-h-0 md:w-auto md:shrink md:snap-none"
+            className="glass-panel flex h-[min(38rem,72vh)] min-h-[28rem] w-[88%] shrink-0 snap-center flex-col rounded-2xl border border-border p-4 sm:p-5 md:h-[38rem] md:min-h-0 md:w-auto md:shrink md:snap-none"
           >
             <header className="mb-4 flex items-start justify-between gap-2">
               <div className="min-w-0">
@@ -249,7 +249,7 @@ export default function MarketplaceColumns() {
               </Link>
             </header>
 
-            {/* The card stays fixed while its masonry content scrolls. */}
+            {/* Filters stay visible while the cards scroll. */}
             <div
               className="mb-3 flex shrink-0 flex-wrap gap-1.5"
               aria-label={`${column.title} filters`}
@@ -278,9 +278,9 @@ export default function MarketplaceColumns() {
             <div
               tabIndex={0}
               aria-label={`${column.title} categories`}
-              className="min-h-0 flex-1 snap-y snap-mandatory overflow-y-auto overscroll-contain pr-1 [scrollbar-width:thin] [scrollbar-color:var(--pnp-border)_transparent]"
+              className="min-h-0 flex-1 snap-y snap-mandatory overflow-y-auto overscroll-contain pr-1.5 [scrollbar-width:thin] [scrollbar-color:var(--pnp-border)_transparent]"
             >
-              <div className="columns-2 gap-2 pb-3 sm:gap-3">
+              <div className="columns-2 gap-3 pb-4 sm:gap-4">
                 {column.tiles
                   .filter(
                     (tile) =>
@@ -291,7 +291,7 @@ export default function MarketplaceColumns() {
                     <Link
                       key={tile.title}
                       href={column.href}
-                      className="group mb-2 block snap-start break-inside-avoid overflow-hidden rounded-xl border border-white/10 bg-surface sm:mb-3"
+                      className="group mb-3 block snap-start break-inside-avoid overflow-hidden rounded-2xl border border-white/10 bg-surface/90 shadow-sm transition-shadow hover:shadow-md sm:mb-4"
                     >
                       <div className={`relative w-full ${SHAPE[tile.shape]}`}>
                         <Image
@@ -302,11 +302,11 @@ export default function MarketplaceColumns() {
                           className="object-cover opacity-85 transition duration-300 group-hover:scale-105 group-hover:opacity-100"
                         />
                       </div>
-                      <div className="p-2">
+                      <div className="p-2.5 sm:p-3">
                         <p className="text-[9px] font-semibold uppercase leading-4 tracking-wide text-aqua sm:text-[10px]">
                           {tile.tag}
                         </p>
-                        <p className="mt-0.5 text-xs font-bold leading-4 text-ink">
+                        <p className="mt-1 text-xs font-bold leading-4 text-ink sm:text-sm sm:leading-5">
                           {tile.title}
                         </p>
                       </div>
@@ -318,7 +318,7 @@ export default function MarketplaceColumns() {
         ))}
       </div>
 
-      {/* Dots provide a second way to move between columns. */}
+      {/* Category dots */}
       <div
         className="mt-3 flex justify-center gap-2 md:hidden"
         aria-label="Marketplace category navigation"

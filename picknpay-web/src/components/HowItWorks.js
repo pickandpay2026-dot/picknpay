@@ -6,19 +6,19 @@ export default function HowItWorks() {
       number: "01",
       title: "Discover local options",
       description:
-        "Explore nearby shops, everyday products, and local service providers in one marketplace.",
+        "Browse nearby shops, everyday products, and people offering local services.",
     },
     {
       number: "02",
       title: "Choose what suits you",
       description:
-        "Compare available options and choose what fits your needs and whatever you can offer.",
+        "Compare the options available and choose what works for you.",
     },
     {
       number: "03",
       title: "Arrange your next step",
       description:
-        "Purchase or sell goods, contact or become a service provider through available features, or select delivery or pickup where offered or even become one of our delivery partners.",
+        "Place an order, contact a provider, or sign up as a merchant or delivery partner.",
     },
   ];
 
@@ -28,7 +28,7 @@ export default function HowItWorks() {
       className="border-t border-border bg-surface px-3 py-8 sm:px-6 sm:py-12"
     >
       <div className="mx-auto max-w-6xl">
-        {/* Section introduction */}
+        {/* Intro */}
         <div className="max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-wider text-brand sm:text-sm">
             Simple by design
@@ -44,7 +44,7 @@ export default function HowItWorks() {
           </p>
         </div>
 
-        {/* Three steps */}
+        {/* Steps */}
         <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
           {steps.map((step) => (
             <article
@@ -66,7 +66,7 @@ export default function HowItWorks() {
           ))}
         </div>
 
-        {/* Optional action to begin */}
+        {/* Start link */}
         <div className="mt-6">
           <Link
             href="/signup"

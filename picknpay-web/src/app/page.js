@@ -6,24 +6,22 @@ import MarketplaceColumns from "../components/MarketplaceColumns";
 import AboutPnp from "../components/AboutPnp";
 import HowItWorks from "../components/HowItWorks";
 import FinalCTA from "../components/FinalCTA";
-import Footer from "../components/Footer";
 
 export default function Home() {
   return (
     <>
-      <header>
+      <header className="relative z-50">
         <WelcomeAnnouncement />
         <Navbar />
         <MarketplaceTicker />
       </header>
 
-      <main>
+      <main className="flex-1">
         <Hero />
         <MarketplaceColumns />
         <AboutPnp />
         <HowItWorks />
         <FinalCTA />
-        <Footer />
       </main>
     </>
   );
