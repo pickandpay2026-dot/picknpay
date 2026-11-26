@@ -4,7 +4,7 @@ const API_BASE_URL =
     : "http://127.0.0.1:8000";
 
 export async function apiRequest(path, options = {}) {
-  const { method = "GET", body, headers = {}, query = {} } = options;
+  const { method = "GET", body, headers = {}, query = {}, token } = options;
 
   const params = new URLSearchParams(query);
   const url = new URL(`${API_BASE_URL}${path}`);
@@ -18,6 +18,7 @@ export async function apiRequest(path, options = {}) {
     headers: {
       "Content-Type": "application/json",
       Accept: "application/json",
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...headers,
     },
     body: body !== undefined ? JSON.stringify(body) : undefined,
@@ -47,6 +48,30 @@ export const http = {
   put: (path, body, options) =>
     apiRequest(path, { ...options, method: "PUT", body }),
   del: (path, options) => apiRequest(path, { ...options, method: "DELETE" }),
+};
+
+export const authApi = {
+  register(userData) {
+    return http.post("/api/register", userData);
+  },
+  login(credentials) {
+    return http.post("/api/login", credentials);
+  },
+  me(token) {
+    return http.get("/api/user", { token });
+  },
+  logout(token) {
+    return http.post("/api/logout", undefined, { token });
+  },
+  forgotPassword(email) {
+    return http.post("/api/forgot-password", { email });
+  },
+  resetPassword(payload) {
+    return http.post("/api/reset-password", payload);
+  },
+  sendVerification(token) {
+    return http.post("/api/email/verification-notification", undefined, { token });
+  },
 };
 
 export default http;

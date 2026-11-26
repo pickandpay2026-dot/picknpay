@@ -29,6 +29,7 @@ class RegistrationTest extends TestCase
 
         $this->assertDatabaseHas('users', [
             'email' => 'jane@example.com',
+            'role' => 'customer',
         ]);
 
         $user = User::where('email', 'jane@example.com')->first();

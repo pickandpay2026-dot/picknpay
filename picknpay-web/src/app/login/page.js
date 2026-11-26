@@ -4,9 +4,11 @@ import { useState } from "react";
 import Link from "next/link";
 import { authApi } from "@/lib/api";
 import { useRouter } from "next/navigation";
+import { useAuth } from "@/lib/AuthContext";
 
 export default function LoginPage() {
   const router = useRouter();
+  const { persistSession } = useAuth();
   // Keep the form values in state while the user types.
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -47,6 +49,7 @@ export default function LoginPage() {
 
     try {
       const data = await authApi.login({ email: cleanEmail, password });
+      persistSession(data);
       const customerName =
         data?.user?.name || cleanEmail.split("@")[0] || "Ryt";
 
