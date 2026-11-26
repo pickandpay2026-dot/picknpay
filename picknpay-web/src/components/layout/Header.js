@@ -4,8 +4,12 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Bell, Menu, UserRound, X } from "lucide-react";
 import Sidebar from "@/components/layout/Sidebar";
+import { useRouter } from "next/navigation";
+import { useAuth } from "@/lib/AuthContext";
 
 export default function Header() {
+  const router = useRouter();
+  const { logout } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef(null);
   const closeButtonRef = useRef(null);
@@ -14,6 +18,11 @@ export default function Header() {
 
   function closeMenu() {
     setMenuOpen(false);
+  }
+
+  async function handleLogout() {
+    await logout();
+    router.replace("/login");
   }
 
   useEffect(() => {
@@ -93,6 +102,13 @@ export default function Header() {
             <UserRound size={16} aria-hidden="true" />
             <span className="hidden sm:inline">Profile</span>
           </Link>
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="inline-flex h-10 items-center rounded-xl border border-white/10 bg-white/[0.03] px-3 text-sm text-muted transition hover:bg-white/[0.08] hover:text-ink"
+          >
+            Logout
+          </button>
         </div>
       </div>
       <div

@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { authApi } from "@/lib/api";
 import { useRouter } from "next/navigation";
+import { useAuth } from "@/lib/AuthContext";
 
 export default function SignupPage() {
   const [name, setName] = useState("");
@@ -11,6 +12,7 @@ export default function SignupPage() {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const router = useRouter();
+  const { persistSession } = useAuth();
 
   // Track field errors separately, then show a general error when needed.
   const [errors, setErrors] = useState({
@@ -25,8 +27,6 @@ export default function SignupPage() {
   // Prevent another submission while this one is being sent.
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  // Keep the bearer token in memory only.
-  const [token, setToken] = useState(null);
   const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   const PASSWORD_MIN_LENGTH = 8;
 
@@ -107,12 +107,11 @@ export default function SignupPage() {
 
       window.localStorage.setItem("picknpay_customer_name", name.trim());
       window.localStorage.setItem("picknpay_customer_location", "Ngong, Nairobi");
-      setToken(data.token ?? null);
+      persistSession(data);
       setSuccessMessage(
         data.message || "Account created successfully. You can now sign in.",
       );
-      // Send a newly registered customer to sign in.
-      router.push("/login");
+      router.push("/dashboard");
     } catch (error) {
       if (error.status === 422) {
         const backendErrors = error.data?.errors ?? {};

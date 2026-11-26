@@ -29,7 +29,7 @@ By the end of this chapter you will be able to:
 - You have the proposed folder layout in your head:
 
 ```
-D:\picknpay\picknpay-web
+C:\picknpay\picknpay-web
 ├─ app\            ← Next.js App Router lives here
 ├─ components\
 ├─ public\
@@ -614,7 +614,7 @@ By the end of this chapter you will be able to:
 - Chapter 1 complete: you know the dashboard is a hub and every other page is a destination.
 - You can read JSX at the level of Chapter 5 §9.
 
-You do **not** need to write a real authentication system in this chapter. We are designing the *shape* of the routes and naming where protection *will* live. The actual implementation of auth is out of scope for this book and depends on your Laravel/Sanctum backend, which must be verified in `D:\picknpay\picknpay-api` before any client-side code assumes its shape.
+You do **not** need to write a real authentication system in this chapter. We are designing the *shape* of the routes and naming where protection *will* live. The actual implementation of auth is out of scope for this book and depends on your Laravel/Sanctum backend, which must be verified in `C:\picknpay\picknpay-api` before any client-side code assumes its shape.
 
 ---
 
@@ -665,7 +665,7 @@ All three are *conceptual* here; the implementation depends on your Sanctum setu
 2. **Layout-level checks.** A `layout.js` at the top of an authenticated branch (e.g. `app/dashboard/layout.js`) can read the session and, if absent, call `redirect("/login")`. Protects everything nested under it. Requires the layout to be a Server Component or to use a server-side helper.
 3. **Per-page server checks.** Each `page.js` checks its own access. Highest granularity, highest duplication. Use as a backstop, not the primary layer.
 
-**Do not assume the mechanism is implemented.** The book names where protection *belongs*; whether it exists is for you to verify against `D:\picknpay\picknpay-api` and your existing auth state.
+**Do not assume the mechanism is implemented.** The book names where protection *belongs*; whether it exists is for you to verify against `C:\picknpay\picknpay-api` and your existing auth state.
 
 #### 5.3 Route creation, in one sentence each
 
@@ -934,7 +934,7 @@ export default function ProductDetailPage({ params }) {
 2. **Protecting *some* authenticated routes and forgetting others.** The `(customer)/layout.js` guard exists so you protect the branch once. Per-page guards drift out of sync.
 3. **Forgetting to redirect logged-in users away from `/login` and `/register`.** A logged-in user who bookmarks `/login` should not see a login form.
 4. **Forgetting the `next` redirect after login.** Without `/login?next=/orders/9`, a deep-linked unauthenticated customer loses their original destination.
-5. **Inventing backend endpoints.** `/api/products` etc. are hypothetical. Confirm they exist in `D:\picknpay\picknpay-api` before wiring `fetch` against them. Assume nothing.
+5. **Inventing backend endpoints.** `/api/products` etc. are hypothetical. Confirm they exist in `C:\picknpay\picknpay-api` before wiring `fetch` against them. Assume nothing.
 6. **Creating a "catch-all" route (`[...slug]`) "just in case."** You have a fixed route table; catch-alls hide typos instead of exposing them.
 7. **Putting `page.js` and `route.js` in the same folder.** They collide. `route.js` creates API endpoints and belongs in Laravel anyway.
 8. **Adding the merchant/ops console to the customer app "to save time."** Merchant and ops consoles are a separate application with their own auth and URL space. Do not conflate them.
@@ -1162,7 +1162,7 @@ app/page.js                            →   /
 7. Why is `route.js` not used in this customer frontend?
 8. What is a "catch-all" route, and why do we avoid it here?
 9. Where does a dynamic detail route get its `id` value from?
-10. Why must every proposed backend endpoint be verified against `D:\picknpay\picknpay-api` before use?
+10. Why must every proposed backend endpoint be verified against `C:\picknpay\picknpay-api` before use?
 
 ---
 
@@ -3046,7 +3046,7 @@ ProductsPage re-renders
 Build the dashboard incrementally in 14 stages. Each stage: objective, concepts, files, why, example, exercise, expected behaviour, test, mistakes, checkpoint.
 
 ### 2. Prerequisites
-Chapters 1–22. You should have a Next.js App Router project at `D:\picknpay\picknpay-web` and Tailwind configured.
+Chapters 1–22. You should have a Next.js App Router project at `C:\picknpay\picknpay-web` and Tailwind configured.
 
 ### 3. Core Concept
 The dashboard is the composite of Ch. 3 sections wired through Ch. 5–22 patterns. Build in *stages*; each stage ends in something visible and testable.
@@ -3461,7 +3461,7 @@ Marking rubric (100):
 
 # Closing note
 
-This textbook teaches patterns, not your codebase. Every path, endpoint, and component is a **proposal**. Before wiring anything into `D:\picknpay\picknpay-web`, verify it against:
+This textbook teaches patterns, not your codebase. Every path, endpoint, and component is a **proposal**. Before wiring anything into `C:\picknpay\picknpay-web`, verify it against:
 
 - `picknpay-web/app/` — what routes exist.
 - `picknpay-web/components/` — what already exists to reuse.
