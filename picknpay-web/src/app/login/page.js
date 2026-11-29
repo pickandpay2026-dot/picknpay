@@ -1,14 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { authApi } from "@/lib/api";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/AuthContext";
 
 export default function LoginPage() {
   const router = useRouter();
-  const { persistSession } = useAuth();
+  const { login, isAuthenticated, isAdministrator, isLoading } = useAuth();
   // Keep the form values in state while the user types.
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -18,6 +17,12 @@ export default function LoginPage() {
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  useEffect(() => {
+    if (!isLoading && isAuthenticated) {
+      router.replace(isAdministrator ? "/admin/dashboard" : "/dashboard");
+    }
+  }, [isAuthenticated, isAdministrator, isLoading, router]);
 
   async function handleSubmit(event) {
     // Handle the form here instead of sending a page reload.
@@ -48,8 +53,7 @@ export default function LoginPage() {
     setIsSubmitting(true);
 
     try {
-      const data = await authApi.login({ email: cleanEmail, password });
-      persistSession(data);
+      const data = await login({ email: cleanEmail, password });
       const customerName =
         data?.user?.name || cleanEmail.split("@")[0] || "Ryt";
 
@@ -57,7 +61,7 @@ export default function LoginPage() {
       window.localStorage.setItem("picknpay_customer_location", "Ngong, Nairobi");
       setMessage(data.message || "Login successful. Redirecting...");
 
-      router.push("/dashboard");
+      router.push(data?.user?.role === "administrator" ? "/admin/dashboard" : "/dashboard");
     } catch (error) {
       if (error.status === 422 || error.status === 401) {
         setError(error.data.message || "Invalid email or password.");

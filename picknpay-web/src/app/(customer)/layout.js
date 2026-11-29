@@ -7,13 +7,20 @@ import Header from "@/components/layout/Header";
 
 export default function CustomerLayout({ children }) {
   const router = useRouter();
-  const { isAuthenticated, isLoading } = useAuth();
+  const { isAuthenticated, isCustomer, isAdministrator, isLoading } = useAuth();
 
   useEffect(() => {
-    if (!isLoading && !isAuthenticated) {
+    if (isLoading) return;
+
+    if (!isAuthenticated) {
       router.replace("/login");
+      return;
     }
-  }, [isAuthenticated, isLoading, router]);
+
+    if (!isCustomer) {
+      router.replace(isAdministrator ? "/admin/dashboard" : "/login");
+    }
+  }, [isAuthenticated, isCustomer, isAdministrator, isLoading, router]);
 
   if (isLoading) {
     return (
@@ -23,7 +30,7 @@ export default function CustomerLayout({ children }) {
     );
   }
 
-  if (!isAuthenticated) {
+  if (!isAuthenticated || !isCustomer) {
     return null;
   }
 

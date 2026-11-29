@@ -5,11 +5,39 @@ import { authApi } from "@/lib/api";
 
 const AuthContext = createContext(null);
 const TOKEN_KEY = "picknpay_auth_token";
+const SUPPORTED_ROLES = new Set(["customer", "administrator"]);
+
+function hasSupportedRole(user) {
+  return Boolean(user?.role && SUPPORTED_ROLES.has(user.role));
+}
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [token, setToken] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
+
+  const clearSession = useCallback(() => {
+    window.localStorage.removeItem(TOKEN_KEY);
+    window.localStorage.removeItem("picknpay_customer_name");
+    window.localStorage.removeItem("picknpay_customer_location");
+    setToken(null);
+    setUser(null);
+  }, []);
+
+  const persistSession = useCallback((data) => {
+    if (!data?.token || !data?.user) {
+      throw new Error("Authentication response is incomplete.");
+    }
+
+    if (!hasSupportedRole(data.user)) {
+      clearSession();
+      throw new Error("The account has an invalid role.");
+    }
+
+    window.localStorage.setItem(TOKEN_KEY, data.token);
+    setToken(data.token);
+    setUser(data.user);
+  }, [clearSession]);
 
   useEffect(() => {
     const storedToken = window.localStorage.getItem(TOKEN_KEY);
@@ -21,24 +49,52 @@ export function AuthProvider({ children }) {
     window.queueMicrotask(() => setToken(storedToken));
     authApi
       .me(storedToken)
-      .then((data) => setUser(data.user))
+      .then((data) => {
+        if (!hasSupportedRole(data.user)) {
+          clearSession();
+          return;
+        }
+
+        setUser(data.user);
+      })
       .catch(() => {
-        window.localStorage.removeItem(TOKEN_KEY);
-        setToken(null);
-        setUser(null);
+        clearSession();
       })
       .finally(() => setIsLoading(false));
-  }, []);
+  }, [clearSession]);
 
-  function persistSession(data) {
-    if (!data?.token || !data?.user) {
-      throw new Error("Authentication response is incomplete.");
+  const refreshUser = useCallback(async () => {
+    if (!token) {
+      clearSession();
+      return null;
     }
 
-    window.localStorage.setItem(TOKEN_KEY, data.token);
-    setToken(data.token);
-    setUser(data.user);
-  }
+    try {
+      const data = await authApi.me(token);
+      if (!hasSupportedRole(data.user)) {
+        clearSession();
+        return null;
+      }
+
+      setUser(data.user);
+      return data.user;
+    } catch {
+      clearSession();
+      return null;
+    }
+  }, [clearSession, token]);
+
+  const login = useCallback(async (credentials) => {
+    const data = await authApi.login(credentials);
+    persistSession(data);
+    return data;
+  }, [persistSession]);
+
+  const register = useCallback(async (registration) => {
+    const data = await authApi.register(registration);
+    persistSession(data);
+    return data;
+  }, [persistSession]);
 
   const logout = useCallback(async () => {
     if (token) {
@@ -49,23 +105,24 @@ export function AuthProvider({ children }) {
       }
     }
 
-    window.localStorage.removeItem(TOKEN_KEY);
-    window.localStorage.removeItem("picknpay_customer_name");
-    window.localStorage.removeItem("picknpay_customer_location");
-    setToken(null);
-    setUser(null);
-  }, [token]);
+    clearSession();
+  }, [clearSession, token]);
 
   const value = useMemo(
     () => ({
       user,
       token,
-      isAuthenticated: Boolean(token && user),
+      isAuthenticated: Boolean(token && user && hasSupportedRole(user)),
+      isCustomer: user?.role === "customer",
+      isAdministrator: user?.role === "administrator",
       isLoading,
       persistSession,
+      refreshUser,
+      login,
+      register,
       logout,
     }),
-    [user, token, isLoading, logout],
+    [user, token, isLoading, persistSession, refreshUser, login, register, logout],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 const quickLinks = [
   { label: "Home", href: "/dashboard" },
@@ -22,6 +25,12 @@ const accountLinks = [
 ];
 
 export default function Footer() {
+  const pathname = usePathname();
+
+  if (pathname === "/admin" || pathname.startsWith("/admin/")) {
+    return null;
+  }
+
   const year = "2026";
 
   return (

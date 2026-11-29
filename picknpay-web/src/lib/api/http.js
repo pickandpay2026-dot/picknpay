@@ -47,6 +47,8 @@ export const http = {
     apiRequest(path, { ...options, method: "POST", body }),
   put: (path, body, options) =>
     apiRequest(path, { ...options, method: "PUT", body }),
+  patch: (path, body, options) =>
+    apiRequest(path, { ...options, method: "PATCH", body }),
   del: (path, options) => apiRequest(path, { ...options, method: "DELETE" }),
 };
 

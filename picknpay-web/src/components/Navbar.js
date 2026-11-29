@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useAuth } from "@/lib/AuthContext";
 
 const navigation = [
   { label: "Shops", href: "/shops" },
@@ -13,9 +14,17 @@ const navigation = [
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
+  const { isAuthenticated, isAdministrator, logout } = useAuth();
+  const dashboardHref = isAdministrator ? "/admin/dashboard" : "/dashboard";
+  const dashboardLabel = isAdministrator ? "Command" : "Dashboard";
 
   const isActive = (href) =>
     pathname === href || pathname.startsWith(`${href}/`);
+
+  async function handleLogout() {
+    await logout();
+    setMenuOpen(false);
+  }
 
   return (
     <nav className="sticky top-0 z-50 w-full border-b border-white/10 bg-[#191923]/75 backdrop-blur-2xl shadow-[0_8px_32px_rgba(0,0,0,0.25)]">
@@ -65,19 +74,39 @@ export default function Navbar() {
 
         {/* Account links */}
         <div className="hidden items-center gap-3 md:flex">
-          <Link
-            href="/login"
-            className="rounded-full border border-white/15 px-5 py-2 text-sm font-semibold text-ink transition-all duration-200 hover:border-brand/60 hover:bg-white/5"
-          >
-            Sign in
-          </Link>
+          {isAuthenticated ? (
+            <>
+              <Link
+                href={dashboardHref}
+                className="rounded-full border border-white/15 px-5 py-2 text-sm font-semibold text-ink transition-all duration-200 hover:border-brand/60 hover:bg-white/5"
+              >
+                {dashboardLabel}
+              </Link>
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="rounded-full bg-gradient-to-r from-brand to-[#8060dc] px-5 py-2 text-sm font-semibold text-white shadow-[0_0_20px_rgba(155,117,255,0.2)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_0_28px_rgba(155,117,255,0.35)]"
+              >
+                Logout
+              </button>
+            </>
+          ) : (
+            <>
+              <Link
+                href="/login"
+                className="rounded-full border border-white/15 px-5 py-2 text-sm font-semibold text-ink transition-all duration-200 hover:border-brand/60 hover:bg-white/5"
+              >
+                Sign in
+              </Link>
 
-          <Link
-            href="/register"
-            className="rounded-full bg-gradient-to-r from-brand to-[#8060dc] px-5 py-2 text-sm font-semibold text-white shadow-[0_0_20px_rgba(155,117,255,0.2)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_0_28px_rgba(155,117,255,0.35)]"
-          >
-            Get started
-          </Link>
+              <Link
+                href="/register"
+                className="rounded-full bg-gradient-to-r from-brand to-[#8060dc] px-5 py-2 text-sm font-semibold text-white shadow-[0_0_20px_rgba(155,117,255,0.2)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_0_28px_rgba(155,117,255,0.35)]"
+              >
+                Get started
+              </Link>
+            </>
+          )}
         </div>
 
         {/* Menu control */}
@@ -148,21 +177,43 @@ export default function Navbar() {
               })}
 
               <div className="mt-3 grid grid-cols-2 gap-3 border-t border-white/10 pt-4">
-                <Link
-                  href="/login"
-                  onClick={() => setMenuOpen(false)}
-                  className="rounded-xl border border-white/15 px-4 py-3 text-center text-sm font-semibold text-ink transition-colors hover:bg-white/5"
-                >
-                  Sign in
-                </Link>
+                {isAuthenticated ? (
+                  <>
+                    <Link
+                      href={dashboardHref}
+                      onClick={() => setMenuOpen(false)}
+                      className="rounded-xl border border-white/15 px-4 py-3 text-center text-sm font-semibold text-ink transition-colors hover:bg-white/5"
+                    >
+                      {dashboardLabel}
+                    </Link>
 
-                <Link
-                  href="/register"
-                  onClick={() => setMenuOpen(false)}
-                  className="rounded-xl bg-gradient-to-r from-brand to-[#8060dc] px-4 py-3 text-center text-sm font-semibold text-white transition-opacity hover:opacity-90"
-                >
-                  Get started
-                </Link>
+                    <button
+                      type="button"
+                      onClick={handleLogout}
+                      className="rounded-xl bg-gradient-to-r from-brand to-[#8060dc] px-4 py-3 text-center text-sm font-semibold text-white transition-opacity hover:opacity-90"
+                    >
+                      Logout
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <Link
+                      href="/login"
+                      onClick={() => setMenuOpen(false)}
+                      className="rounded-xl border border-white/15 px-4 py-3 text-center text-sm font-semibold text-ink transition-colors hover:bg-white/5"
+                    >
+                      Sign in
+                    </Link>
+
+                    <Link
+                      href="/register"
+                      onClick={() => setMenuOpen(false)}
+                      className="rounded-xl bg-gradient-to-r from-brand to-[#8060dc] px-4 py-3 text-center text-sm font-semibold text-white transition-opacity hover:opacity-90"
+                    >
+                      Get started
+                    </Link>
+                  </>
+                )}
               </div>
             </div>
           </div>
