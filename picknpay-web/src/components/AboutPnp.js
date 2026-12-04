@@ -23,7 +23,7 @@ export default function AboutPnp() {
   return (
     <section
       id="about"
-      className="border-t border-border bg-pearl px-3 py-8 sm:px-6 sm:py-12"
+      className="border-t border-border bg-pearl/85 px-3 py-8 backdrop-blur-sm sm:px-6 sm:py-12"
     >
       <div className="mx-auto max-w-6xl">
         {/* Intro */}

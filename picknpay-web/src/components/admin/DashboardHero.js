@@ -28,8 +28,8 @@ export default function DashboardHero() {
             <span className="text-aqua">one clear view.</span>
           </h2>
           <p className="mt-5 max-w-xl text-sm leading-7 text-muted">
-            Your protected administrator workspace is active. Live marketplace
-            intelligence will appear here when reporting endpoints are available.
+            Customer registration metrics and business oversight are available.
+            Order and review reporting will follow when those modules are implemented.
           </p>
         </div>
 

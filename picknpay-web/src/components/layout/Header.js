@@ -6,6 +6,7 @@ import { Bell, Menu, UserRound, X } from "lucide-react";
 import Sidebar from "@/components/layout/Sidebar";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/AuthContext";
+import { ThemeToggle } from "@/lib/ThemeContext";
 
 export default function Header() {
   const router = useRouter();
@@ -65,7 +66,7 @@ export default function Header() {
   }, [menuOpen]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#14141c] shadow-[0_8px_24px_rgba(0,0,0,0.12)]">
+    <header className="sticky top-0 z-50 border-b border-border bg-surface/90 backdrop-blur-xl shadow-[0_8px_24px_rgba(0,0,0,0.10)]">
       <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-4 px-3 py-3 sm:px-5 lg:px-8">
         <div className="flex items-center gap-3">
           <button
@@ -86,6 +87,7 @@ export default function Header() {
         </div>
 
         <div className="flex items-center gap-2">
+          <ThemeToggle />
           <Link
             href="/notifications"
             aria-label="Notifications"
@@ -112,7 +114,7 @@ export default function Header() {
         </div>
       </div>
       <div
-        className={`fixed inset-0 z-[60] ${
+        className={`fixed inset-0 z-[60] h-dvh w-full ${
           menuOpen ? "visible" : "invisible"
         }`}
         aria-hidden={!menuOpen}
@@ -133,7 +135,7 @@ export default function Header() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="customer-navigation-title"
-          className={`glass-panel absolute inset-y-0 left-0 flex w-[min(88vw,360px)] flex-col border-y-0 border-l-0 rounded-none p-4 shadow-2xl transition-transform duration-300 ${
+          className={`glass-panel absolute inset-y-0 left-0 flex h-dvh w-[min(88vw,360px)] flex-col border-y-0 border-l-0 rounded-none p-4 shadow-2xl transition-transform duration-300 ${
             menuOpen ? "translate-x-0" : "-translate-x-full"
           }`}
         >

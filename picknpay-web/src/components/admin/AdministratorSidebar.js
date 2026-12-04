@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
   BarChart3,
   ChevronLeft,
@@ -22,9 +22,11 @@ import { useAuth } from "@/lib/AuthContext";
 const navigation = [
   { href: "/admin/dashboard", label: "Overview", icon: LayoutDashboard },
   { href: "/admin/customers", label: "Customers", icon: Users },
-  { href: "/admin/merchants", label: "Merchants", icon: Store },
-  { href: "/admin/products", label: "Products", icon: Package },
-  { href: "/admin/services", label: "Services", icon: Wrench },
+  { href: "/admin/business?tab=merchants", label: "Merchants", icon: Store },
+  { href: "/admin/business?tab=providers", label: "Providers", icon: Wrench },
+  { href: "/admin/business?tab=shops", label: "Shops", icon: ShoppingBag },
+  { href: "/admin/business?tab=products", label: "Products", icon: Package },
+  { href: "/admin/business?tab=services", label: "Services", icon: Wrench },
   { href: "/admin/orders", label: "Orders", icon: ShoppingBag },
   { href: "/admin/reviews", label: "Reviews", icon: Star },
   { href: "/admin/reports", label: "Reports", icon: BarChart3 },
@@ -38,6 +40,8 @@ export default function AdministratorSidebar({
   onToggle,
 }) {
   const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const businessTab = searchParams.get("tab");
   const router = useRouter();
   const { user, logout } = useAuth();
 
@@ -48,7 +52,7 @@ export default function AdministratorSidebar({
 
   const renderSidebar = (isCollapsed) => (
     <aside
-      className={`relative flex h-full flex-col border-r border-white/[0.08] bg-[#171720]/95 backdrop-blur-2xl ${
+      className={`relative flex h-full flex-col border-r border-border bg-surface/95 backdrop-blur-2xl ${
         isCollapsed ? "w-[84px]" : "w-[248px]"
       } transition-[width] duration-300`}
     >
@@ -73,8 +77,15 @@ export default function AdministratorSidebar({
       <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-5" aria-label="Administrator">
         {navigation.map((item) => {
           const Icon = item.icon;
-          const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
-          const implemented = item.href === "/admin/dashboard";
+          const itemPath = item.href.split("?")[0];
+          const itemTab = item.href.split("?tab=")[1];
+          const active = itemPath === "/admin/business"
+            ? pathname === itemPath && (itemTab === (businessTab || "merchants"))
+            : pathname === itemPath || pathname.startsWith(`${itemPath}/`);
+          const implemented =
+            item.href === "/admin/dashboard" ||
+            item.href === "/admin/customers" ||
+            item.href.startsWith("/admin/business");
 
           const content = (
             <>
@@ -161,7 +172,7 @@ export default function AdministratorSidebar({
         type="button"
         onClick={onToggle}
         aria-label={isCollapsed ? "Expand administrator navigation" : "Collapse administrator navigation"}
-        className="absolute -right-3 top-[72px] hidden h-6 w-6 items-center justify-center rounded-full border border-white/10 bg-[#252531] text-muted shadow-lg transition hover:text-ink lg:flex"
+        className="absolute -right-3 top-[72px] hidden h-6 w-6 items-center justify-center rounded-full border border-border bg-surface-raised text-muted shadow-lg transition hover:text-ink lg:flex"
       >
         {isCollapsed ? <ChevronRight size={14} /> : <ChevronLeft size={14} />}
       </button>
@@ -197,7 +208,7 @@ export default function AdministratorSidebar({
             type="button"
             onClick={onMobileClose}
             aria-label="Close administrator navigation"
-            className="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-[#252531] text-ink"
+            className="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-surface-raised text-ink"
           >
             <X size={16} />
           </button>

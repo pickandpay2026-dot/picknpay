@@ -20,11 +20,11 @@ export default function MarketplaceTicker() {
       {/* Fade the moving text at both ends */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-[#191923] to-transparent sm:w-20"
+        className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-surface to-transparent sm:w-20"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-[#191923] to-transparent sm:w-20"
+        className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-surface to-transparent sm:w-20"
       />
 
       <div className="relative flex w-max animate-ticker motion-reduce:animate-none">

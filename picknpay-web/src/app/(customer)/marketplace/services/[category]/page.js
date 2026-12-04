@@ -1,25 +1,17 @@
 import CategoryListing from "@/components/marketplace/CategoryListing";
-import { serviceCatalog } from "@/lib/mock/dashboard";
-
-export function generateStaticParams() {
-  return Object.keys(serviceCatalog).map((category) => ({ category }));
-}
 
 export default async function ServiceCategoryPage({ params }) {
   const { category } = await params;
-  const catalog = serviceCatalog[category] || {
-    title: "Category",
-    description: "Browse trusted local service providers.",
-    items: [],
-  };
+  const title = category.split("-").map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join(" ");
 
   return (
     <CategoryListing
-      title={catalog.title}
-      description={catalog.description}
-      items={catalog.items}
+      key={category}
+      title={title}
+      description={`Approved services listed in the ${title.toLowerCase()} category.`}
+      category={category}
       kind="service"
-      searchPlaceholder={`Search ${catalog.title}`}
+      searchPlaceholder={`Search ${title}`}
       breadcrumb={[
         { label: "Dashboard", href: "/dashboard" },
         { label: "Marketplace", href: "/marketplace" },

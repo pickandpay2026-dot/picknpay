@@ -27,7 +27,7 @@ export default function Navbar() {
   }
 
   return (
-    <nav className="sticky top-0 z-50 w-full border-b border-white/10 bg-[#191923]/75 backdrop-blur-2xl shadow-[0_8px_32px_rgba(0,0,0,0.25)]">
+    <nav className="sticky top-0 z-50 w-full border-b border-border bg-surface/85 backdrop-blur-2xl shadow-[0_8px_32px_rgba(0,0,0,0.12)]">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
         {/* Wordmark */}
         <Link

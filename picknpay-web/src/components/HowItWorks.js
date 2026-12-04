@@ -25,7 +25,7 @@ export default function HowItWorks() {
   return (
     <section
       id="how-it-works"
-      className="border-t border-border bg-surface px-3 py-8 sm:px-6 sm:py-12"
+      className="border-t border-border bg-surface/75 px-3 py-8 backdrop-blur-sm sm:px-6 sm:py-12"
     >
       <div className="mx-auto max-w-6xl">
         {/* Intro */}
@@ -51,7 +51,7 @@ export default function HowItWorks() {
               key={step.number}
               className="rounded-lg border border-border p-4 sm:p-5"
             >
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-opal-lavender text-sm font-bold text-brand">
+              <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-brand/15 text-sm font-bold text-brand">
                 {step.number}
               </span>
 

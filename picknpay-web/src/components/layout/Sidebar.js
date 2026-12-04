@@ -2,6 +2,7 @@ import NavLink from "@/components/layout/NavLink";
 
 const navItems = [
   [
+    { href: "/cart", label: "Cart" },
     { href: "/dashboard", label: "Overview" },
     { href: "/marketplace", label: "Marketplace" },
     { href: "/products", label: "Products" },
@@ -11,6 +12,7 @@ const navItems = [
   [
     { href: "/budget", label: "Budget" },
     { href: "/orders", label: "Orders" },
+    { href: "/business-applications", label: "Business applications" },
     { href: "/notifications", label: "Notifications" },
     { href: "/profile", label: "Profile" },
     { href: "/settings", label: "Settings" },

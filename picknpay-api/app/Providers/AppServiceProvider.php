@@ -8,6 +8,17 @@ use Illuminate\Http\Request;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Auth\Notifications\VerifyEmail;
+use Illuminate\Support\Facades\Gate;
+use App\Models\Merchant;
+use App\Models\Product;
+use App\Models\ServiceListing;
+use App\Models\ServiceProvider as ServiceProviderModel;
+use App\Models\Shop;
+use App\Policies\MerchantPolicy;
+use App\Policies\ProductPolicy;
+use App\Policies\ServiceListingPolicy;
+use App\Policies\ServiceProviderPolicy;
+use App\Policies\ShopPolicy;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -24,6 +35,11 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        Gate::policy(Merchant::class, MerchantPolicy::class);
+        Gate::policy(ServiceProviderModel::class, ServiceProviderPolicy::class);
+        Gate::policy(Shop::class, ShopPolicy::class);
+        Gate::policy(Product::class, ProductPolicy::class);
+        Gate::policy(ServiceListing::class, ServiceListingPolicy::class);
         ResetPassword::createUrlUsing(function (object $notifiable, string $token) {
             $frontendUrl = rtrim((string) env('FRONTEND_URL', 'http://localhost:3000'), '/');
 

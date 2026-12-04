@@ -4,9 +4,15 @@ const API_BASE_URL =
     : "http://127.0.0.1:8000";
 
 export async function apiRequest(path, options = {}) {
-  const { method = "GET", body, headers = {}, query = {}, token } = options;
+  const { method = "GET", body, headers = {}, query = {}, token, signal } = options;
+  const isFormData = typeof FormData !== "undefined" && body instanceof FormData;
 
-  const params = new URLSearchParams(query);
+  const params = new URLSearchParams();
+  Object.entries(query || {}).forEach(([key, value]) => {
+    if (value !== undefined && value !== null) {
+      params.set(key, String(value));
+    }
+  });
   const url = new URL(`${API_BASE_URL}${path}`);
 
   if (params.toString()) {
@@ -15,13 +21,14 @@ export async function apiRequest(path, options = {}) {
 
   const response = await fetch(url, {
     method,
+    signal,
     headers: {
-      "Content-Type": "application/json",
+      ...(isFormData ? {} : { "Content-Type": "application/json" }),
       Accept: "application/json",
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...headers,
     },
-    body: body !== undefined ? JSON.stringify(body) : undefined,
+    body: body !== undefined ? (isFormData ? body : JSON.stringify(body)) : undefined,
   });
 
   const contentType = response.headers.get("content-type") || "";
@@ -35,6 +42,9 @@ export async function apiRequest(path, options = {}) {
     );
     error.status = response.status;
     error.data = payload;
+    if (response.status === 401 && typeof window !== "undefined") {
+      window.dispatchEvent(new CustomEvent("picknpay:unauthorized"));
+    }
     throw error;
   }
 
@@ -65,6 +75,39 @@ export const authApi = {
   logout(token) {
     return http.post("/api/logout", undefined, { token });
   },
+  getCart(token, options = {}) {
+    return http.get("/api/cart", { ...options, token });
+  },
+  addCartItem(token, payload, options = {}) {
+    return http.post("/api/cart/items", payload, { ...options, token });
+  },
+  updateCartItem(token, itemId, quantity, options = {}) {
+    return http.patch(`/api/cart/items/${itemId}`, { quantity }, { ...options, token });
+  },
+  removeCartItem(token, itemId, options = {}) {
+    return http.del(`/api/cart/items/${itemId}`, { ...options, token });
+  },
+  clearCart(token, options = {}) {
+    return http.del("/api/cart", { ...options, token });
+  },
+  checkoutCart(token, options = {}) {
+    return http.post("/api/cart/checkout", undefined, { ...options, token });
+  },
+  customerOrders(token, options = {}) {
+    return http.get("/api/orders", { ...options, token });
+  },
+  customerOrder(token, orderId, options = {}) {
+    return http.get(`/api/orders/${orderId}`, { ...options, token });
+  },
+  merchantOrders(token, options = {}) {
+    return http.get("/api/merchant/orders", { ...options, token });
+  },
+  merchantOrder(token, orderId, options = {}) {
+    return http.get(`/api/merchant/orders/${orderId}`, { ...options, token });
+  },
+  updateMerchantOrderItem(token, itemId, status, options = {}) {
+    return http.patch(`/api/merchant/order-items/${itemId}/status`, { status }, { ...options, token });
+  },
   forgotPassword(email) {
     return http.post("/api/forgot-password", { email });
   },
@@ -73,6 +116,147 @@ export const authApi = {
   },
   sendVerification(token) {
     return http.post("/api/email/verification-notification", undefined, { token });
+  },
+  adminDashboardSummary(token, days = 30, options = {}) {
+    return http.get("/api/admin/dashboard/summary", {
+      ...options,
+      token,
+      query: { days },
+    });
+  },
+  adminDashboardActivity(token, limit = 10, options = {}) {
+    return http.get("/api/admin/dashboard/activity", {
+      ...options,
+      token,
+      query: { limit },
+    });
+  },
+  adminCustomerStatistics(token, options = {}) {
+    return http.get("/api/admin/customers/statistics", { ...options, token });
+  },
+  adminCustomers(token, query = {}, options = {}) {
+    return http.get("/api/admin/customers", { ...options, token, query });
+  },
+  adminCustomer(token, customerId, options = {}) {
+    return http.get(`/api/admin/customers/${customerId}`, { ...options, token });
+  },
+  updateAdminCustomerStatus(token, customerId, status, options = {}) {
+    return http.patch(`/api/admin/customers/${customerId}/status`, { status }, { ...options, token });
+  },
+  submitMerchantApplication(token, payload, options = {}) {
+    return http.post("/api/applications/merchant", payload, { ...options, token });
+  },
+  submitServiceProviderApplication(token, payload, options = {}) {
+    return http.post("/api/applications/service-provider", payload, { ...options, token });
+  },
+  merchantDashboard(token, options = {}) {
+    return http.get("/api/merchant/dashboard", { ...options, token });
+  },
+  merchantShops(token, query = {}, options = {}) {
+    return http.get("/api/merchant/shops", { ...options, token, query });
+  },
+  merchantShop(token, shopId, options = {}) {
+    return http.get(`/api/merchant/shops/${shopId}`, { ...options, token });
+  },
+  updateMerchantShop(token, shopId, payload, options = {}) {
+    return http.patch(`/api/merchant/shops/${shopId}`, payload, { ...options, token });
+  },
+  deleteMerchantShop(token, shopId, options = {}) {
+    return http.del(`/api/merchant/shops/${shopId}`, { ...options, token });
+  },
+  createMerchantShop(token, payload, options = {}) {
+    return http.post("/api/merchant/shops", payload, { ...options, token });
+  },
+  submitMerchantShop(token, shopId, options = {}) {
+    return http.post(`/api/merchant/shops/${shopId}/submit`, undefined, { ...options, token });
+  },
+  merchantProducts(token, shopId, query = {}, options = {}) {
+    return http.get(`/api/merchant/shops/${shopId}/products`, { ...options, token, query });
+  },
+  merchantProduct(token, productId, options = {}) {
+    return http.get(`/api/merchant/products/${productId}`, { ...options, token });
+  },
+  createMerchantProduct(token, shopId, payload, options = {}) {
+    return http.post(`/api/merchant/shops/${shopId}/products`, payload, { ...options, token });
+  },
+  updateMerchantProduct(token, productId, payload, options = {}) {
+    if (typeof FormData !== "undefined" && payload instanceof FormData) {
+      payload.set("_method", "PATCH");
+      return http.post(`/api/merchant/products/${productId}`, payload, { ...options, token });
+    }
+    return http.patch(`/api/merchant/products/${productId}`, payload, { ...options, token });
+  },
+  deleteMerchantProduct(token, productId, options = {}) {
+    return http.del(`/api/merchant/products/${productId}`, { ...options, token });
+  },
+  updateMerchantProductAvailability(token, productId, isAvailable, options = {}) {
+    return http.patch(`/api/merchant/products/${productId}/availability`, { is_available: isAvailable }, { ...options, token });
+  },
+  submitMerchantProduct(token, productId, options = {}) {
+    return http.post(`/api/merchant/products/${productId}/submit`, undefined, { ...options, token });
+  },
+  serviceProviderDashboard(token, options = {}) {
+    return http.get("/api/service-provider/dashboard", { ...options, token });
+  },
+  serviceProviderListings(token, query = {}, options = {}) {
+    return http.get("/api/service-provider/services", { ...options, token, query });
+  },
+  serviceProviderListing(token, serviceId, options = {}) {
+    return http.get(`/api/service-provider/services/${serviceId}`, { ...options, token });
+  },
+  createServiceProviderListing(token, payload, options = {}) {
+    return http.post("/api/service-provider/services", payload, { ...options, token });
+  },
+  updateServiceProviderListing(token, serviceId, payload, options = {}) {
+    return http.patch(`/api/service-provider/services/${serviceId}`, payload, { ...options, token });
+  },
+  deleteServiceProviderListing(token, serviceId, options = {}) {
+    return http.del(`/api/service-provider/services/${serviceId}`, { ...options, token });
+  },
+  updateServiceProviderAvailability(token, serviceId, isAvailable, options = {}) {
+    return http.patch(`/api/service-provider/services/${serviceId}/availability`, { is_available: isAvailable }, { ...options, token });
+  },
+  submitServiceProviderListing(token, serviceId, options = {}) {
+    return http.post(`/api/service-provider/services/${serviceId}/submit`, undefined, { ...options, token });
+  },
+  marketplaceShops(query = {}, options = {}) {
+    return http.get("/api/marketplace/shops", { ...options, query });
+  },
+  marketplaceShop(shopId, options = {}) {
+    return http.get(`/api/marketplace/shops/${shopId}`, options);
+  },
+  marketplaceProducts(query = {}, options = {}) {
+    return http.get("/api/marketplace/products", { ...options, query });
+  },
+  marketplaceProduct(productId, options = {}) {
+    return http.get(`/api/marketplace/products/${productId}`, options);
+  },
+  marketplaceServices(query = {}, options = {}) {
+    return http.get("/api/marketplace/services", { ...options, query });
+  },
+  marketplaceService(serviceId, options = {}) {
+    return http.get(`/api/marketplace/services/${serviceId}`, options);
+  },
+  adminBusinessOverview(token, options = {}) {
+    return http.get("/api/admin/business/overview", { ...options, token });
+  },
+  adminMerchants(token, query = {}, options = {}) {
+    return http.get("/api/admin/merchants", { ...options, token, query });
+  },
+  adminServiceProviders(token, query = {}, options = {}) {
+    return http.get("/api/admin/service-providers", { ...options, token, query });
+  },
+  adminShops(token, query = {}, options = {}) {
+    return http.get("/api/admin/shops", { ...options, token, query });
+  },
+  adminProducts(token, query = {}, options = {}) {
+    return http.get("/api/admin/products", { ...options, token, query });
+  },
+  adminServices(token, query = {}, options = {}) {
+    return http.get("/api/admin/services", { ...options, token, query });
+  },
+  adminBusinessAction(token, resource, id, action, payload = {}, options = {}) {
+    return http.patch(`/api/admin/${resource}/${id}/${action}`, payload, { ...options, token });
   },
 };
 

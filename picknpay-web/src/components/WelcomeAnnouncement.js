@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function WelcomeAnnouncement() {
   return (
-    <div className="relative overflow-hidden border-b border-white/10 bg-[#211d30] px-4 py-2">
+    <div className="relative overflow-hidden border-b border-border bg-surface/95 px-4 py-2 backdrop-blur-xl">
       {/* Quiet accent behind the message */}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-brand/15 via-transparent to-aqua/10" />
 

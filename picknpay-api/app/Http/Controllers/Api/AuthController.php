@@ -69,6 +69,14 @@ class AuthController extends Controller
 
         $user = Auth::user();
 
+        if ($user->account_status !== 'active') {
+            Auth::logout();
+
+            return response()->json([
+                'message' => 'This account is suspended.',
+            ], 403);
+        }
+
         $token = $user->createToken('picknpay-web')->plainTextToken;
 
         return response()->json([

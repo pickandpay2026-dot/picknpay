@@ -2,6 +2,7 @@
 
 import { Bell, CalendarDays } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
+import { ThemeToggle } from "@/lib/ThemeContext";
 
 export default function AdministratorHeader() {
   const { user } = useAuth();
@@ -23,6 +24,7 @@ export default function AdministratorHeader() {
       </div>
 
       <div className="flex items-center gap-2 sm:gap-3">
+        <ThemeToggle />
         <div className="hidden items-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.035] px-3 py-2 text-xs text-muted md:flex">
           <CalendarDays size={15} aria-hidden="true" />
           <span>{dateLabel}</span>

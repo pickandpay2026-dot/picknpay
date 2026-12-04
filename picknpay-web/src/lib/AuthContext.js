@@ -5,7 +5,7 @@ import { authApi } from "@/lib/api";
 
 const AuthContext = createContext(null);
 const TOKEN_KEY = "picknpay_auth_token";
-const SUPPORTED_ROLES = new Set(["customer", "administrator"]);
+const SUPPORTED_ROLES = new Set(["customer", "administrator", "merchant", "service_provider"]);
 
 function hasSupportedRole(user) {
   return Boolean(user?.role && SUPPORTED_ROLES.has(user.role));
@@ -63,6 +63,12 @@ export function AuthProvider({ children }) {
       .finally(() => setIsLoading(false));
   }, [clearSession]);
 
+  useEffect(() => {
+    const handleUnauthorized = () => clearSession();
+    window.addEventListener("picknpay:unauthorized", handleUnauthorized);
+    return () => window.removeEventListener("picknpay:unauthorized", handleUnauthorized);
+  }, [clearSession]);
+
   const refreshUser = useCallback(async () => {
     if (!token) {
       clearSession();
@@ -115,6 +121,8 @@ export function AuthProvider({ children }) {
       isAuthenticated: Boolean(token && user && hasSupportedRole(user)),
       isCustomer: user?.role === "customer",
       isAdministrator: user?.role === "administrator",
+      isMerchant: user?.role === "merchant",
+      isServiceProvider: user?.role === "service_provider",
       isLoading,
       persistSession,
       refreshUser,

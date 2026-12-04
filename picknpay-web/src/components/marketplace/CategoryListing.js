@@ -1,262 +1,214 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
-import { Search, SlidersHorizontal, Star } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { authApi } from "@/lib/api";
 
-const defaultSortOptions = [
-  { value: "featured", label: "Featured" },
-  { value: "highest-rated", label: "Highest rated" },
-  { value: "most-reviewed", label: "Most reviewed" },
-  { value: "most-ordered", label: "Most ordered" },
-  { value: "most-visited", label: "Most visited" },
-  { value: "lowest-price", label: "Lowest price" },
-  { value: "highest-price", label: "Highest price" },
-];
+const catalogApi = {
+  merchant: authApi.marketplaceShops,
+  product: authApi.marketplaceProducts,
+  service: authApi.marketplaceServices,
+};
+
+const catalogLabels = {
+  merchant: "Shops",
+  product: "Products",
+  service: "Services",
+};
 
 export default function CategoryListing({
   title,
   description,
-  items = [],
   kind = "merchant",
+  category = "",
   searchPlaceholder = "Search listings",
   breadcrumb = [{ label: "Marketplace", href: "/marketplace" }],
 }) {
+  const [records, setRecords] = useState([]);
+  const [meta, setMeta] = useState(null);
   const [query, setQuery] = useState("");
-  const [minPrice, setMinPrice] = useState("");
-  const [maxPrice, setMaxPrice] = useState("");
-  const [minRating, setMinRating] = useState("");
-  const [sortBy, setSortBy] = useState("featured");
-  const [visibleCount, setVisibleCount] = useState(6);
+  const [searchInput, setSearchInput] = useState("");
+  const [filterCategory, setFilterCategory] = useState(category.split("-").join(" "));
+  const [categoryInput, setCategoryInput] = useState(category.split("-").join(" "));
+  const [sort, setSort] = useState("created_at");
+  const [direction, setDirection] = useState("desc");
+  const [page, setPage] = useState(1);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-  const filteredItems = useMemo(() => {
-    const normalized = items.filter((item) => {
-      const matchesText =
-        !query ||
-        [item.name, item.merchant, item.provider, item.category]
-          .filter(Boolean)
-          .join(" ")
-          .toLowerCase()
-          .includes(query.toLowerCase());
+  const loadRecords = useCallback(async (signal) => {
+    setLoading(true);
+    setError("");
+    try {
+      const response = await catalogApi[kind](
+        {
+          search: query.trim() || undefined,
+          category: filterCategory.trim() || undefined,
+          sort,
+          direction,
+          page,
+          per_page: 24,
+        },
+        { signal },
+      );
+      setRecords(response.data || []);
+      setMeta(response.meta || null);
+    } catch (requestError) {
+      if (signal.aborted) return;
+      setError(requestError.data?.message || "Listings could not be loaded.");
+      setRecords([]);
+      setMeta(null);
+    } finally {
+      if (!signal.aborted) setLoading(false);
+    }
+  }, [direction, filterCategory, kind, page, query, sort]);
 
-      const itemPrice = Number(item.price ?? 0);
-      const matchesMinPrice = !minPrice || itemPrice >= Number(minPrice);
-      const matchesMaxPrice = !maxPrice || itemPrice <= Number(maxPrice);
-      const itemRating = Number(item.rating ?? 0);
-      const matchesRating = !minRating || itemRating >= Number(minRating);
+  useEffect(() => {
+    const controller = new AbortController();
+    window.queueMicrotask(() => loadRecords(controller.signal));
+    return () => controller.abort();
+  }, [loadRecords]);
 
-      return matchesText && matchesMinPrice && matchesMaxPrice && matchesRating;
-    });
-
-    const sorted = [...normalized].sort((a, b) => {
-      switch (sortBy) {
-        case "highest-rated":
-          return (Number(b.rating) || 0) - (Number(a.rating) || 0);
-        case "most-reviewed":
-          return (Number(b.reviewCount) || 0) - (Number(a.reviewCount) || 0);
-        case "most-ordered":
-          return (Number(b.orders) || 0) - (Number(a.orders) || 0);
-        case "most-visited":
-          return (Number(b.visits) || 0) - (Number(a.visits) || 0);
-        case "lowest-price":
-          return (Number(a.price) || 0) - (Number(b.price) || 0);
-        case "highest-price":
-          return (Number(b.price) || 0) - (Number(a.price) || 0);
-        default:
-          return (Number(b.orders) || 0) - (Number(a.orders) || 0) || (Number(b.rating) || 0) - (Number(a.rating) || 0);
-      }
-    });
-
-    return sorted;
-  }, [items, query, minPrice, maxPrice, minRating, sortBy]);
-
-  const visibleItems = filteredItems.slice(0, visibleCount);
-
-  function resetFilters() {
-    setQuery("");
-    setMinPrice("");
-    setMaxPrice("");
-    setMinRating("");
-    setSortBy("featured");
-    setVisibleCount(6);
-  }
+  const backHref = kind === "merchant" ? "/shops" : kind === "product" ? "/products" : "/services";
+  const detailHref = (record) => `${backHref}/${record.id}`;
+  const displayPrice = (record) => {
+    if (record.price_cents == null) return null;
+    const cents = Number(record.price_cents);
+    return Number.isFinite(cents)
+      ? `KSh ${(cents / 100).toLocaleString("en-KE", { maximumFractionDigits: 2 })}`
+      : null;
+  };
 
   return (
     <div className="space-y-6 pb-20">
-      <section className="rounded-[28px] bg-[#f8f7fb] p-4 ring-1 ring-[#e7e3ed] shadow-[0_18px_40px_rgba(32,32,51,0.04)] sm:p-6">
-        <nav className="mb-4 flex flex-wrap items-center gap-2 text-sm text-[#686879]">
+      <section className="glass-panel rounded-[28px] p-4 sm:p-6">
+        <nav className="mb-4 flex flex-wrap items-center gap-2 text-sm text-muted" aria-label="Breadcrumb">
           {breadcrumb.map((crumb, index) => (
-            <div key={crumb.href} className="flex items-center gap-2">
+            <div key={`${crumb.href}-${crumb.label}`} className="flex items-center gap-2">
               {index > 0 && <span aria-hidden="true">/</span>}
-              <Link href={crumb.href} className="hover:text-[#202033]">
-                {crumb.label}
-              </Link>
+              <Link href={crumb.href} className="hover:text-ink">{crumb.label}</Link>
             </div>
           ))}
         </nav>
-
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-[#6750a4]">
-              {kind === "merchant" ? "Merchants" : "Services"}
+            <p className="text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-brand">
+              {catalogLabels[kind]}
             </p>
-            <h1 className="mt-2 text-3xl font-extrabold tracking-[-0.06em] text-[#202033]">
-              {title}
-            </h1>
+            <h1 className="mt-2 text-3xl font-extrabold tracking-[-0.06em] text-ink">{title}</h1>
           </div>
-          <div className="flex items-center gap-2 rounded-full bg-white px-3 py-2 text-sm text-[#686879] ring-1 ring-[#e7e3ed]">
-            <SlidersHorizontal className="h-4 w-4 text-[#6750a4]" aria-hidden="true" />
-            <span>{filteredItems.length} results</span>
-          </div>
+          <span className="rounded-full border border-border bg-surface px-3 py-2 text-sm text-muted">
+            {meta ? `${meta.total} results` : "Marketplace"}
+          </span>
         </div>
+        {description && <p className="mt-4 max-w-2xl text-sm leading-6 text-muted">{description}</p>}
 
-        <p className="mt-4 max-w-2xl text-sm leading-6 text-[#686879]">{description}</p>
-
-        <div className="mt-5 grid gap-3 lg:grid-cols-[1.5fr_0.6fr_0.6fr_0.6fr_0.8fr]">
-          <label className="relative block">
-            <span className="sr-only">Search listings</span>
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#686879]" aria-hidden="true" />
+        <form
+          className="mt-5 grid gap-3 sm:grid-cols-[1fr_1fr_auto]"
+          onSubmit={(event) => {
+            event.preventDefault();
+            setQuery(searchInput.trim());
+            setFilterCategory(categoryInput.trim());
+            setPage(1);
+          }}
+        >
+          <label>
+            <span className="sr-only">{searchPlaceholder}</span>
             <input
               type="search"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
+              value={searchInput}
+              onChange={(event) => setSearchInput(event.target.value)}
               placeholder={searchPlaceholder}
-              className="w-full rounded-full border border-[#e7e3ed] bg-white px-4 py-3 pl-10 text-sm text-[#202033] outline-none transition focus:border-[#6750a4] focus:ring-2 focus:ring-[#c5a8ff]/25"
+              className="w-full rounded-full border border-border bg-surface px-4 py-3 text-sm text-ink outline-none focus:border-brand"
             />
           </label>
-
-          <input
-            type="number"
-            min="0"
-            value={minPrice}
-            onChange={(event) => setMinPrice(event.target.value)}
-            placeholder="Min price"
-            className="rounded-full border border-[#e7e3ed] bg-white px-3 py-3 text-sm text-[#202033] outline-none transition focus:border-[#6750a4] focus:ring-2 focus:ring-[#c5a8ff]/25"
-          />
-
-          <input
-            type="number"
-            min="0"
-            value={maxPrice}
-            onChange={(event) => setMaxPrice(event.target.value)}
-            placeholder="Max price"
-            className="rounded-full border border-[#e7e3ed] bg-white px-3 py-3 text-sm text-[#202033] outline-none transition focus:border-[#6750a4] focus:ring-2 focus:ring-[#c5a8ff]/25"
-          />
-
-          <select
-            value={minRating}
-            onChange={(event) => setMinRating(event.target.value)}
-            className="rounded-full border border-[#e7e3ed] bg-white px-3 py-3 text-sm text-[#202033] outline-none transition focus:border-[#6750a4] focus:ring-2 focus:ring-[#c5a8ff]/25"
-            aria-label="Minimum rating"
-          >
-            <option value="">Min rating</option>
-            <option value="4">4 stars +</option>
-            <option value="4.5">4.5 stars +</option>
-            <option value="4.8">4.8 stars +</option>
-          </select>
-
-          <select
-            value={sortBy}
-            onChange={(event) => setSortBy(event.target.value)}
-            className="rounded-full border border-[#e7e3ed] bg-white px-3 py-3 text-sm text-[#202033] outline-none transition focus:border-[#6750a4] focus:ring-2 focus:ring-[#c5a8ff]/25"
-            aria-label="Sort listings"
-          >
-            {defaultSortOptions.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        {(query || minPrice || maxPrice || minRating || sortBy !== "featured") && (
-          <div className="mt-4 flex justify-end">
-            <button
-              type="button"
-              onClick={resetFilters}
-              className="rounded-full border border-[#e7e3ed] bg-white px-3 py-2 text-xs font-semibold text-[#202033] transition hover:border-[#6750a4] hover:text-[#6750a4]"
+          <label>
+            <span className="sr-only">Category</span>
+            <input
+              value={categoryInput}
+              onChange={(event) => setCategoryInput(event.target.value)}
+              placeholder="Category (optional)"
+              className="w-full rounded-full border border-border bg-surface px-4 py-3 text-sm text-ink outline-none focus:border-brand"
+            />
+          </label>
+          <div className="flex gap-2">
+            <label className="sr-only" htmlFor="catalog-sort">Sort listings</label>
+            <select
+              id="catalog-sort"
+              value={sort}
+              onChange={(event) => {
+                setSort(event.target.value);
+                setDirection(event.target.value === "created_at" ? "desc" : "asc");
+                setPage(1);
+              }}
+              className="min-w-0 flex-1 rounded-full border border-border bg-surface px-3 py-3 text-sm text-ink"
             >
-              Reset filters
+              <option value="created_at">Recently added</option>
+              <option value="name">Name</option>
+              {(kind === "product" || kind === "service") && <option value="price_cents">Price</option>}
+            </select>
+            <button type="submit" className="rounded-full bg-brand px-4 py-3 text-sm font-semibold text-white hover:brightness-110">
+              Search
             </button>
           </div>
-        )}
+        </form>
       </section>
 
-      {!visibleItems.length ? (
-        <section className="rounded-[28px] border border-dashed border-[#d9d0f7] bg-[#f6f2ff] p-10 text-center">
-          <p className="text-lg font-bold text-[#202033]">No matching listings found.</p>
-          <p className="mt-2 text-sm text-[#686879]">
-            Try widening the price range or removing a filter for more results.
-          </p>
+      {loading ? (
+        <p role="status" className="rounded-2xl border border-border bg-surface p-6 text-sm text-muted">Loading listings…</p>
+      ) : error ? (
+        <p role="alert" className="rounded-2xl border border-rose-200 bg-rose-50 p-6 text-sm text-rose-700">{error}</p>
+      ) : records.length === 0 ? (
+        <section className="rounded-[28px] border border-dashed border-border bg-surface-soft p-10 text-center">
+          <p className="text-lg font-bold text-ink">No approved listings found.</p>
+          <p className="mt-2 text-sm text-muted">Try another search or category.</p>
         </section>
       ) : (
         <section className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {visibleItems.map((item) => (
-            <article key={item.id} className="overflow-hidden rounded-[24px] border border-[#e7e3ed] bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
-              <div className="relative h-48 overflow-hidden bg-[#f4f1fb]">
-                <Image
-                  src={item.image}
-                  alt={item.name}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover"
+          {records.map((record) => {
+            const seller = record.shop?.name || record.merchant?.business_name || record.provider?.display_name;
+            const imageUrl = record.image_url;
+            const price = displayPrice(record);
+            return (
+              <article key={record.id} className="glass-panel overflow-hidden rounded-[24px]">
+                <div
+                  aria-label={imageUrl ? record.name : undefined}
+                  role={imageUrl ? "img" : undefined}
+                  className="h-44 bg-gradient-to-br from-[#f4f1fb] to-[#e9f8f8] bg-cover bg-center"
+                  style={imageUrl ? { backgroundImage: `url("${imageUrl}")` } : undefined}
                 />
-              </div>
-
-              <div className="space-y-3 p-4">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="rounded-full bg-[#f2eff9] px-2 py-1 text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-[#6750a4]">
-                    {item.category || (kind === "merchant" ? "Merchant" : "Service")}
-                  </span>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-[#fdf7fe] px-2 py-1 text-[0.7rem] font-semibold text-[#202033]">
-                    <Star className="h-3.5 w-3.5 fill-[#f7cde5] text-[#f7cde5]" aria-hidden="true" />
-                    {Number(item.rating || 0).toFixed(1)}
-                  </span>
-                </div>
-
-                <div>
-                  <h2 className="text-xl font-extrabold tracking-[-0.05em] text-[#202033]">
-                    {item.name}
-                  </h2>
-                  <p className="mt-1 text-sm text-[#686879]">
-                    {item.merchant || item.provider || "Local provider"}
-                  </p>
-                </div>
-
-                <p className="text-sm leading-6 text-[#686879]">{item.description}</p>
-
-                <div className="flex items-center justify-between gap-3 border-t border-[#e7e3ed] pt-3">
-                  <div>
-                    <p className="text-xs uppercase tracking-[0.12em] text-[#686879]">From</p>
-                    <p className="mt-1 text-lg font-extrabold text-[#202033]">
-                      KSh {Number(item.price || 0).toLocaleString()}
-                    </p>
+                <div className="space-y-3 p-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="rounded-full border border-brand/20 bg-brand/10 px-2 py-1 text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-brand">
+                      {record.category || catalogLabels[kind]}
+                    </span>
+                    {record.stock !== undefined && (
+                      <span className="text-xs text-muted">{record.stock} available</span>
+                    )}
+                    {!loading && !error && meta?.last_page > 1 && (
+                      <div className="flex items-center justify-between text-sm text-muted">
+                        <button type="button" disabled={meta.current_page <= 1} onClick={() => setPage((current) => current - 1)} className="rounded-full border border-border bg-surface px-4 py-2 disabled:opacity-40">Previous</button>
+                        <span>Page {meta.current_page} of {meta.last_page}</span>
+                        <button type="button" disabled={meta.current_page >= meta.last_page} onClick={() => setPage((current) => current + 1)} className="rounded-full border border-border bg-surface px-4 py-2 disabled:opacity-40">Next</button>
+                      </div>
+                    )}
                   </div>
-
-                  <Link
-                    href={item.href}
-                    className="inline-flex items-center gap-2 rounded-full bg-[#202033] px-3 py-2 text-xs font-semibold text-white transition hover:bg-[#6750a4]"
-                  >
-                    View details
-                  </Link>
+                  <div>
+                    <h2 className="text-xl font-extrabold tracking-[-0.05em] text-ink">{record.name}</h2>
+                    {seller && <p className="mt-1 text-sm text-muted">{seller}</p>}
+                  </div>
+                  {record.description && <p className="line-clamp-3 text-sm leading-6 text-muted">{record.description}</p>}
+                  <div className="flex items-center justify-between gap-3 border-t border-border pt-3">
+                    <p className="text-lg font-extrabold text-ink">{price || "View listing"}</p>
+                    <Link href={detailHref(record)} className="rounded-full bg-brand px-3 py-2 text-xs font-semibold text-white hover:brightness-110">
+                      View details
+                    </Link>
+                  </div>
                 </div>
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </section>
-      )}
-
-      {visibleItems.length > 0 && visibleCount < filteredItems.length && (
-        <div className="flex justify-center">
-          <button
-            type="button"
-            onClick={() => setVisibleCount((count) => count + 6)}
-            className="rounded-full border border-[#e7e3ed] bg-white px-4 py-2.5 text-sm font-semibold text-[#202033] transition hover:border-[#6750a4] hover:text-[#6750a4]"
-          >
-            Load more
-          </button>
-        </div>
       )}
     </div>
   );

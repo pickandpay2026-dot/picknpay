@@ -1,7 +1,30 @@
-import OrderList from "@/components/orders/OrderList";
-import orders from "@/lib/mock/orders";
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { useAuth } from "@/lib/AuthContext";
+import { authApi } from "@/lib/api";
 
 export default function OrdersPage() {
+  const { token } = useAuth();
+  const [orders, setOrders] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    if (!token) return;
+    const controller = new AbortController();
+    authApi.customerOrders(token, { signal: controller.signal })
+      .then((response) => setOrders(response.data || []))
+      .catch((requestError) => {
+        if (!controller.signal.aborted) setError(requestError.data?.message || "Orders could not be loaded.");
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setLoading(false);
+      });
+    return () => controller.abort();
+  }, [token]);
+
   return (
     <div className="space-y-6 pb-20">
       <div className="rounded-2xl border border-border bg-surface/80 p-4">
@@ -9,7 +32,24 @@ export default function OrdersPage() {
         <h1 className="mt-1 text-3xl font-bold text-ink">Orders</h1>
       </div>
 
-      <OrderList orders={orders} />
+      {loading ? (
+        <p className="rounded-2xl border border-border p-6 text-sm text-muted">Loading orders...</p>
+      ) : error ? (
+        <p role="alert" className="rounded-2xl border border-rose-400/20 p-6 text-sm text-rose-300">{error}</p>
+      ) : orders.length === 0 ? (
+        <p className="rounded-2xl border border-dashed border-border p-10 text-center text-muted">No orders yet.</p>
+      ) : (
+        <section className="grid gap-4 md:grid-cols-2">
+          {orders.map((order) => (
+            <article key={order.id} className="glass-panel rounded-2xl p-4">
+              <p className="text-xs uppercase tracking-wider text-muted">Order #{order.id}</p>
+              <p className="mt-2 text-lg font-semibold capitalize">{order.status}</p>
+              <p className="mt-2 text-xl font-bold text-brand">KSh {(order.total_cents / 100).toFixed(2)}</p>
+              <Link href={`/orders/${order.id}`} className="mt-4 inline-flex rounded-full border border-brand/30 px-3 py-2 text-xs font-semibold text-brand">View details</Link>
+            </article>
+          ))}
+        </section>
+      )}
     </div>
   );
 }

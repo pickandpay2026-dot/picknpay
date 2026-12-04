@@ -167,7 +167,7 @@ export default function HeroCarousel({ slides = landingSlides }) {
             aria-live="off"
           >
             {activeSlide.items.map((item, index) => (
-              <Fragment key={item.id || item.href || `${item.name}-${index}`}>
+              <Fragment key={item.id || `${item.name}-${item.href || "marketplace"}-${index}`}>
                 <Link
                   href={item.href || activeSlide.href || "/marketplace"}
                   aria-label={`${item.name}${item.detail ? `: ${item.detail}` : ""}`}
@@ -177,6 +177,7 @@ export default function HeroCarousel({ slides = landingSlides }) {
                     src={item.image}
                     alt=""
                     fill
+                    loading="eager"
                     sizes="(max-width: 640px) 28vw, (max-width: 1024px) 24vw, 18vw"
                     className="object-cover transition duration-500 group-hover:scale-105"
                   />

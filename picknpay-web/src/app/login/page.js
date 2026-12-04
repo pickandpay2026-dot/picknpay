@@ -7,7 +7,7 @@ import { useAuth } from "@/lib/AuthContext";
 
 export default function LoginPage() {
   const router = useRouter();
-  const { login, isAuthenticated, isAdministrator, isLoading } = useAuth();
+  const { login, isAuthenticated, isAdministrator, isMerchant, isServiceProvider, isLoading } = useAuth();
   // Keep the form values in state while the user types.
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -20,9 +20,17 @@ export default function LoginPage() {
 
   useEffect(() => {
     if (!isLoading && isAuthenticated) {
-      router.replace(isAdministrator ? "/admin/dashboard" : "/dashboard");
+      if (isAdministrator) {
+        router.replace("/admin/dashboard");
+      } else if (isMerchant) {
+        router.replace("/merchant/dashboard");
+      } else if (isServiceProvider) {
+        router.replace("/service-provider/dashboard");
+      } else {
+        router.replace("/dashboard");
+      }
     }
-  }, [isAuthenticated, isAdministrator, isLoading, router]);
+  }, [isAuthenticated, isAdministrator, isMerchant, isServiceProvider, isLoading, router]);
 
   async function handleSubmit(event) {
     // Handle the form here instead of sending a page reload.
@@ -61,10 +69,20 @@ export default function LoginPage() {
       window.localStorage.setItem("picknpay_customer_location", "Ngong, Nairobi");
       setMessage(data.message || "Login successful. Redirecting...");
 
-      router.push(data?.user?.role === "administrator" ? "/admin/dashboard" : "/dashboard");
+      if (data?.user?.role === "administrator") {
+        router.push("/admin/dashboard");
+      } else if (data?.user?.role === "merchant") {
+        router.push("/merchant/dashboard");
+      } else if (data?.user?.role === "service_provider") {
+        router.push("/service-provider/dashboard");
+      } else {
+        router.push("/dashboard");
+      }
     } catch (error) {
       if (error.status === 422 || error.status === 401) {
         setError(error.data.message || "Invalid email or password.");
+      } else if (error.status === 403) {
+        setError(error.data?.message || "This account cannot sign in.");
       } else if (error.status === 429) {
         setError(
           "Too many login attempts. Please wait a moment and try again.",
