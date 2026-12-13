@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useAuth } from "@/lib/AuthContext";
 import { authApi } from "@/lib/api";
@@ -11,19 +11,25 @@ export default function OrdersPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  useEffect(() => {
+  const loadOrders = useCallback(async (controller) => {
     if (!token) return;
-    const controller = new AbortController();
-    authApi.customerOrders(token, { signal: controller.signal })
-      .then((response) => setOrders(response.data || []))
-      .catch((requestError) => {
-        if (!controller.signal.aborted) setError(requestError.data?.message || "Orders could not be loaded.");
-      })
-      .finally(() => {
-        if (!controller.signal.aborted) setLoading(false);
-      });
-    return () => controller.abort();
+    setLoading(true);
+    setError("");
+    try {
+      const response = await authApi.customerOrders(token, { signal: controller.signal });
+      setOrders(response.data || []);
+    } catch (requestError) {
+      if (!controller.signal.aborted) setError(requestError.data?.message || "Orders could not be loaded.");
+    } finally {
+      if (!controller.signal.aborted) setLoading(false);
+    }
   }, [token]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    window.queueMicrotask(() => loadOrders(controller));
+    return () => controller.abort();
+  }, [loadOrders]);
 
   return (
     <div className="space-y-6 pb-20">
@@ -35,7 +41,19 @@ export default function OrdersPage() {
       {loading ? (
         <p className="rounded-2xl border border-border p-6 text-sm text-muted">Loading orders...</p>
       ) : error ? (
-        <p role="alert" className="rounded-2xl border border-rose-400/20 p-6 text-sm text-rose-300">{error}</p>
+        <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rose-400/20 p-6">
+          <p className="text-sm text-rose-300">{error}</p>
+          <button
+            type="button"
+            onClick={() => {
+              const controller = new AbortController();
+              loadOrders(controller);
+            }}
+            className="rounded-lg border border-border px-3 py-2 text-xs font-semibold text-ink"
+          >
+            Try again
+          </button>
+        </div>
       ) : orders.length === 0 ? (
         <p className="rounded-2xl border border-dashed border-border p-10 text-center text-muted">No orders yet.</p>
       ) : (

@@ -90,14 +90,26 @@ export const authApi = {
   clearCart(token, options = {}) {
     return http.del("/api/cart", { ...options, token });
   },
-  checkoutCart(token, options = {}) {
-    return http.post("/api/cart/checkout", undefined, { ...options, token });
+  checkoutCart(token, delivery, options = {}) {
+    return http.post("/api/cart/checkout", delivery, { ...options, token });
   },
   customerOrders(token, options = {}) {
     return http.get("/api/orders", { ...options, token });
   },
   customerOrder(token, orderId, options = {}) {
     return http.get(`/api/orders/${orderId}`, { ...options, token });
+  },
+  initiateOrderPayment(token, orderId, payload, options = {}) {
+    return http.post(`/api/orders/${orderId}/payments`, payload, { ...options, token });
+  },
+  reconcilePayment(token, paymentId, options = {}) {
+    return http.post(`/api/payments/${paymentId}/reconcile`, undefined, { ...options, token });
+  },
+  customerPayments(token, options = {}) {
+    return http.get("/api/payments", { ...options, token });
+  },
+  cancelCustomerOrder(token, orderId, options = {}) {
+    return http.post(`/api/orders/${orderId}/cancel`, undefined, { ...options, token });
   },
   merchantOrders(token, options = {}) {
     return http.get("/api/merchant/orders", { ...options, token });
@@ -148,6 +160,12 @@ export const authApi = {
   },
   submitServiceProviderApplication(token, payload, options = {}) {
     return http.post("/api/applications/service-provider", payload, { ...options, token });
+  },
+  riderApplication(token, options = {}) {
+    return http.get("/api/applications/rider", { ...options, token });
+  },
+  submitRiderApplication(token, payload, options = {}) {
+    return http.post("/api/applications/rider", payload, { ...options, token });
   },
   merchantDashboard(token, options = {}) {
     return http.get("/api/merchant/dashboard", { ...options, token });
@@ -254,6 +272,45 @@ export const authApi = {
   },
   adminServices(token, query = {}, options = {}) {
     return http.get("/api/admin/services", { ...options, token, query });
+  },
+  adminRiders(token, query = {}, options = {}) {
+    return http.get("/api/admin/riders", { ...options, token, query });
+  },
+  adminRider(token, riderId, options = {}) {
+    return http.get(`/api/admin/riders/${riderId}`, { ...options, token });
+  },
+  adminRiderAction(token, riderId, action, payload = {}, options = {}) {
+    return http.patch(`/api/admin/riders/${riderId}/${action}`, payload, { ...options, token });
+  },
+  adminDeliveries(token, query = {}, options = {}) {
+    return http.get("/api/admin/deliveries", { ...options, token, query });
+  },
+  adminEligibleDeliveryOrders(token, options = {}) {
+    return http.get("/api/admin/deliveries/eligible-orders", { ...options, token });
+  },
+  adminAvailableRiders(token, options = {}) {
+    return http.get("/api/admin/deliveries/available-riders", { ...options, token });
+  },
+  assignDelivery(token, orderId, riderId, options = {}) {
+    return http.post(`/api/admin/orders/${orderId}/delivery`, { rider_id: riderId }, { ...options, token });
+  },
+  reassignDelivery(token, deliveryId, payload, options = {}) {
+    return http.patch(`/api/admin/deliveries/${deliveryId}/reassign`, payload, { ...options, token });
+  },
+  cancelDelivery(token, deliveryId, payload = {}, options = {}) {
+    return http.patch(`/api/admin/deliveries/${deliveryId}/cancel`, payload, { ...options, token });
+  },
+  riderDeliveries(token, options = {}) {
+    return http.get("/api/rider/deliveries", { ...options, token });
+  },
+  updateRiderDelivery(token, deliveryId, status, reason, options = {}) {
+    return http.patch(`/api/rider/deliveries/${deliveryId}/status`, { status, ...(reason ? { reason } : {}) }, { ...options, token });
+  },
+  riderDashboard(token, options = {}) {
+    return http.get("/api/rider/dashboard", { ...options, token });
+  },
+  updateRiderAvailability(token, availability, options = {}) {
+    return http.patch("/api/rider/availability", { availability }, { ...options, token });
   },
   adminBusinessAction(token, resource, id, action, payload = {}, options = {}) {
     return http.patch(`/api/admin/${resource}/${id}/${action}`, payload, { ...options, token });

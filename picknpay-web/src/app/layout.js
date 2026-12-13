@@ -1,4 +1,4 @@
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Space_Grotesk, Orbitron, IBM_Plex_Mono } from "next/font/google";
 import { Suspense } from "react";
 import "./globals.css";
 import Footer from "../components/Footer";
@@ -7,8 +7,19 @@ import { ThemeProvider } from "@/lib/ThemeContext";
 import GlobalBackground from "@/components/GlobalBackground";
 import { ThemeToggle } from "@/lib/ThemeContext";
 
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-brand",
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space-grotesk",
+  subsets: ["latin"],
+  display: "swap",
+});
+const orbitron = Orbitron({
+  variable: "--font-display",
+  subsets: ["latin"],
+  display: "swap",
+});
+const ibmPlexMono = IBM_Plex_Mono({
+  variable: "--font-mono",
+  weight: ["400", "500", "600"],
   subsets: ["latin"],
   display: "swap",
 });
@@ -25,7 +36,12 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth" className={`${jakarta.variable} h-full antialiased`}>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      data-scroll-behavior="smooth"
+      className={`${spaceGrotesk.variable} ${orbitron.variable} ${ibmPlexMono.variable} h-full antialiased`}
+    >
       <head>
         <script
           dangerouslySetInnerHTML={{

@@ -114,7 +114,21 @@ export default function CustomerManagementPage() {
       </section>
 
       {feedback && <p role="status" className="rounded-xl border border-aqua/20 bg-aqua/10 px-4 py-3 text-sm text-aqua">{feedback}</p>}
-      {error && <p role="alert" className="rounded-xl border border-rose-400/20 bg-rose-400/10 px-4 py-3 text-sm text-rose-300">{error}</p>}
+      {error && (
+        <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-400/20 bg-rose-400/10 px-4 py-3 text-sm text-rose-300">
+          <p>{error}</p>
+          <button
+            type="button"
+            onClick={() => {
+              const controller = new AbortController();
+              loadCustomers(controller);
+            }}
+            className="rounded-lg border border-border px-3 py-2 text-xs font-semibold text-ink"
+          >
+            Try again
+          </button>
+        </div>
+      )}
 
       <section className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#171720]/70">
         <div className="flex flex-col gap-3 border-b border-white/[0.08] p-4 sm:flex-row">
@@ -153,6 +167,8 @@ export default function CustomerManagementPage() {
             <tbody className="divide-y divide-white/[0.06]">
               {loading ? (
                 <tr><td colSpan="4" className="px-4 py-12 text-center text-sm text-muted">Loading customers...</td></tr>
+              ) : error ? (
+                <tr><td colSpan="4" className="px-4 py-12 text-center text-sm text-muted">Customer data is unavailable.</td></tr>
               ) : customers.length === 0 ? (
                 <tr><td colSpan="4" className="px-4 py-12 text-center text-sm text-muted">No customers match this view.</td></tr>
               ) : customers.map((customer) => (

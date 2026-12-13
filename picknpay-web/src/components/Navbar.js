@@ -14,9 +14,17 @@ const navigation = [
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
-  const { isAuthenticated, isAdministrator, logout } = useAuth();
-  const dashboardHref = isAdministrator ? "/admin/dashboard" : "/dashboard";
-  const dashboardLabel = isAdministrator ? "Command" : "Dashboard";
+  const { isAuthenticated, isAdministrator, isDeliveryRider, logout } = useAuth();
+  const dashboardHref = isAdministrator
+    ? "/admin/dashboard"
+    : isDeliveryRider
+      ? "/rider/dashboard"
+      : "/dashboard";
+  const dashboardLabel = isAdministrator
+    ? "Command"
+    : isDeliveryRider
+      ? "Rider"
+      : "Dashboard";
 
   const isActive = (href) =>
     pathname === href || pathname.startsWith(`${href}/`);
@@ -57,7 +65,7 @@ export default function Navbar() {
                 className={`relative py-2 text-sm font-medium transition-colors duration-200 ${
                   active
                     ? "text-brand"
-                    : "text-ink/75 hover:text-white"
+                    : "text-ink/75 hover:text-ink"
                 }`}
               >
                 {item.label}

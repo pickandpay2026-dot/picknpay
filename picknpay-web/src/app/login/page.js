@@ -7,7 +7,7 @@ import { useAuth } from "@/lib/AuthContext";
 
 export default function LoginPage() {
   const router = useRouter();
-  const { login, isAuthenticated, isAdministrator, isMerchant, isServiceProvider, isLoading } = useAuth();
+  const { login, isAuthenticated, isAdministrator, isMerchant, isServiceProvider, isDeliveryRider, isLoading } = useAuth();
   // Keep the form values in state while the user types.
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -26,11 +26,13 @@ export default function LoginPage() {
         router.replace("/merchant/dashboard");
       } else if (isServiceProvider) {
         router.replace("/service-provider/dashboard");
+      } else if (isDeliveryRider) {
+        router.replace("/rider/dashboard");
       } else {
         router.replace("/dashboard");
       }
     }
-  }, [isAuthenticated, isAdministrator, isMerchant, isServiceProvider, isLoading, router]);
+  }, [isAuthenticated, isAdministrator, isMerchant, isServiceProvider, isDeliveryRider, isLoading, router]);
 
   async function handleSubmit(event) {
     // Handle the form here instead of sending a page reload.
@@ -66,7 +68,6 @@ export default function LoginPage() {
         data?.user?.name || cleanEmail.split("@")[0] || "Ryt";
 
       window.localStorage.setItem("picknpay_customer_name", customerName);
-      window.localStorage.setItem("picknpay_customer_location", "Ngong, Nairobi");
       setMessage(data.message || "Login successful. Redirecting...");
 
       if (data?.user?.role === "administrator") {
@@ -75,6 +76,8 @@ export default function LoginPage() {
         router.push("/merchant/dashboard");
       } else if (data?.user?.role === "service_provider") {
         router.push("/service-provider/dashboard");
+      } else if (data?.user?.role === "delivery_rider") {
+        router.push("/rider/dashboard");
       } else {
         router.push("/dashboard");
       }
@@ -179,7 +182,7 @@ export default function LoginPage() {
                 onClick={() => setShowPassword(!showPassword)}
                 aria-label={showPassword ? "Hide password" : "Show password"}
                 aria-pressed={showPassword}
-                className="shrink-0 px-3 py-2.5 text-xs font-semibold text-aqua hover:text-white"
+                className="shrink-0 px-3 py-2.5 text-xs font-semibold text-aqua hover:text-ink"
               >
                 {showPassword ? "Hide" : "Show"}
               </button>

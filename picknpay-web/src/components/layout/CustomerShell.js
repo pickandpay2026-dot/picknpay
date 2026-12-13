@@ -4,10 +4,11 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/AuthContext";
 import Header from "@/components/layout/Header";
+import AccessDenied from "@/components/layout/AccessDenied";
 
 export default function CustomerShell({ children }) {
   const router = useRouter();
-  const { isAuthenticated, isCustomer, isAdministrator, isMerchant, isServiceProvider, isLoading } = useAuth();
+  const { isAuthenticated, isCustomer, isLoading } = useAuth();
 
   useEffect(() => {
     if (isLoading) return;
@@ -17,13 +18,7 @@ export default function CustomerShell({ children }) {
       return;
     }
 
-    if (!isCustomer) {
-      if (isAdministrator) router.replace("/admin/dashboard");
-      else if (isMerchant) router.replace("/merchant/dashboard");
-      else if (isServiceProvider) router.replace("/service-provider/dashboard");
-      else router.replace("/login");
-    }
-  }, [isAuthenticated, isCustomer, isAdministrator, isMerchant, isServiceProvider, isLoading, router]);
+  }, [isAuthenticated, isLoading, router]);
 
   if (isLoading) {
     return (
@@ -33,7 +28,10 @@ export default function CustomerShell({ children }) {
     );
   }
 
-  if (!isAuthenticated || !isCustomer) return null;
+  if (!isAuthenticated) return null;
+  if (!isCustomer) {
+    return <AccessDenied requiredRole="customer" />;
+  }
 
   return (
     <div className="min-h-screen bg-pearl text-ink">

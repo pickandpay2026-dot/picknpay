@@ -5,10 +5,11 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/AuthContext";
 import { ThemeToggle } from "@/lib/ThemeContext";
+import AccessDenied from "@/components/layout/AccessDenied";
 
 export default function MerchantShell({ children }) {
   const router = useRouter();
-  const { isAuthenticated, isMerchant, isAdministrator, isServiceProvider, isLoading, logout } = useAuth();
+  const { isAuthenticated, isMerchant, isLoading, logout } = useAuth();
 
   async function handleLogout() {
     await logout();
@@ -21,15 +22,13 @@ export default function MerchantShell({ children }) {
       router.replace("/login");
       return;
     }
-    if (!isMerchant) {
-      if (isAdministrator) router.replace("/admin/dashboard");
-      else if (isServiceProvider) router.replace("/service-provider/dashboard");
-      else router.replace("/dashboard");
-    }
-  }, [isAuthenticated, isMerchant, isAdministrator, isServiceProvider, isLoading, router]);
+  }, [isAuthenticated, isLoading, router]);
 
   if (isLoading) return <main className="flex min-h-[70vh] items-center justify-center text-muted">Checking merchant access...</main>;
-  if (!isAuthenticated || !isMerchant) return null;
+  if (!isAuthenticated) return null;
+  if (!isMerchant) {
+    return <AccessDenied requiredRole="merchant" />;
+  }
 
   return (
     <div className="min-h-screen bg-pearl text-ink">

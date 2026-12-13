@@ -6,6 +6,7 @@ import { Menu } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
 import AdministratorSidebar from "@/components/admin/AdministratorSidebar";
 import AdministratorHeader from "@/components/admin/AdministratorHeader";
+import AccessDenied from "@/components/layout/AccessDenied";
 
 export default function AdministratorShell({ children }) {
   const router = useRouter();
@@ -21,10 +22,7 @@ export default function AdministratorShell({ children }) {
       return;
     }
 
-    if (!isAdministrator) {
-      router.replace("/dashboard");
-    }
-  }, [isAuthenticated, isAdministrator, isLoading, router]);
+  }, [isAuthenticated, isLoading, router]);
 
   if (isLoading) {
     return (
@@ -34,8 +32,9 @@ export default function AdministratorShell({ children }) {
     );
   }
 
-  if (!isAuthenticated || !isAdministrator) {
-    return null;
+  if (!isAuthenticated) return null;
+  if (!isAdministrator) {
+    return <AccessDenied requiredRole="administrator" dashboardLabel="Dashboard" />;
   }
 
   return (

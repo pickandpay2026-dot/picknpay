@@ -115,7 +115,7 @@ const COLUMNS = [
         tag: "Everyday needs",
         category: "Household",
         title: "Household essentials",
-        img: "/images/household-pnp.jpg",
+        img: "/images/household-cleaning.jpg",
         shape: "wide",
       },
       {

@@ -4,10 +4,11 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/AuthContext";
 import { ThemeToggle } from "@/lib/ThemeContext";
+import AccessDenied from "@/components/layout/AccessDenied";
 
 export default function ServiceProviderShell({ children }) {
   const router = useRouter();
-  const { isAuthenticated, isServiceProvider, isAdministrator, isMerchant, isLoading, logout } = useAuth();
+  const { isAuthenticated, isServiceProvider, isLoading, logout } = useAuth();
 
   async function handleLogout() {
     await logout();
@@ -20,15 +21,13 @@ export default function ServiceProviderShell({ children }) {
       router.replace("/login");
       return;
     }
-    if (!isServiceProvider) {
-      if (isAdministrator) router.replace("/admin/dashboard");
-      else if (isMerchant) router.replace("/merchant/dashboard");
-      else router.replace("/dashboard");
-    }
-  }, [isAuthenticated, isServiceProvider, isAdministrator, isMerchant, isLoading, router]);
+  }, [isAuthenticated, isLoading, router]);
 
   if (isLoading) return <main className="flex min-h-[70vh] items-center justify-center text-muted">Checking provider access...</main>;
-  if (!isAuthenticated || !isServiceProvider) return null;
+  if (!isAuthenticated) return null;
+  if (!isServiceProvider) {
+    return <AccessDenied requiredRole="service-provider" />;
+  }
 
   return (
     <div className="min-h-screen bg-pearl text-ink">

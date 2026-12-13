@@ -19,7 +19,7 @@ export default function WelcomeAnnouncement() {
 
         <Link
           href="/shops"
-          className="font-semibold text-aqua transition-colors hover:text-white focus-visible:rounded-sm"
+          className="font-semibold text-aqua transition-colors hover:text-brand focus-visible:rounded-sm"
         >
           Explore <span aria-hidden="true">→</span>
         </Link>

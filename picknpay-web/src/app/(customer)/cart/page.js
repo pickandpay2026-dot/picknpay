@@ -19,6 +19,15 @@ export default function CartPage() {
   const [error, setError] = useState("");
   const [feedback, setFeedback] = useState("");
   const [placing, setPlacing] = useState(false);
+  const [reviewing, setReviewing] = useState(false);
+  const [placedOrderId, setPlacedOrderId] = useState(null);
+  const [delivery, setDelivery] = useState({
+    delivery_name: "",
+    delivery_phone: "",
+    delivery_address: "",
+    delivery_city: "",
+    delivery_notes: "",
+  });
 
   useEffect(() => {
     if (!token) return;
@@ -37,6 +46,10 @@ export default function CartPage() {
   async function updateQuantity(item, quantity) {
     setError("");
     setFeedback("");
+    if (!Number.isInteger(quantity) || quantity < 1 || quantity > 1000000) {
+      setError("Quantity must be a whole number from 1 to 1000000.");
+      return;
+    }
     try {
       const response = await authApi.updateCartItem(token, item.id, quantity);
       setCart(response.data);
@@ -61,13 +74,45 @@ export default function CartPage() {
     setError("");
     setFeedback("");
     try {
-      const response = await authApi.checkoutCart(token);
+      const response = await authApi.checkoutCart(token, delivery);
       setCart({ id: cart?.id, items: [], subtotal_cents: 0, total_cents: 0 });
+      setReviewing(false);
+      setPlacedOrderId(response.data.id);
       setFeedback(`Order #${response.data.id} placed.`);
     } catch (requestError) {
       setError(requestError.data?.message || "The order could not be placed.");
     } finally {
       setPlacing(false);
+    }
+  }
+
+  function reviewOrder(event) {
+    event.preventDefault();
+    setError("");
+    if (!delivery.delivery_name.trim()
+      || !delivery.delivery_phone.trim()
+      || !delivery.delivery_address.trim()
+      || !delivery.delivery_city.trim()) {
+      setError("Complete your name, phone, address and city before reviewing.");
+      return;
+    }
+    setReviewing(true);
+  }
+
+  function updateDelivery(field, value) {
+    setDelivery((current) => ({ ...current, [field]: value }));
+  }
+
+  async function retryCart() {
+    setLoading(true);
+    setError("");
+    try {
+      const response = await authApi.getCart(token);
+      setCart(response.data);
+    } catch (requestError) {
+      setError(requestError.data?.message || "Your cart could not be loaded.");
+    } finally {
+      setLoading(false);
     }
   }
 
@@ -78,11 +123,31 @@ export default function CartPage() {
         <h1 className="mt-1 text-3xl font-bold text-ink">Cart</h1>
       </header>
 
-      {feedback && <p role="status" className="rounded-xl border border-aqua/20 bg-aqua/10 p-3 text-sm text-aqua">{feedback}</p>}
-      {error && <p role="alert" className="rounded-xl border border-rose-400/20 bg-rose-400/10 p-3 text-sm text-rose-300">{error}</p>}
+      {feedback && (
+        <p role="status" className="rounded-xl border border-aqua/20 bg-aqua/10 p-3 text-sm text-aqua">
+          {feedback}
+          {placedOrderId && (
+            <Link href={`/orders/${placedOrderId}`} className="ml-2 font-semibold underline">
+              View order
+            </Link>
+          )}
+        </p>
+      )}
+      {error && (
+        <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-400/20 bg-rose-400/10 p-3 text-sm text-rose-300">
+          <p>{error}</p>
+          <button type="button" onClick={retryCart} className="rounded-lg border border-border px-3 py-2 text-xs font-semibold text-ink">
+            Try again
+          </button>
+        </div>
+      )}
 
       {loading ? (
         <p className="rounded-2xl border border-border p-6 text-sm text-muted">Loading cart...</p>
+      ) : error ? (
+        <section className="rounded-2xl border border-border p-10 text-center">
+          <p className="text-sm text-muted">Cart data is unavailable.</p>
+        </section>
       ) : !cart?.items?.length ? (
         <section className="rounded-2xl border border-dashed border-border p-10 text-center">
           <p className="font-semibold">Your cart is empty.</p>
@@ -96,6 +161,9 @@ export default function CartPage() {
                 <div>
                   <p className="font-semibold text-ink">{item.product?.name}</p>
                   <p className="mt-1 text-sm text-muted">{formatCents(item.product?.price_cents)} each</p>
+                  <p className="mt-1 text-sm font-semibold text-brand">
+                    Line subtotal: {formatCents(item.line_total_cents)}
+                  </p>
                 </div>
                 <div className="flex items-center gap-2">
                   <input
@@ -121,14 +189,54 @@ export default function CartPage() {
               <p className="text-sm text-muted">Subtotal</p>
               <p className="text-lg font-bold">{formatCents(cart.subtotal_cents)}</p>
             </div>
-            <button
-              type="button"
-              disabled={placing}
-              onClick={placeOrder}
-              className="mt-5 w-full rounded-xl bg-brand px-4 py-3 font-semibold text-white disabled:opacity-60"
-            >
-              {placing ? "Placing order..." : "Place order"}
-            </button>
+            {!reviewing ? (
+              <form className="mt-5 space-y-3" onSubmit={reviewOrder}>
+                <label className="block text-sm">
+                  <span className="mb-1 block text-muted">Recipient name</span>
+                  <input value={delivery.delivery_name} onChange={(event) => updateDelivery("delivery_name", event.target.value)} required maxLength={120} className="w-full rounded-xl border border-border bg-surface px-3 py-2.5 text-ink" />
+                </label>
+                <label className="block text-sm">
+                  <span className="mb-1 block text-muted">Phone</span>
+                  <input value={delivery.delivery_phone} onChange={(event) => updateDelivery("delivery_phone", event.target.value)} required maxLength={32} className="w-full rounded-xl border border-border bg-surface px-3 py-2.5 text-ink" />
+                </label>
+                <label className="block text-sm">
+                  <span className="mb-1 block text-muted">Delivery address</span>
+                  <input value={delivery.delivery_address} onChange={(event) => updateDelivery("delivery_address", event.target.value)} required maxLength={255} className="w-full rounded-xl border border-border bg-surface px-3 py-2.5 text-ink" />
+                </label>
+                <label className="block text-sm">
+                  <span className="mb-1 block text-muted">City</span>
+                  <input value={delivery.delivery_city} onChange={(event) => updateDelivery("delivery_city", event.target.value)} required maxLength={100} className="w-full rounded-xl border border-border bg-surface px-3 py-2.5 text-ink" />
+                </label>
+                <label className="block text-sm">
+                  <span className="mb-1 block text-muted">Delivery notes (optional)</span>
+                  <textarea value={delivery.delivery_notes} onChange={(event) => updateDelivery("delivery_notes", event.target.value)} maxLength={1000} rows={3} className="w-full resize-y rounded-xl border border-border bg-surface px-3 py-2.5 text-ink" />
+                </label>
+                <button type="submit" className="w-full rounded-xl bg-brand px-4 py-3 font-semibold text-white">
+                  Review order
+                </button>
+              </form>
+            ) : (
+              <div className="mt-5 space-y-4">
+                <section className="rounded-xl border border-border bg-surface p-3 text-sm" aria-label="Delivery review">
+                  <p className="font-semibold text-ink">Delivery details</p>
+                  <p className="mt-2 text-muted">{delivery.delivery_name}</p>
+                  <p className="text-muted">{delivery.delivery_phone}</p>
+                  <p className="text-muted">{delivery.delivery_address}, {delivery.delivery_city}</p>
+                  {delivery.delivery_notes && <p className="mt-2 text-muted">Note: {delivery.delivery_notes}</p>}
+                </section>
+                <button
+                  type="button"
+                  disabled={placing}
+                  onClick={placeOrder}
+                  className="w-full rounded-xl bg-brand px-4 py-3 font-semibold text-white disabled:opacity-60"
+                >
+                  {placing ? "Placing order..." : "Place order"}
+                </button>
+                <button type="button" disabled={placing} onClick={() => setReviewing(false)} className="w-full rounded-xl border border-border px-4 py-3 text-sm font-semibold text-ink">
+                  Edit details
+                </button>
+              </div>
+            )}
           </aside>
         </div>
       )}

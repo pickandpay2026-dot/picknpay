@@ -9,6 +9,7 @@ use App\Models\Shop;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 
 class PublicCatalogController extends Controller
 {
@@ -48,7 +49,7 @@ class PublicCatalogController extends Controller
 
     public function products(Request $request): JsonResponse
     {
-        $validated = $this->validatedFilters($request, ['name', 'price_cents']);
+        $validated = $this->validatedFilters($request, ['name', 'price_cents'], true);
         $query = Product::query()
             ->where('status', 'approved')
             ->where('is_available', true)
@@ -60,6 +61,7 @@ class PublicCatalogController extends Controller
             ->with('shop:id,merchant_id,name,category,status');
 
         $this->applySearchAndCategory($query, $validated, ['name', 'description']);
+        $this->applyPriceRange($query, $validated);
         $query->orderBy($validated['sort'] ?? 'created_at', $validated['direction'] ?? 'desc');
 
         return $this->paginate($query, $validated['per_page'] ?? 15);
@@ -83,7 +85,7 @@ class PublicCatalogController extends Controller
 
     public function services(Request $request): JsonResponse
     {
-        $validated = $this->validatedFilters($request, ['name', 'price_cents']);
+        $validated = $this->validatedFilters($request, ['name', 'price_cents'], true);
         $query = ServiceListing::query()
             ->where('status', 'approved')
             ->where('is_available', true)
@@ -91,6 +93,7 @@ class PublicCatalogController extends Controller
             ->with('provider:id,display_name,status');
 
         $this->applySearchAndCategory($query, $validated, ['name', 'description']);
+        $this->applyPriceRange($query, $validated);
         $query->orderBy($validated['sort'] ?? 'created_at', $validated['direction'] ?? 'desc');
 
         return $this->paginate($query, $validated['per_page'] ?? 15);
@@ -110,16 +113,35 @@ class PublicCatalogController extends Controller
         ]);
     }
 
-    private function validatedFilters(Request $request, array $sorts): array
+    private function validatedFilters(Request $request, array $sorts, bool $supportsPriceRange = false): array
     {
-        return $request->validate([
+        $rules = [
             'search' => ['sometimes', 'nullable', 'string', 'max:100'],
             'category' => ['sometimes', 'nullable', 'string', 'max:100'],
             'sort' => ['sometimes', 'in:'.implode(',', [...$sorts, 'created_at'])],
             'direction' => ['sometimes', 'in:asc,desc'],
             'per_page' => ['sometimes', 'integer', 'min:1', 'max:50'],
             'page' => ['sometimes', 'integer', 'min:1'],
-        ]);
+        ];
+
+        if ($supportsPriceRange) {
+            $rules['min_price_cents'] = ['sometimes', 'nullable', 'integer', 'min:0', 'max:9223372036854775807'];
+            $rules['max_price_cents'] = ['sometimes', 'nullable', 'integer', 'min:0', 'max:9223372036854775807'];
+        }
+
+        $validated = $request->validate($rules);
+
+        if (
+            $supportsPriceRange
+            && isset($validated['min_price_cents'], $validated['max_price_cents'])
+            && $validated['min_price_cents'] > $validated['max_price_cents']
+        ) {
+            throw ValidationException::withMessages([
+                'min_price_cents' => 'The minimum price must not exceed the maximum price.',
+            ]);
+        }
+
+        return $validated;
     }
 
     private function applySearchAndCategory(Builder $query, array $filters, array $searchFields): void
@@ -136,6 +158,17 @@ class PublicCatalogController extends Controller
                     $builder->orWhereRaw('LOWER('.$field.') LIKE LOWER(?)', [$search]);
                 }
             });
+        }
+    }
+
+    private function applyPriceRange(Builder $query, array $filters): void
+    {
+        if (isset($filters['min_price_cents'])) {
+            $query->where('price_cents', '>=', $filters['min_price_cents']);
+        }
+
+        if (isset($filters['max_price_cents'])) {
+            $query->where('price_cents', '<=', $filters['max_price_cents']);
         }
     }
 

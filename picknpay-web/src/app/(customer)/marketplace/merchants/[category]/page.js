@@ -16,7 +16,7 @@ export default async function MerchantCategoryPage({ params }) {
         { label: "Dashboard", href: "/dashboard" },
         { label: "Marketplace", href: "/marketplace" },
         { label: "Merchants", href: "/marketplace/merchants" },
-        { label: catalog.title, href: `/marketplace/merchants/${category}` },
+        { label: title, href: `/marketplace/merchants/${category}` },
       ]}
     />
   );

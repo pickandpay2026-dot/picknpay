@@ -40,7 +40,7 @@ export default function BusinessApplicationsPage() {
       {feedback && <p role="status" className="rounded-xl border border-aqua/20 bg-aqua/10 px-4 py-3 text-sm text-aqua">{feedback}</p>}
       {error && <p role="alert" className="rounded-xl border border-rose-400/20 bg-rose-400/10 px-4 py-3 text-sm text-rose-300">{error}</p>}
 
-      <form onSubmit={submitApplication} className="space-y-4 rounded-2xl border border-white/[0.08] bg-white/[0.035] p-5">
+      <form onSubmit={submitApplication} className="space-y-4 rounded-2xl border border-white/8 bg-white/[0.035] p-5">
         <fieldset>
           <legend className="mb-3 text-sm font-semibold">Application type</legend>
           <div className="flex gap-2">

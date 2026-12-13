@@ -10,6 +10,8 @@ export default function MerchantOrdersPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [feedback, setFeedback] = useState("");
+  const [selectedOrder, setSelectedOrder] = useState(null);
+  const [selectedLoading, setSelectedLoading] = useState(false);
 
   useEffect(() => {
     if (!token) return;
@@ -35,8 +37,29 @@ export default function MerchantOrdersPage() {
       setFeedback("Order item updated.");
       const response = await authApi.merchantOrders(token);
       setOrders(response.data || []);
+      if (selectedOrder?.id) {
+        const detail = await authApi.merchantOrder(token, selectedOrder.id);
+        setSelectedOrder({ ...detail.data, items: detail.items || [] });
+      }
     } catch (requestError) {
       setError(requestError.data?.message || "Order item could not be updated.");
+    }
+  }
+
+  async function openOrder(orderId) {
+    if (selectedOrder?.id === orderId) {
+      setSelectedOrder(null);
+      return;
+    }
+    setSelectedLoading(true);
+    setError("");
+    try {
+      const response = await authApi.merchantOrder(token, orderId);
+      setSelectedOrder({ ...response.data, items: response.items || [] });
+    } catch (requestError) {
+      setError(requestError.data?.message || "Order details could not be loaded.");
+    } finally {
+      setSelectedLoading(false);
     }
   }
 
@@ -56,7 +79,31 @@ export default function MerchantOrdersPage() {
         <section className="space-y-4">
           {orders.map((order) => (
             <article key={order.id} className="rounded-2xl border border-white/10 bg-white/[0.035] p-4">
-              <p className="font-semibold">Order #{order.id} · <span className="capitalize text-muted">{order.status}</span></p>
+              <p className="font-semibold">Order #{order.id} · <span className="capitalize text-muted">{order.status === "completed" ? "Ready for collection" : order.status}</span></p>
+              <p className="mt-2 text-xs text-muted">
+                Payment: <span className="capitalize text-ink">{order.latest_payment?.status || "not started"}</span>
+              </p>
+              <button type="button" onClick={() => openOrder(order.id)} className="mt-3 rounded-lg border border-aqua/20 px-3 py-2 text-xs text-aqua">
+                {selectedOrder?.id === order.id ? "Hide details" : "View details"}
+              </button>
+              {selectedOrder?.id === order.id && (
+                <section className="mt-3 rounded-xl border border-white/[0.06] p-3 text-sm" aria-label={`Delivery details for order ${order.id}`}>
+                  <p className="text-xs uppercase tracking-[0.16em] text-muted">Delivery</p>
+                  {selectedLoading ? (
+                    <p className="mt-2 text-muted">Loading details...</p>
+                  ) : (
+                    <>
+                      {selectedOrder.delivery_name && <p className="mt-2 font-semibold">{selectedOrder.delivery_name}</p>}
+                      {selectedOrder.delivery_phone && <p className="text-muted">{selectedOrder.delivery_phone}</p>}
+                      {(selectedOrder.delivery_address || selectedOrder.delivery_city) && (
+                        <p className="text-muted">{selectedOrder.delivery_address}{selectedOrder.delivery_address && selectedOrder.delivery_city ? ", " : ""}{selectedOrder.delivery_city}</p>
+                      )}
+                      {selectedOrder.delivery_notes && <p className="mt-2 text-muted">Note: {selectedOrder.delivery_notes}</p>}
+                      {selectedOrder.delivery && <p className="mt-2 text-aqua">Delivery: <span className="capitalize">{selectedOrder.delivery.status.replaceAll("_", " ")}</span>{selectedOrder.delivery.rider ? ` · Rider ${selectedOrder.delivery.rider.name}` : ""}</p>}
+                    </>
+                  )}
+                </section>
+              )}
               <div className="mt-3 space-y-2">
                 {order.items.map((item) => (
                   <div key={item.id} className="flex flex-col gap-3 rounded-xl border border-white/[0.06] p-3 sm:flex-row sm:items-center sm:justify-between">

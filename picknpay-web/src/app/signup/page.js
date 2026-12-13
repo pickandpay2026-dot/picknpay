@@ -11,7 +11,7 @@ export default function SignupPage() {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const router = useRouter();
-  const { register, isAuthenticated, isLoading } = useAuth();
+  const { register, isAuthenticated, isDeliveryRider, isLoading } = useAuth();
 
   // Track field errors separately, then show a general error when needed.
   const [errors, setErrors] = useState({
@@ -28,9 +28,9 @@ export default function SignupPage() {
 
   useEffect(() => {
     if (!isLoading && isAuthenticated) {
-      router.replace("/dashboard");
+      router.replace(isDeliveryRider ? "/rider/dashboard" : "/dashboard");
     }
-  }, [isAuthenticated, isLoading, router]);
+  }, [isAuthenticated, isDeliveryRider, isLoading, router]);
 
   const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   const PASSWORD_MIN_LENGTH = 8;
@@ -111,7 +111,6 @@ export default function SignupPage() {
       });
 
       window.localStorage.setItem("picknpay_customer_name", name.trim());
-      window.localStorage.setItem("picknpay_customer_location", "Ngong, Nairobi");
       setSuccessMessage(
         data.message || "Account created successfully. You can now sign in.",
       );

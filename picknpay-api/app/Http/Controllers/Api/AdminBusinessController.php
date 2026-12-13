@@ -71,10 +71,10 @@ class AdminBusinessController extends Controller
             $query->where('status', $validated['status']);
         }
         if (! empty($validated['search'])) {
-            $search = $validated['search'];
+            $search = '%'.mb_strtolower($validated['search']).'%';
             $query->where(function ($builder) use ($search) {
-                $builder->where('business_name', 'ilike', "%{$search}%")
-                    ->orWhere('contact_email', 'ilike', "%{$search}%");
+                $builder->whereRaw('LOWER(business_name) LIKE ?', [$search])
+                    ->orWhereRaw('LOWER(contact_email) LIKE ?', [$search]);
             });
         }
 
@@ -104,10 +104,10 @@ class AdminBusinessController extends Controller
             $query->where('status', $validated['status']);
         }
         if (! empty($validated['search'])) {
-            $search = $validated['search'];
+            $search = '%'.mb_strtolower($validated['search']).'%';
             $query->where(function ($builder) use ($search) {
-                $builder->where('display_name', 'ilike', "%{$search}%")
-                    ->orWhere('contact_email', 'ilike', "%{$search}%");
+                $builder->whereRaw('LOWER(display_name) LIKE ?', [$search])
+                    ->orWhereRaw('LOWER(contact_email) LIKE ?', [$search]);
             });
         }
 
@@ -275,22 +275,22 @@ class AdminBusinessController extends Controller
             $query->whereRaw('LOWER(category) = LOWER(?)', [$validated['category']]);
         }
         if (! empty($validated['search'])) {
-            $search = '%'.$validated['search'].'%';
+            $search = '%'.mb_strtolower($validated['search']).'%';
             $query->where(function ($builder) use ($key, $search) {
                 if ($key === 'shops') {
-                    $builder->where('name', 'ilike', $search)
-                        ->orWhereHas('merchant.user', fn ($user) => $user->where('name', 'ilike', $search)
-                            ->orWhere('email', 'ilike', $search));
+                    $builder->whereRaw('LOWER(name) LIKE ?', [$search])
+                        ->orWhereHas('merchant.user', fn ($user) => $user->whereRaw('LOWER(name) LIKE ?', [$search])
+                            ->orWhereRaw('LOWER(email) LIKE ?', [$search]));
                 } elseif ($key === 'products') {
-                    $builder->where('name', 'ilike', $search)
-                        ->orWhereHas('shop', fn ($shop) => $shop->where('name', 'ilike', $search)
-                            ->orWhereHas('merchant.user', fn ($user) => $user->where('name', 'ilike', $search)
-                                ->orWhere('email', 'ilike', $search)));
+                    $builder->whereRaw('LOWER(name) LIKE ?', [$search])
+                        ->orWhereHas('shop', fn ($shop) => $shop->whereRaw('LOWER(name) LIKE ?', [$search])
+                            ->orWhereHas('merchant.user', fn ($user) => $user->whereRaw('LOWER(name) LIKE ?', [$search])
+                                ->orWhereRaw('LOWER(email) LIKE ?', [$search])));
                 } elseif ($key === 'services') {
-                    $builder->where('name', 'ilike', $search)
-                        ->orWhereHas('provider', fn ($provider) => $provider->where('display_name', 'ilike', $search)
-                            ->orWhereHas('user', fn ($user) => $user->where('name', 'ilike', $search)
-                                ->orWhere('email', 'ilike', $search)));
+                    $builder->whereRaw('LOWER(name) LIKE ?', [$search])
+                        ->orWhereHas('provider', fn ($provider) => $provider->whereRaw('LOWER(display_name) LIKE ?', [$search])
+                            ->orWhereHas('user', fn ($user) => $user->whereRaw('LOWER(name) LIKE ?', [$search])
+                                ->orWhereRaw('LOWER(email) LIKE ?', [$search])));
                 }
             });
         }

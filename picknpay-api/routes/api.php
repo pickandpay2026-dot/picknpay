@@ -1,18 +1,22 @@
 <?php
 
+use App\Http\Controllers\Api\AdminBusinessController;
+use App\Http\Controllers\Api\AdminCustomerController;
+use App\Http\Controllers\Api\AdminDashboardController;
+use App\Http\Controllers\Api\AdminRiderController;
+use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\BusinessApplicationController;
+use App\Http\Controllers\Api\CartController;
+use App\Http\Controllers\Api\DeliveryController;
+use App\Http\Controllers\Api\MerchantDashboardController;
+use App\Http\Controllers\Api\MerchantOrderController;
+use App\Http\Controllers\Api\OrderController;
+use App\Http\Controllers\Api\PaymentController;
+use App\Http\Controllers\Api\PublicCatalogController;
+use App\Http\Controllers\Api\RiderApplicationController;
+use App\Http\Controllers\Api\ServiceProviderDashboardController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Api\AuthController;
-use App\Http\Controllers\Api\AdminDashboardController;
-use App\Http\Controllers\Api\AdminCustomerController;
-use App\Http\Controllers\Api\BusinessApplicationController;
-use App\Http\Controllers\Api\MerchantDashboardController;
-use App\Http\Controllers\Api\ServiceProviderDashboardController;
-use App\Http\Controllers\Api\AdminBusinessController;
-use App\Http\Controllers\Api\PublicCatalogController;
-use App\Http\Controllers\Api\CartController;
-use App\Http\Controllers\Api\OrderController;
-use App\Http\Controllers\Api\MerchantOrderController;
 
 Route::prefix('marketplace')->group(function () {
     Route::get('/shops', [PublicCatalogController::class, 'shops']);
@@ -22,6 +26,8 @@ Route::prefix('marketplace')->group(function () {
     Route::get('/services', [PublicCatalogController::class, 'services']);
     Route::get('/services/{service}', [PublicCatalogController::class, 'service']);
 });
+
+Route::post('/payments/callback', [PaymentController::class, 'callback']);
 
 Route::get('/user', [AuthController::class, 'me'])
     ->middleware(['auth:sanctum', 'account.active']);
@@ -49,6 +55,9 @@ Route::get('/email/verify/{id}/{hash}', [AuthController::class, 'verifyEmail'])
     ->name('verification.verify');
 
 Route::middleware(['auth:sanctum', 'account.active'])->group(function () {
+    Route::get('/applications/rider', [RiderApplicationController::class, 'show']);
+    Route::post('/applications/rider', [RiderApplicationController::class, 'store'])
+        ->middleware('throttle:5,1');
     Route::post('/applications/merchant', [BusinessApplicationController::class, 'merchant']);
     Route::post('/applications/service-provider', [BusinessApplicationController::class, 'serviceProvider']);
 
@@ -64,6 +73,13 @@ Route::middleware(['auth:sanctum', 'account.active'])->group(function () {
     Route::middleware('role:customer')->prefix('orders')->group(function () {
         Route::get('/', [OrderController::class, 'index']);
         Route::get('/{order}', [OrderController::class, 'show']);
+        Route::post('/{order}/cancel', [OrderController::class, 'cancel']);
+        Route::post('/{order}/payments', [PaymentController::class, 'initiate']);
+    });
+
+    Route::middleware('role:customer')->prefix('payments')->group(function () {
+        Route::get('/', [PaymentController::class, 'history']);
+        Route::post('/{payment}/reconcile', [PaymentController::class, 'reconcile']);
     });
 
     Route::middleware('role:merchant')->prefix('merchant')->group(function () {
@@ -96,11 +112,31 @@ Route::middleware(['auth:sanctum', 'account.active'])->group(function () {
         Route::post('/services/{service}/submit', [ServiceProviderDashboardController::class, 'submit']);
         Route::patch('/services/{service}/availability', [ServiceProviderDashboardController::class, 'updateAvailability']);
     });
+
+    Route::middleware('role:delivery_rider')->prefix('rider')->group(function () {
+        Route::get('/dashboard', [RiderApplicationController::class, 'dashboard']);
+        Route::patch('/availability', [RiderApplicationController::class, 'updateAvailability']);
+        Route::get('/deliveries', [DeliveryController::class, 'riderIndex']);
+        Route::patch('/deliveries/{delivery}/status', [DeliveryController::class, 'riderUpdate']);
+    });
 });
 
 Route::middleware(['auth:sanctum', 'account.active', 'role:administrator'])
     ->prefix('admin')
     ->group(function () {
+        Route::get('/deliveries/eligible-orders', [DeliveryController::class, 'eligibleOrders']);
+        Route::get('/deliveries/available-riders', [DeliveryController::class, 'availableRiders']);
+        Route::get('/deliveries', [DeliveryController::class, 'index']);
+        Route::post('/orders/{order}/delivery', [DeliveryController::class, 'assign']);
+        Route::get('/deliveries/{delivery}', [DeliveryController::class, 'show']);
+        Route::patch('/deliveries/{delivery}/reassign', [DeliveryController::class, 'reassign']);
+        Route::patch('/deliveries/{delivery}/cancel', [DeliveryController::class, 'cancel']);
+        Route::get('/riders', [AdminRiderController::class, 'index']);
+        Route::get('/riders/{rider}', [AdminRiderController::class, 'show']);
+        Route::patch('/riders/{rider}/approve', [AdminRiderController::class, 'approve']);
+        Route::patch('/riders/{rider}/reject', [AdminRiderController::class, 'reject']);
+        Route::patch('/riders/{rider}/suspend', [AdminRiderController::class, 'suspend']);
+        Route::patch('/riders/{rider}/restore', [AdminRiderController::class, 'restore']);
         Route::get('/dashboard/summary', [AdminDashboardController::class, 'summary']);
         Route::get('/dashboard/activity', [AdminDashboardController::class, 'activity']);
         Route::get('/customers/statistics', [AdminCustomerController::class, 'statistics']);

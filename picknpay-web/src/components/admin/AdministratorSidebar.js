@@ -16,6 +16,7 @@ import {
   Star,
   Settings,
   X,
+  Bike,
 } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
 
@@ -27,6 +28,8 @@ const navigation = [
   { href: "/admin/business?tab=shops", label: "Shops", icon: ShoppingBag },
   { href: "/admin/business?tab=products", label: "Products", icon: Package },
   { href: "/admin/business?tab=services", label: "Services", icon: Wrench },
+  { href: "/admin/riders", label: "Riders", icon: Bike },
+  { href: "/admin/deliveries", label: "Deliveries", icon: Package },
   { href: "/admin/orders", label: "Orders", icon: ShoppingBag },
   { href: "/admin/reviews", label: "Reviews", icon: Star },
   { href: "/admin/reports", label: "Reports", icon: BarChart3 },
@@ -85,6 +88,8 @@ export default function AdministratorSidebar({
           const implemented =
             item.href === "/admin/dashboard" ||
             item.href === "/admin/customers" ||
+            item.href === "/admin/riders" ||
+            item.href === "/admin/deliveries" ||
             item.href.startsWith("/admin/business");
 
           const content = (

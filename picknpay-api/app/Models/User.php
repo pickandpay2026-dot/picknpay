@@ -2,13 +2,13 @@
 
 namespace App\Models;
 
-use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
@@ -21,9 +21,13 @@ class User extends Authenticatable implements MustVerifyEmail
     use HasApiTokens, HasFactory, Notifiable;
 
     public const ROLE_CUSTOMER = 'customer';
+
     public const ROLE_ADMINISTRATOR = 'administrator';
+
     public const ROLE_MERCHANT = 'merchant';
+
     public const ROLE_SERVICE_PROVIDER = 'service_provider';
+
     public const ROLE_DELIVERY_RIDER = 'delivery_rider';
 
     public const SUPPORTED_ROLES = [
@@ -77,6 +81,16 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->hasOne(ServiceProvider::class);
     }
 
+    public function rider(): HasOne
+    {
+        return $this->hasOne(Rider::class);
+    }
+
+    public function isDeliveryRider(): bool
+    {
+        return $this->hasRole(self::ROLE_DELIVERY_RIDER);
+    }
+
     public function cart(): HasOne
     {
         return $this->hasOne(Cart::class);
@@ -85,6 +99,11 @@ class User extends Authenticatable implements MustVerifyEmail
     public function orders(): HasMany
     {
         return $this->hasMany(Order::class);
+    }
+
+    public function payments(): HasMany
+    {
+        return $this->hasMany(Payment::class);
     }
 
     public function assignRole(string $role): bool

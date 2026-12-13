@@ -2,10 +2,7 @@
 
 namespace Tests\Feature;
 
-use App\Models\Merchant;
 use App\Models\Order;
-use App\Models\Product;
-use App\Models\Shop;
 use App\Models\User;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Laravel\Sanctum\Sanctum;
@@ -60,7 +57,7 @@ class CartOrderTest extends TestCase
         $this->postJson('/api/cart/items', ['product_id' => $product->id, 'quantity' => 2])
             ->assertOk();
 
-        $response = $this->postJson('/api/cart/checkout')
+        $response = $this->postJson('/api/cart/checkout', $this->deliveryPayload())
             ->assertCreated();
 
         $orderId = $response->json('data.id');
@@ -91,7 +88,7 @@ class CartOrderTest extends TestCase
             ->assertOk();
         $product->update(['stock' => 0]);
 
-        $this->postJson('/api/cart/checkout')
+        $this->postJson('/api/cart/checkout', $this->deliveryPayload())
             ->assertConflict();
         $this->assertDatabaseHas('cart_items', [
             'product_id' => $product->id,
@@ -99,6 +96,35 @@ class CartOrderTest extends TestCase
         ]);
         $this->assertDatabaseMissing('orders', ['user_id' => $customer->id]);
         $this->assertSame(0, $product->fresh()->stock);
+    }
+
+    public function test_competing_carts_cannot_oversell_the_last_stock_unit(): void
+    {
+        $firstCustomer = User::factory()->create(['role' => User::ROLE_CUSTOMER]);
+        $secondCustomer = User::factory()->create(['role' => User::ROLE_CUSTOMER]);
+        [$product] = $this->catalogFixture();
+        $product->update(['stock' => 1]);
+
+        Sanctum::actingAs($firstCustomer);
+        $this->postJson('/api/cart/items', ['product_id' => $product->id, 'quantity' => 1])->assertOk();
+        Sanctum::actingAs($secondCustomer);
+        $this->postJson('/api/cart/items', ['product_id' => $product->id, 'quantity' => 1])->assertOk();
+
+        Sanctum::actingAs($firstCustomer);
+        $this->postJson('/api/cart/checkout', $this->deliveryPayload())->assertCreated();
+        Sanctum::actingAs($secondCustomer);
+        $this->postJson('/api/cart/checkout', $this->deliveryPayload())->assertConflict();
+
+        $this->assertSame(0, $product->fresh()->stock);
+        $this->assertSame(1, Order::query()
+            ->join('order_items as items', 'orders.id', '=', 'items.order_id')
+            ->where('items.product_id', $product->id)
+            ->count());
+        $this->assertDatabaseHas('cart_items', [
+            'cart_id' => $secondCustomer->cart()->firstOrFail()->id,
+            'product_id' => $product->id,
+            'quantity' => 1,
+        ]);
     }
 
     public function test_customer_cannot_view_another_customers_order(): void
@@ -109,7 +135,7 @@ class CartOrderTest extends TestCase
 
         Sanctum::actingAs($customer);
         $this->postJson('/api/cart/items', ['product_id' => $product->id, 'quantity' => 1])->assertOk();
-        $orderId = $this->postJson('/api/cart/checkout')->assertCreated()->json('data.id');
+        $orderId = $this->postJson('/api/cart/checkout', $this->deliveryPayload())->assertCreated()->json('data.id');
 
         Sanctum::actingAs($other);
         $this->getJson("/api/orders/{$orderId}")->assertNotFound();
@@ -121,7 +147,7 @@ class CartOrderTest extends TestCase
         [$product, $merchant] = $this->catalogFixture();
         Sanctum::actingAs($customer);
         $this->postJson('/api/cart/items', ['product_id' => $product->id, 'quantity' => 1])->assertOk();
-        $orderId = $this->postJson('/api/cart/checkout')->assertCreated()->json('data.id');
+        $orderId = $this->postJson('/api/cart/checkout', $this->deliveryPayload())->assertCreated()->json('data.id');
 
         $item = Order::findOrFail($orderId)->items()->firstOrFail();
         Sanctum::actingAs($merchant->user);
@@ -136,6 +162,114 @@ class CartOrderTest extends TestCase
         Sanctum::actingAs($otherMerchantUser);
         $this->patchJson("/api/merchant/order-items/{$item->id}/status", ['status' => 'cancelled'])
             ->assertNotFound();
+    }
+
+    public function test_checkout_requires_valid_delivery_details_and_persists_them(): void
+    {
+        $customer = User::factory()->create(['role' => User::ROLE_CUSTOMER]);
+        [$product] = $this->catalogFixture();
+        Sanctum::actingAs($customer);
+
+        $this->postJson('/api/cart/items', ['product_id' => $product->id, 'quantity' => 1])->assertOk();
+
+        $this->postJson('/api/cart/checkout', [])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors([
+                'delivery_name',
+                'delivery_phone',
+                'delivery_address',
+                'delivery_city',
+            ]);
+
+        $response = $this->postJson('/api/cart/checkout', $this->deliveryPayload())
+            ->assertCreated();
+
+        $this->assertDatabaseHas('orders', [
+            'id' => $response->json('data.id'),
+            'delivery_name' => 'Verification Customer',
+            'delivery_phone' => '+254700000000',
+            'delivery_address' => '12 Test Street',
+            'delivery_city' => 'Nairobi',
+        ]);
+        $this->postJson('/api/cart/checkout', $this->deliveryPayload())
+            ->assertUnprocessable();
+    }
+
+    public function test_customer_can_cancel_pending_order_and_stock_is_restored(): void
+    {
+        $customer = User::factory()->create(['role' => User::ROLE_CUSTOMER]);
+        [$product] = $this->catalogFixture();
+        Sanctum::actingAs($customer);
+
+        $this->postJson('/api/cart/items', ['product_id' => $product->id, 'quantity' => 2])->assertOk();
+        $orderId = $this->postJson('/api/cart/checkout', $this->deliveryPayload())->assertCreated()->json('data.id');
+
+        $this->postJson("/api/orders/{$orderId}/cancel")
+            ->assertOk()
+            ->assertJsonPath('data.status', 'cancelled');
+
+        $this->assertSame(5, $product->fresh()->stock);
+        $this->assertDatabaseHas('order_items', [
+            'order_id' => $orderId,
+            'status' => 'cancelled',
+        ]);
+
+        $this->postJson("/api/orders/{$orderId}/cancel")
+            ->assertUnprocessable();
+    }
+
+    public function test_customer_cannot_cancel_completed_order_and_cannot_cancel_another_customer_order(): void
+    {
+        $customer = User::factory()->create(['role' => User::ROLE_CUSTOMER]);
+        $other = User::factory()->create(['role' => User::ROLE_CUSTOMER]);
+        [$product, $merchant] = $this->catalogFixture();
+        Sanctum::actingAs($customer);
+
+        $this->postJson('/api/cart/items', ['product_id' => $product->id, 'quantity' => 1])->assertOk();
+        $orderId = $this->postJson('/api/cart/checkout', $this->deliveryPayload())->assertCreated()->json('data.id');
+
+        $item = Order::findOrFail($orderId)->items()->firstOrFail();
+        Sanctum::actingAs($merchant->user);
+        $this->patchJson("/api/merchant/order-items/{$item->id}/status", ['status' => 'confirmed'])->assertOk();
+        $this->patchJson("/api/merchant/order-items/{$item->id}/status", ['status' => 'completed'])->assertOk();
+
+        Sanctum::actingAs($customer);
+        $this->postJson("/api/orders/{$orderId}/cancel")
+            ->assertUnprocessable();
+
+        Sanctum::actingAs($other);
+        $this->postJson("/api/orders/{$orderId}/cancel")
+            ->assertNotFound();
+    }
+
+    public function test_merchant_cancellation_restocks_stock_and_rejects_invalid_transitions(): void
+    {
+        $customer = User::factory()->create(['role' => User::ROLE_CUSTOMER]);
+        [$product, $merchant] = $this->catalogFixture();
+        Sanctum::actingAs($customer);
+
+        $this->postJson('/api/cart/items', ['product_id' => $product->id, 'quantity' => 2])->assertOk();
+        $orderId = $this->postJson('/api/cart/checkout', $this->deliveryPayload())->assertCreated()->json('data.id');
+        $item = Order::findOrFail($orderId)->items()->firstOrFail();
+
+        Sanctum::actingAs($merchant->user);
+        $this->patchJson("/api/merchant/order-items/{$item->id}/status", ['status' => 'completed'])
+            ->assertUnprocessable();
+        $this->patchJson("/api/merchant/order-items/{$item->id}/status", ['status' => 'cancelled'])
+            ->assertOk();
+
+        $this->assertSame(5, $product->fresh()->stock);
+    }
+
+    private function deliveryPayload(): array
+    {
+        return [
+            'delivery_name' => 'Verification Customer',
+            'delivery_phone' => '+254700000000',
+            'delivery_address' => '12 Test Street',
+            'delivery_city' => 'Nairobi',
+            'delivery_notes' => 'Call before arrival',
+        ];
     }
 
     private function catalogFixture(): array

@@ -1,0 +1,3126 @@
+{
+  "records": [
+    {
+      "role": "customer",
+      "width": 360,
+      "theme": "light",
+      "route": "/",
+      "url": "/",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [
+        "Your local\nmarketplace."
+      ],
+      "sections": [
+        {
+          "tag": "SECTION",
+          "heading": "Your local\nmarketplace.",
+          "text": "Your neighborhood marketplace\nYour local\nmarketplace.\n\nBrowse local shops, products and se",
+          "visible": true,
+          "rect": [
+            360,
+            813
+          ]
+        },
+        {
+          "tag": "SECTION",
+          "heading": "Good finds, close to home",
+          "text": "SHOP LOCAL\nGood finds, close to home\n\nBrowse fresh food and everyday essentials from nearb",
+          "visible": true,
+          "rect": [
+            328,
+            393
+          ]
+        },
+        {
+          "tag": "SECTION",
+          "heading": "Everything closer to home",
+          "text": "ONE LOCAL MARKETPLACE\n\nEverything closer to home\n\nDiscover local services, neighborhood me",
+          "visible": true,
+          "rect": [
+            360,
+            928
+          ]
+        },
+        {
+          "tag": "SECTION",
+          "heading": "Local finds, everyday needs, in one place.",
+          "text": "ABOUT PICKNPAY\n\nLocal finds, everyday needs, in one place.\n\nPicknPay brings nearby merchan",
+          "visible": true,
+          "rect": [
+            360,
+            702
+          ]
+        },
+        {
+          "tag": "SECTION",
+          "heading": "How PicknPay works",
+          "text": "SIMPLE BY DESIGN\n\nHow PicknPay works\n\nFind what you need locally, make an informed choice,",
+          "visible": true,
+          "rect": [
+            360,
+            777
+          ]
+        },
+        {
+          "tag": "SECTION",
+          "heading": "Everything you need,\ncloser than ever.",
+          "text": "✦\nYOUR NEXT DISCOVERY STARTS HERE\nEverything you need,\ncloser than ever.\n\nConnect with loc",
+          "visible": true,
+          "rect": [
+            360,
+            409
+          ]
+        }
+      ],
+      "body": "Welcome to PicknPay\nYour neighborhood, one marketplace.\nExplore →\nP\nPicknPay\nOpen menu\nShops\nServices\nDelivery\nSign in\nGet started\n✦\nShop from local businesses\n✦\nDiscover trusted service providers\n✦\nChoose delivery or pickup\n✦\nFind options that fit your budget\n✦\nShop from local businesses\n✦\nDiscover",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 360,
+      "theme": "light",
+      "route": "/dashboard",
+      "url": "/dashboard",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 360,
+      "theme": "light",
+      "route": "/business-applications",
+      "url": "/business-applications",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 360,
+      "theme": "light",
+      "route": "/cart",
+      "url": "/cart",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 360,
+      "theme": "light",
+      "route": "/orders",
+      "url": "/orders",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 360,
+      "theme": "light",
+      "route": "/orders/1",
+      "url": "/orders/1",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 360,
+      "theme": "light",
+      "route": "/notifications",
+      "url": "/notifications",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 360,
+      "theme": "light",
+      "route": "/profile",
+      "url": "/profile",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 360,
+      "theme": "light",
+      "route": "/budget",
+      "url": "/budget",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 360,
+      "theme": "light",
+      "route": "/settings",
+      "url": "/settings",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 360,
+      "theme": "light",
+      "route": "/shops",
+      "url": "/shops",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 360,
+      "theme": "light",
+      "route": "/shops/1",
+      "url": "/shops/1",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 360,
+      "theme": "light",
+      "route": "/products",
+      "url": "/products",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 360,
+      "theme": "light",
+      "route": "/products/1",
+      "url": "/products/1",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 360,
+      "theme": "light",
+      "route": "/services",
+      "url": "/services",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "interactive",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 360,
+      "theme": "light",
+      "route": "/services/1",
+      "url": "/services/1",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 360,
+      "theme": "light",
+      "route": "/marketplace",
+      "url": "/marketplace",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 360,
+      "theme": "light",
+      "route": "/marketplace/merchants",
+      "url": "/marketplace/merchants",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 360,
+      "theme": "light",
+      "route": "/marketplace/merchants/groceries",
+      "url": "/marketplace/merchants/groceries",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 360,
+      "theme": "light",
+      "route": "/marketplace/services",
+      "url": "/marketplace/services",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 360,
+      "theme": "light",
+      "route": "/marketplace/services/home-services",
+      "url": "/marketplace/services/home-services",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 360,
+      "theme": "light",
+      "route": "/rider-application",
+      "url": "/rider-application",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 360,
+      "theme": "dark",
+      "route": "/",
+      "url": "/",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [
+        "Your local\nmarketplace."
+      ],
+      "sections": [
+        {
+          "tag": "SECTION",
+          "heading": "Your local\nmarketplace.",
+          "text": "Your neighborhood marketplace\nYour local\nmarketplace.\n\nBrowse local shops, products and se",
+          "visible": true,
+          "rect": [
+            360,
+            813
+          ]
+        },
+        {
+          "tag": "SECTION",
+          "heading": "Good finds, close to home",
+          "text": "SHOP LOCAL\nGood finds, close to home\n\nBrowse fresh food and everyday essentials from nearb",
+          "visible": true,
+          "rect": [
+            328,
+            393
+          ]
+        },
+        {
+          "tag": "SECTION",
+          "heading": "Everything closer to home",
+          "text": "ONE LOCAL MARKETPLACE\n\nEverything closer to home\n\nDiscover local services, neighborhood me",
+          "visible": true,
+          "rect": [
+            360,
+            928
+          ]
+        },
+        {
+          "tag": "SECTION",
+          "heading": "Local finds, everyday needs, in one place.",
+          "text": "ABOUT PICKNPAY\n\nLocal finds, everyday needs, in one place.\n\nPicknPay brings nearby merchan",
+          "visible": true,
+          "rect": [
+            360,
+            702
+          ]
+        },
+        {
+          "tag": "SECTION",
+          "heading": "How PicknPay works",
+          "text": "SIMPLE BY DESIGN\n\nHow PicknPay works\n\nFind what you need locally, make an informed choice,",
+          "visible": true,
+          "rect": [
+            360,
+            777
+          ]
+        },
+        {
+          "tag": "SECTION",
+          "heading": "Everything you need,\ncloser than ever.",
+          "text": "✦\nYOUR NEXT DISCOVERY STARTS HERE\nEverything you need,\ncloser than ever.\n\nConnect with loc",
+          "visible": true,
+          "rect": [
+            360,
+            409
+          ]
+        }
+      ],
+      "body": "Welcome to PicknPay\nYour neighborhood, one marketplace.\nExplore →\nP\nPicknPay\nOpen menu\nShops\nServices\nDelivery\nSign in\nGet started\n✦\nShop from local businesses\n✦\nDiscover trusted service providers\n✦\nChoose delivery or pickup\n✦\nFind options that fit your budget\n✦\nShop from local businesses\n✦\nDiscover",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 360,
+      "theme": "dark",
+      "route": "/dashboard",
+      "url": "/dashboard",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 360,
+      "theme": "dark",
+      "route": "/business-applications",
+      "url": "/business-applications",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 360,
+      "theme": "dark",
+      "route": "/cart",
+      "url": "/cart",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 360,
+      "theme": "dark",
+      "route": "/orders",
+      "url": "/orders",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 360,
+      "theme": "dark",
+      "route": "/orders/1",
+      "url": "/orders/1",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 360,
+      "theme": "dark",
+      "route": "/notifications",
+      "url": "/notifications",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 360,
+      "theme": "dark",
+      "route": "/profile",
+      "url": "/profile",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 360,
+      "theme": "dark",
+      "route": "/budget",
+      "url": "/budget",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 360,
+      "theme": "dark",
+      "route": "/settings",
+      "url": "/settings",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 360,
+      "theme": "dark",
+      "route": "/shops",
+      "url": "/shops",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 360,
+      "theme": "dark",
+      "route": "/shops/1",
+      "url": "/shops/1",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 360,
+      "theme": "dark",
+      "route": "/products",
+      "url": "/products",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 360,
+      "theme": "dark",
+      "route": "/products/1",
+      "url": "/products/1",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 360,
+      "theme": "dark",
+      "route": "/services",
+      "url": "/services",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 360,
+      "theme": "dark",
+      "route": "/services/1",
+      "url": "/services/1",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 360,
+      "theme": "dark",
+      "route": "/marketplace",
+      "url": "/marketplace",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 360,
+      "theme": "dark",
+      "route": "/marketplace/merchants",
+      "url": "/marketplace/merchants",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 360,
+      "theme": "dark",
+      "route": "/marketplace/merchants/groceries",
+      "url": "/marketplace/merchants/groceries",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 360,
+      "theme": "dark",
+      "route": "/marketplace/services",
+      "url": "/marketplace/services",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 360,
+      "theme": "dark",
+      "route": "/marketplace/services/home-services",
+      "url": "/marketplace/services/home-services",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 360,
+      "theme": "dark",
+      "route": "/rider-application",
+      "url": "/rider-application",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 1440,
+      "theme": "light",
+      "route": "/",
+      "url": "/",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [
+        "Your local\nmarketplace."
+      ],
+      "sections": [
+        {
+          "tag": "SECTION",
+          "heading": "Your local\nmarketplace.",
+          "text": "Your neighborhood marketplace\nYour local\nmarketplace.\n\nBrowse local shops, products and se",
+          "visible": true,
+          "rect": [
+            1425,
+            615
+          ]
+        },
+        {
+          "tag": "SECTION",
+          "heading": "Good finds, close to home",
+          "text": "SHOP LOCAL\nGood finds, close to home\n\nBrowse fresh food and everyday essentials from nearb",
+          "visible": true,
+          "rect": [
+            592,
+            487
+          ]
+        },
+        {
+          "tag": "SECTION",
+          "heading": "Everything closer to home",
+          "text": "ONE LOCAL MARKETPLACE\n\nEverything closer to home\n\nDiscover local services, neighborhood me",
+          "visible": true,
+          "rect": [
+            1152,
+            832
+          ]
+        },
+        {
+          "tag": "SECTION",
+          "heading": "Local finds, everyday needs, in one place.",
+          "text": "ABOUT PICKNPAY\n\nLocal finds, everyday needs, in one place.\n\nPicknPay brings nearby merchan",
+          "visible": true,
+          "rect": [
+            1425,
+            475
+          ]
+        },
+        {
+          "tag": "SECTION",
+          "heading": "How PicknPay works",
+          "text": "SIMPLE BY DESIGN\n\nHow PicknPay works\n\nFind what you need locally, make an informed choice,",
+          "visible": true,
+          "rect": [
+            1425,
+            500
+          ]
+        },
+        {
+          "tag": "SECTION",
+          "heading": "Everything you need,\ncloser than ever.",
+          "text": "✦\nYOUR NEXT DISCOVERY STARTS HERE\nEverything you need,\ncloser than ever.\n\nConnect with loc",
+          "visible": true,
+          "rect": [
+            1152,
+            302
+          ]
+        }
+      ],
+      "body": "Welcome to PicknPay\nYour neighborhood, one marketplace.\nExplore →\nP\nPicknPay\nShops\nServices\nDelivery\nSign in\nGet started\n✦\nShop from local businesses\n✦\nDiscover trusted service providers\n✦\nChoose delivery or pickup\n✦\nFind options that fit your budget\n✦\nShop from local businesses\n✦\nDiscover trusted s",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 1440,
+      "theme": "light",
+      "route": "/dashboard",
+      "url": "/dashboard",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 1440,
+      "theme": "light",
+      "route": "/business-applications",
+      "url": "/business-applications",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 1440,
+      "theme": "light",
+      "route": "/cart",
+      "url": "/cart",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 1440,
+      "theme": "light",
+      "route": "/orders",
+      "url": "/orders",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 1440,
+      "theme": "light",
+      "route": "/orders/1",
+      "url": "/orders/1",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 1440,
+      "theme": "light",
+      "route": "/notifications",
+      "url": "/notifications",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 1440,
+      "theme": "light",
+      "route": "/profile",
+      "url": "/profile",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 1440,
+      "theme": "light",
+      "route": "/budget",
+      "url": "/budget",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 1440,
+      "theme": "light",
+      "route": "/settings",
+      "url": "/settings",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 1440,
+      "theme": "light",
+      "route": "/shops",
+      "url": "/shops",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 1440,
+      "theme": "light",
+      "route": "/shops/1",
+      "url": "/shops/1",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 1440,
+      "theme": "light",
+      "route": "/products",
+      "url": "/products",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 1440,
+      "theme": "light",
+      "route": "/products/1",
+      "url": "/products/1",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 1440,
+      "theme": "light",
+      "route": "/services",
+      "url": "/services",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 1440,
+      "theme": "light",
+      "route": "/services/1",
+      "url": "/services/1",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 1440,
+      "theme": "light",
+      "route": "/marketplace",
+      "url": "/marketplace",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 1440,
+      "theme": "light",
+      "route": "/marketplace/merchants",
+      "url": "/marketplace/merchants",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 1440,
+      "theme": "light",
+      "route": "/marketplace/merchants/groceries",
+      "url": "/marketplace/merchants/groceries",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 1440,
+      "theme": "light",
+      "route": "/marketplace/services",
+      "url": "/marketplace/services",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 1440,
+      "theme": "light",
+      "route": "/marketplace/services/home-services",
+      "url": "/marketplace/services/home-services",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 1440,
+      "theme": "light",
+      "route": "/rider-application",
+      "url": "/rider-application",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 1440,
+      "theme": "dark",
+      "route": "/",
+      "url": "/",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [
+        "Your local\nmarketplace."
+      ],
+      "sections": [
+        {
+          "tag": "SECTION",
+          "heading": "Your local\nmarketplace.",
+          "text": "Your neighborhood marketplace\nYour local\nmarketplace.\n\nBrowse local shops, products and se",
+          "visible": true,
+          "rect": [
+            1425,
+            615
+          ]
+        },
+        {
+          "tag": "SECTION",
+          "heading": "Good finds, close to home",
+          "text": "SHOP LOCAL\nGood finds, close to home\n\nBrowse fresh food and everyday essentials from nearb",
+          "visible": true,
+          "rect": [
+            592,
+            487
+          ]
+        },
+        {
+          "tag": "SECTION",
+          "heading": "Everything closer to home",
+          "text": "ONE LOCAL MARKETPLACE\n\nEverything closer to home\n\nDiscover local services, neighborhood me",
+          "visible": true,
+          "rect": [
+            1152,
+            832
+          ]
+        },
+        {
+          "tag": "SECTION",
+          "heading": "Local finds, everyday needs, in one place.",
+          "text": "ABOUT PICKNPAY\n\nLocal finds, everyday needs, in one place.\n\nPicknPay brings nearby merchan",
+          "visible": true,
+          "rect": [
+            1425,
+            475
+          ]
+        },
+        {
+          "tag": "SECTION",
+          "heading": "How PicknPay works",
+          "text": "SIMPLE BY DESIGN\n\nHow PicknPay works\n\nFind what you need locally, make an informed choice,",
+          "visible": true,
+          "rect": [
+            1425,
+            500
+          ]
+        },
+        {
+          "tag": "SECTION",
+          "heading": "Everything you need,\ncloser than ever.",
+          "text": "✦\nYOUR NEXT DISCOVERY STARTS HERE\nEverything you need,\ncloser than ever.\n\nConnect with loc",
+          "visible": true,
+          "rect": [
+            1152,
+            302
+          ]
+        }
+      ],
+      "body": "Welcome to PicknPay\nYour neighborhood, one marketplace.\nExplore →\nP\nPicknPay\nShops\nServices\nDelivery\nSign in\nGet started\n✦\nShop from local businesses\n✦\nDiscover trusted service providers\n✦\nChoose delivery or pickup\n✦\nFind options that fit your budget\n✦\nShop from local businesses\n✦\nDiscover trusted s",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 1440,
+      "theme": "dark",
+      "route": "/dashboard",
+      "url": "/dashboard",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 1440,
+      "theme": "dark",
+      "route": "/business-applications",
+      "url": "/business-applications",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 1440,
+      "theme": "dark",
+      "route": "/cart",
+      "url": "/cart",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 1440,
+      "theme": "dark",
+      "route": "/orders",
+      "url": "/orders",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 1440,
+      "theme": "dark",
+      "route": "/orders/1",
+      "url": "/orders/1",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 1440,
+      "theme": "dark",
+      "route": "/notifications",
+      "url": "/notifications",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 1440,
+      "theme": "dark",
+      "route": "/profile",
+      "url": "/profile",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 1440,
+      "theme": "dark",
+      "route": "/budget",
+      "url": "/budget",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 1440,
+      "theme": "dark",
+      "route": "/settings",
+      "url": "/settings",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "interactive",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 1440,
+      "theme": "dark",
+      "route": "/shops",
+      "url": "/shops",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 1440,
+      "theme": "dark",
+      "route": "/shops/1",
+      "url": "/shops/1",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 1440,
+      "theme": "dark",
+      "route": "/products",
+      "url": "/products",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 1440,
+      "theme": "dark",
+      "route": "/products/1",
+      "url": "/products/1",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 1440,
+      "theme": "dark",
+      "route": "/services",
+      "url": "/services",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 1440,
+      "theme": "dark",
+      "route": "/services/1",
+      "url": "/services/1",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 1440,
+      "theme": "dark",
+      "route": "/marketplace",
+      "url": "/marketplace",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 1440,
+      "theme": "dark",
+      "route": "/marketplace/merchants",
+      "url": "/marketplace/merchants",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 1440,
+      "theme": "dark",
+      "route": "/marketplace/merchants/groceries",
+      "url": "/marketplace/merchants/groceries",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 1440,
+      "theme": "dark",
+      "route": "/marketplace/services",
+      "url": "/marketplace/services",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 1440,
+      "theme": "dark",
+      "route": "/marketplace/services/home-services",
+      "url": "/marketplace/services/home-services",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer",
+      "width": 1440,
+      "theme": "dark",
+      "route": "/rider-application",
+      "url": "/rider-application",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "merchant",
+      "width": 360,
+      "theme": "light",
+      "route": "/merchant/dashboard",
+      "url": "/merchant/dashboard",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking merchant access...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "merchant",
+      "width": 360,
+      "theme": "light",
+      "route": "/merchant/orders",
+      "url": "/merchant/orders",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking merchant access...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "merchant",
+      "width": 360,
+      "theme": "light",
+      "route": "/merchant/shops/1",
+      "url": "/merchant/shops/1",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking merchant access...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "merchant",
+      "width": 360,
+      "theme": "dark",
+      "route": "/merchant/dashboard",
+      "url": "/merchant/dashboard",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking merchant access...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "merchant",
+      "width": 360,
+      "theme": "dark",
+      "route": "/merchant/orders",
+      "url": "/merchant/orders",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking merchant access...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "merchant",
+      "width": 360,
+      "theme": "dark",
+      "route": "/merchant/shops/1",
+      "url": "/merchant/shops/1",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking merchant access...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "merchant",
+      "width": 1440,
+      "theme": "light",
+      "route": "/merchant/dashboard",
+      "url": "/merchant/dashboard",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking merchant access...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "merchant",
+      "width": 1440,
+      "theme": "light",
+      "route": "/merchant/orders",
+      "url": "/merchant/orders",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking merchant access...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "merchant",
+      "width": 1440,
+      "theme": "light",
+      "route": "/merchant/shops/1",
+      "url": "/merchant/shops/1",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking merchant access...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "merchant",
+      "width": 1440,
+      "theme": "dark",
+      "route": "/merchant/dashboard",
+      "url": "/merchant/dashboard",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking merchant access...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help",
+      "ready": "interactive",
+      "hiddenSections": []
+    },
+    {
+      "role": "merchant",
+      "width": 1440,
+      "theme": "dark",
+      "route": "/merchant/orders",
+      "url": "/merchant/orders",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking merchant access...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help",
+      "ready": "interactive",
+      "hiddenSections": []
+    },
+    {
+      "role": "merchant",
+      "width": 1440,
+      "theme": "dark",
+      "route": "/merchant/shops/1",
+      "url": "/merchant/shops/1",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking merchant access...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help",
+      "ready": "interactive",
+      "hiddenSections": []
+    },
+    {
+      "role": "service_provider",
+      "width": 360,
+      "theme": "light",
+      "route": "/service-provider/dashboard",
+      "url": "/service-provider/dashboard",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking provider access...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "service_provider",
+      "width": 360,
+      "theme": "dark",
+      "route": "/service-provider/dashboard",
+      "url": "/service-provider/dashboard",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking provider access...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "service_provider",
+      "width": 1440,
+      "theme": "light",
+      "route": "/service-provider/dashboard",
+      "url": "/service-provider/dashboard",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking provider access...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help",
+      "ready": "loading",
+      "hiddenSections": []
+    },
+    {
+      "role": "service_provider",
+      "width": 1440,
+      "theme": "dark",
+      "route": "/service-provider/dashboard",
+      "url": "/service-provider/dashboard",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking provider access...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "delivery_rider",
+      "width": 360,
+      "theme": "light",
+      "route": "/rider/dashboard",
+      "url": "/rider/dashboard",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking rider access...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "delivery_rider",
+      "width": 360,
+      "theme": "dark",
+      "route": "/rider/dashboard",
+      "url": "/rider/dashboard",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking rider access...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "delivery_rider",
+      "width": 1440,
+      "theme": "light",
+      "route": "/rider/dashboard",
+      "url": "/rider/dashboard",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking rider access...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "delivery_rider",
+      "width": 1440,
+      "theme": "dark",
+      "route": "/rider/dashboard",
+      "url": "/rider/dashboard",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking rider access...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "administrator",
+      "width": 360,
+      "theme": "light",
+      "route": "/admin/dashboard",
+      "url": "/admin/dashboard",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Verifying administrator access...",
+      "ready": "interactive",
+      "hiddenSections": []
+    },
+    {
+      "role": "administrator",
+      "width": 360,
+      "theme": "light",
+      "route": "/admin/business",
+      "url": "/admin/business",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Verifying administrator access...",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "administrator",
+      "width": 360,
+      "theme": "light",
+      "route": "/admin/customers",
+      "url": "/admin/customers",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Verifying administrator access...",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "administrator",
+      "width": 360,
+      "theme": "light",
+      "route": "/admin/deliveries",
+      "url": "/admin/deliveries",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Verifying administrator access...",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "administrator",
+      "width": 360,
+      "theme": "light",
+      "route": "/admin/riders",
+      "url": "/admin/riders",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Verifying administrator access...",
+      "ready": "interactive",
+      "hiddenSections": []
+    },
+    {
+      "role": "administrator",
+      "width": 360,
+      "theme": "dark",
+      "route": "/admin/dashboard",
+      "url": "/admin/dashboard",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Verifying administrator access...",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "administrator",
+      "width": 360,
+      "theme": "dark",
+      "route": "/admin/business",
+      "url": "/admin/business",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Verifying administrator access...",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "administrator",
+      "width": 360,
+      "theme": "dark",
+      "route": "/admin/customers",
+      "url": "/admin/customers",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Verifying administrator access...",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "administrator",
+      "width": 360,
+      "theme": "dark",
+      "route": "/admin/deliveries",
+      "url": "/admin/deliveries",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Verifying administrator access...",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "administrator",
+      "width": 360,
+      "theme": "dark",
+      "route": "/admin/riders",
+      "url": "/admin/riders",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Verifying administrator access...",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "administrator",
+      "width": 1440,
+      "theme": "light",
+      "route": "/admin/dashboard",
+      "url": "/admin/dashboard",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Verifying administrator access...",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "administrator",
+      "width": 1440,
+      "theme": "light",
+      "route": "/admin/business",
+      "url": "/admin/business",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Verifying administrator access...",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "administrator",
+      "width": 1440,
+      "theme": "light",
+      "route": "/admin/customers",
+      "url": "/admin/customers",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Verifying administrator access...",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "administrator",
+      "width": 1440,
+      "theme": "light",
+      "route": "/admin/deliveries",
+      "url": "/admin/deliveries",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Verifying administrator access...",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "administrator",
+      "width": 1440,
+      "theme": "light",
+      "route": "/admin/riders",
+      "url": "/admin/riders",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Verifying administrator access...",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "administrator",
+      "width": 1440,
+      "theme": "dark",
+      "route": "/admin/dashboard",
+      "url": "/admin/dashboard",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Verifying administrator access...",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "administrator",
+      "width": 1440,
+      "theme": "dark",
+      "route": "/admin/business",
+      "url": "/admin/business",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Verifying administrator access...",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "administrator",
+      "width": 1440,
+      "theme": "dark",
+      "route": "/admin/customers",
+      "url": "/admin/customers",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Verifying administrator access...",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "administrator",
+      "width": 1440,
+      "theme": "dark",
+      "route": "/admin/deliveries",
+      "url": "/admin/deliveries",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Verifying administrator access...",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "administrator",
+      "width": 1440,
+      "theme": "dark",
+      "route": "/admin/riders",
+      "url": "/admin/riders",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Verifying administrator access...",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer (public route)",
+      "width": 360,
+      "theme": "light",
+      "route": "/login",
+      "url": "/login",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [
+        "Sign in to your account"
+      ],
+      "sections": [
+        {
+          "tag": "SECTION",
+          "heading": "Sign in to your account",
+          "text": "PicknPay\n\nWELCOME BACK\n\nSign in to your account\n\nAccess your local shops, services, and ma",
+          "visible": true,
+          "rect": [
+            336,
+            590
+          ]
+        }
+      ],
+      "body": "PicknPay\n\nWELCOME BACK\n\nSign in to your account\n\nAccess your local shops, services, and marketplace activities.\n\nEmail address\nPassword\nShow\nForgot password?\nSign in\n\nNew to PicknPay? Create an account\n\nBy continuing, you agree to PicknPay Terms and Conditions and Privacy Policy .\n\nPicknPay\n\nShop fr",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer (public route)",
+      "width": 360,
+      "theme": "light",
+      "route": "/signup",
+      "url": "/signup",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [
+        "Create your account"
+      ],
+      "sections": [
+        {
+          "tag": "SECTION",
+          "heading": "Create your account",
+          "text": "PicknPay\n\nJOIN PICKNPAY\n\nCreate your account\n\nDiscover local shops, services, and convenie",
+          "visible": true,
+          "rect": [
+            336,
+            694
+          ]
+        }
+      ],
+      "body": "PicknPay\n\nJOIN PICKNPAY\n\nCreate your account\n\nDiscover local shops, services, and convenient delivery.\n\nFull name\nEmail address\nPassword\nConfirm password\nCreate account\n\nAlready have an account? Sign in\n\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer (public route)",
+      "width": 360,
+      "theme": "light",
+      "route": "/register",
+      "url": "/register",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [
+        "Create your account"
+      ],
+      "sections": [
+        {
+          "tag": "SECTION",
+          "heading": "Create your account",
+          "text": "PicknPay\n\nJOIN PICKNPAY\n\nCreate your account\n\nDiscover local shops, services, and convenie",
+          "visible": true,
+          "rect": [
+            336,
+            694
+          ]
+        }
+      ],
+      "body": "PicknPay\n\nJOIN PICKNPAY\n\nCreate your account\n\nDiscover local shops, services, and convenient delivery.\n\nFull name\nEmail address\nPassword\nConfirm password\nCreate account\n\nAlready have an account? Sign in\n\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.",
+      "ready": "interactive",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer (public route)",
+      "width": 360,
+      "theme": "light",
+      "route": "/forgot-password",
+      "url": "/forgot-password",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [
+        "Reset your password"
+      ],
+      "sections": [
+        {
+          "tag": "SECTION",
+          "heading": "Reset your password",
+          "text": "PicknPay\nReset your password\n\nEnter your account email to request a password reset link.\n\n",
+          "visible": true,
+          "rect": [
+            336,
+            416
+          ]
+        }
+      ],
+      "body": "PicknPay\nReset your password\n\nEnter your account email to request a password reset link.\n\nEmail address\nSend reset link\nBack to sign in\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer (public route)",
+      "width": 360,
+      "theme": "light",
+      "route": "/reset-password",
+      "url": "/reset-password",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [
+        "Choose a new password"
+      ],
+      "sections": [
+        {
+          "tag": "SECTION",
+          "heading": "Choose a new password",
+          "text": "PicknPay\nChoose a new password\nReset password",
+          "visible": true,
+          "rect": [
+            336,
+            346
+          ]
+        }
+      ],
+      "body": "PicknPay\nChoose a new password\nReset password\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nD",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer (public route)",
+      "width": 360,
+      "theme": "light",
+      "route": "/terms",
+      "url": "/terms",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [
+        "Marketplace access"
+      ],
+      "sections": [],
+      "body": "TERMS OF SERVICE\n\nMarketplace access\n\nBy using PicknPay you agree to browse local merchants and services responsibly, keep order details accurate and follow local marketplace guidelines.\n\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHo",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer (public route)",
+      "width": 360,
+      "theme": "light",
+      "route": "/privacy",
+      "url": "/privacy",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [
+        "Your data stays protected"
+      ],
+      "sections": [],
+      "body": "PRIVACY POLICY\n\nYour data stays protected\n\nPicknPay uses customer data to improve shopping recommendations, order fulfillment and service discovery. We keep information limited to what supports a better local marketplace experience.\n\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer (public route)",
+      "width": 360,
+      "theme": "light",
+      "route": "/help",
+      "url": "/help",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [
+        "We’re here to help"
+      ],
+      "sections": [],
+      "body": "HELP & SUPPORT\n\nWe’re here to help\n\nContact support for account help, delivery questions, marketplace issues or service provider follow-up.\n\nEmail: support@picknpay.co.ke\n\nPhone: +254 727 555 076\n\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer (public route)",
+      "width": 360,
+      "theme": "light",
+      "route": "/delivery",
+      "url": "/marketplace",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer (public route)",
+      "width": 360,
+      "theme": "dark",
+      "route": "/login",
+      "url": "/login",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [
+        "Sign in to your account"
+      ],
+      "sections": [
+        {
+          "tag": "SECTION",
+          "heading": "Sign in to your account",
+          "text": "PicknPay\n\nWELCOME BACK\n\nSign in to your account\n\nAccess your local shops, services, and ma",
+          "visible": true,
+          "rect": [
+            336,
+            590
+          ]
+        }
+      ],
+      "body": "PicknPay\n\nWELCOME BACK\n\nSign in to your account\n\nAccess your local shops, services, and marketplace activities.\n\nEmail address\nPassword\nShow\nForgot password?\nSign in\n\nNew to PicknPay? Create an account\n\nBy continuing, you agree to PicknPay Terms and Conditions and Privacy Policy .\n\nPicknPay\n\nShop fr",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer (public route)",
+      "width": 360,
+      "theme": "dark",
+      "route": "/signup",
+      "url": "/signup",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [
+        "Create your account"
+      ],
+      "sections": [
+        {
+          "tag": "SECTION",
+          "heading": "Create your account",
+          "text": "PicknPay\n\nJOIN PICKNPAY\n\nCreate your account\n\nDiscover local shops, services, and convenie",
+          "visible": true,
+          "rect": [
+            336,
+            694
+          ]
+        }
+      ],
+      "body": "PicknPay\n\nJOIN PICKNPAY\n\nCreate your account\n\nDiscover local shops, services, and convenient delivery.\n\nFull name\nEmail address\nPassword\nConfirm password\nCreate account\n\nAlready have an account? Sign in\n\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer (public route)",
+      "width": 360,
+      "theme": "dark",
+      "route": "/register",
+      "url": "/register",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [
+        "Create your account"
+      ],
+      "sections": [
+        {
+          "tag": "SECTION",
+          "heading": "Create your account",
+          "text": "PicknPay\n\nJOIN PICKNPAY\n\nCreate your account\n\nDiscover local shops, services, and convenie",
+          "visible": true,
+          "rect": [
+            336,
+            694
+          ]
+        }
+      ],
+      "body": "PicknPay\n\nJOIN PICKNPAY\n\nCreate your account\n\nDiscover local shops, services, and convenient delivery.\n\nFull name\nEmail address\nPassword\nConfirm password\nCreate account\n\nAlready have an account? Sign in\n\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer (public route)",
+      "width": 360,
+      "theme": "dark",
+      "route": "/forgot-password",
+      "url": "/forgot-password",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [
+        "Reset your password"
+      ],
+      "sections": [
+        {
+          "tag": "SECTION",
+          "heading": "Reset your password",
+          "text": "PicknPay\nReset your password\n\nEnter your account email to request a password reset link.\n\n",
+          "visible": true,
+          "rect": [
+            336,
+            416
+          ]
+        }
+      ],
+      "body": "PicknPay\nReset your password\n\nEnter your account email to request a password reset link.\n\nEmail address\nSend reset link\nBack to sign in\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer (public route)",
+      "width": 360,
+      "theme": "dark",
+      "route": "/reset-password",
+      "url": "/reset-password",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [
+        "Choose a new password"
+      ],
+      "sections": [
+        {
+          "tag": "SECTION",
+          "heading": "Choose a new password",
+          "text": "PicknPay\nChoose a new password\nReset password",
+          "visible": true,
+          "rect": [
+            336,
+            346
+          ]
+        }
+      ],
+      "body": "PicknPay\nChoose a new password\nReset password\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nD",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer (public route)",
+      "width": 360,
+      "theme": "dark",
+      "route": "/terms",
+      "url": "/terms",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [
+        "Marketplace access"
+      ],
+      "sections": [],
+      "body": "TERMS OF SERVICE\n\nMarketplace access\n\nBy using PicknPay you agree to browse local merchants and services responsibly, keep order details accurate and follow local marketplace guidelines.\n\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHo",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer (public route)",
+      "width": 360,
+      "theme": "dark",
+      "route": "/privacy",
+      "url": "/privacy",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [
+        "Your data stays protected"
+      ],
+      "sections": [],
+      "body": "PRIVACY POLICY\n\nYour data stays protected\n\nPicknPay uses customer data to improve shopping recommendations, order fulfillment and service discovery. We keep information limited to what supports a better local marketplace experience.\n\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer (public route)",
+      "width": 360,
+      "theme": "dark",
+      "route": "/help",
+      "url": "/help",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [
+        "We’re here to help"
+      ],
+      "sections": [],
+      "body": "HELP & SUPPORT\n\nWe’re here to help\n\nContact support for account help, delivery questions, marketplace issues or service provider follow-up.\n\nEmail: support@picknpay.co.ke\n\nPhone: +254 727 555 076\n\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer (public route)",
+      "width": 360,
+      "theme": "dark",
+      "route": "/delivery",
+      "url": "/marketplace",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer (public route)",
+      "width": 1440,
+      "theme": "light",
+      "route": "/login",
+      "url": "/login",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [
+        "Sign in to your account"
+      ],
+      "sections": [
+        {
+          "tag": "SECTION",
+          "heading": "Sign in to your account",
+          "text": "PicknPay\n\nWELCOME BACK\n\nSign in to your account\n\nAccess your local shops, services, and ma",
+          "visible": true,
+          "rect": [
+            384,
+            598
+          ]
+        }
+      ],
+      "body": "PicknPay\n\nWELCOME BACK\n\nSign in to your account\n\nAccess your local shops, services, and marketplace activities.\n\nEmail address\nPassword\nShow\nForgot password?\nSign in\n\nNew to PicknPay? Create an account\n\nBy continuing, you agree to PicknPay Terms and Conditions and Privacy Policy .\n\nPicknPay\n\nShop fr",
+      "ready": "interactive",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer (public route)",
+      "width": 1440,
+      "theme": "light",
+      "route": "/signup",
+      "url": "/signup",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [
+        "Create your account"
+      ],
+      "sections": [
+        {
+          "tag": "SECTION",
+          "heading": "Create your account",
+          "text": "PicknPay\n\nJOIN PICKNPAY\n\nCreate your account\n\nDiscover local shops, services, and convenie",
+          "visible": true,
+          "rect": [
+            384,
+            666
+          ]
+        }
+      ],
+      "body": "PicknPay\n\nJOIN PICKNPAY\n\nCreate your account\n\nDiscover local shops, services, and convenient delivery.\n\nFull name\nEmail address\nPassword\nConfirm password\nCreate account\n\nAlready have an account? Sign in\n\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.",
+      "ready": "interactive",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer (public route)",
+      "width": 1440,
+      "theme": "light",
+      "route": "/register",
+      "url": "/register",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [
+        "Create your account"
+      ],
+      "sections": [
+        {
+          "tag": "SECTION",
+          "heading": "Create your account",
+          "text": "PicknPay\n\nJOIN PICKNPAY\n\nCreate your account\n\nDiscover local shops, services, and convenie",
+          "visible": true,
+          "rect": [
+            384,
+            666
+          ]
+        }
+      ],
+      "body": "PicknPay\n\nJOIN PICKNPAY\n\nCreate your account\n\nDiscover local shops, services, and convenient delivery.\n\nFull name\nEmail address\nPassword\nConfirm password\nCreate account\n\nAlready have an account? Sign in\n\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer (public route)",
+      "width": 1440,
+      "theme": "light",
+      "route": "/forgot-password",
+      "url": "/forgot-password",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [
+        "Reset your password"
+      ],
+      "sections": [
+        {
+          "tag": "SECTION",
+          "heading": "Reset your password",
+          "text": "PicknPay\nReset your password\n\nEnter your account email to request a password reset link.\n\n",
+          "visible": true,
+          "rect": [
+            384,
+            380
+          ]
+        }
+      ],
+      "body": "PicknPay\nReset your password\n\nEnter your account email to request a password reset link.\n\nEmail address\nSend reset link\nBack to sign in\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer (public route)",
+      "width": 1440,
+      "theme": "light",
+      "route": "/reset-password",
+      "url": "/reset-password",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [
+        "Choose a new password"
+      ],
+      "sections": [
+        {
+          "tag": "SECTION",
+          "heading": "Choose a new password",
+          "text": "PicknPay\nChoose a new password\nReset password",
+          "visible": true,
+          "rect": [
+            384,
+            346
+          ]
+        }
+      ],
+      "body": "PicknPay\nChoose a new password\nReset password\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nD",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer (public route)",
+      "width": 1440,
+      "theme": "light",
+      "route": "/terms",
+      "url": "/terms",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [
+        "Marketplace access"
+      ],
+      "sections": [],
+      "body": "TERMS OF SERVICE\n\nMarketplace access\n\nBy using PicknPay you agree to browse local merchants and services responsibly, keep order details accurate and follow local marketplace guidelines.\n\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHo",
+      "ready": "loading",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer (public route)",
+      "width": 1440,
+      "theme": "light",
+      "route": "/privacy",
+      "url": "/privacy",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [
+        "Your data stays protected"
+      ],
+      "sections": [],
+      "body": "PRIVACY POLICY\n\nYour data stays protected\n\nPicknPay uses customer data to improve shopping recommendations, order fulfillment and service discovery. We keep information limited to what supports a better local marketplace experience.\n\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and",
+      "ready": "interactive",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer (public route)",
+      "width": 1440,
+      "theme": "light",
+      "route": "/help",
+      "url": "/help",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [
+        "We’re here to help"
+      ],
+      "sections": [],
+      "body": "HELP & SUPPORT\n\nWe’re here to help\n\nContact support for account help, delivery questions, marketplace issues or service provider follow-up.\n\nEmail: support@picknpay.co.ke\n\nPhone: +254 727 555 076\n\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer (public route)",
+      "width": 1440,
+      "theme": "light",
+      "route": "/delivery",
+      "url": "/marketplace",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "loading",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer (public route)",
+      "width": 1440,
+      "theme": "dark",
+      "route": "/login",
+      "url": "/login",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [
+        "Sign in to your account"
+      ],
+      "sections": [
+        {
+          "tag": "SECTION",
+          "heading": "Sign in to your account",
+          "text": "PicknPay\n\nWELCOME BACK\n\nSign in to your account\n\nAccess your local shops, services, and ma",
+          "visible": true,
+          "rect": [
+            384,
+            598
+          ]
+        }
+      ],
+      "body": "PicknPay\n\nWELCOME BACK\n\nSign in to your account\n\nAccess your local shops, services, and marketplace activities.\n\nEmail address\nPassword\nShow\nForgot password?\nSign in\n\nNew to PicknPay? Create an account\n\nBy continuing, you agree to PicknPay Terms and Conditions and Privacy Policy .\n\nPicknPay\n\nShop fr",
+      "ready": "interactive",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer (public route)",
+      "width": 1440,
+      "theme": "dark",
+      "route": "/signup",
+      "url": "/signup",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [
+        "Create your account"
+      ],
+      "sections": [
+        {
+          "tag": "SECTION",
+          "heading": "Create your account",
+          "text": "PicknPay\n\nJOIN PICKNPAY\n\nCreate your account\n\nDiscover local shops, services, and convenie",
+          "visible": true,
+          "rect": [
+            384,
+            666
+          ]
+        }
+      ],
+      "body": "PicknPay\n\nJOIN PICKNPAY\n\nCreate your account\n\nDiscover local shops, services, and convenient delivery.\n\nFull name\nEmail address\nPassword\nConfirm password\nCreate account\n\nAlready have an account? Sign in\n\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.",
+      "ready": "interactive",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer (public route)",
+      "width": 1440,
+      "theme": "dark",
+      "route": "/register",
+      "url": "/register",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [
+        "Create your account"
+      ],
+      "sections": [
+        {
+          "tag": "SECTION",
+          "heading": "Create your account",
+          "text": "PicknPay\n\nJOIN PICKNPAY\n\nCreate your account\n\nDiscover local shops, services, and convenie",
+          "visible": true,
+          "rect": [
+            384,
+            666
+          ]
+        }
+      ],
+      "body": "PicknPay\n\nJOIN PICKNPAY\n\nCreate your account\n\nDiscover local shops, services, and convenient delivery.\n\nFull name\nEmail address\nPassword\nConfirm password\nCreate account\n\nAlready have an account? Sign in\n\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer (public route)",
+      "width": 1440,
+      "theme": "dark",
+      "route": "/forgot-password",
+      "url": "/forgot-password",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [
+        "Reset your password"
+      ],
+      "sections": [
+        {
+          "tag": "SECTION",
+          "heading": "Reset your password",
+          "text": "PicknPay\nReset your password\n\nEnter your account email to request a password reset link.\n\n",
+          "visible": true,
+          "rect": [
+            384,
+            380
+          ]
+        }
+      ],
+      "body": "PicknPay\nReset your password\n\nEnter your account email to request a password reset link.\n\nEmail address\nSend reset link\nBack to sign in\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport",
+      "ready": "loading",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer (public route)",
+      "width": 1440,
+      "theme": "dark",
+      "route": "/reset-password",
+      "url": "/reset-password",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [
+        "Choose a new password"
+      ],
+      "sections": [
+        {
+          "tag": "SECTION",
+          "heading": "Choose a new password",
+          "text": "PicknPay\nChoose a new password\nReset password",
+          "visible": true,
+          "rect": [
+            384,
+            346
+          ]
+        }
+      ],
+      "body": "PicknPay\nChoose a new password\nReset password\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nD",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer (public route)",
+      "width": 1440,
+      "theme": "dark",
+      "route": "/terms",
+      "url": "/terms",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [
+        "Marketplace access"
+      ],
+      "sections": [],
+      "body": "TERMS OF SERVICE\n\nMarketplace access\n\nBy using PicknPay you agree to browse local merchants and services responsibly, keep order details accurate and follow local marketplace guidelines.\n\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHo",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer (public route)",
+      "width": 1440,
+      "theme": "dark",
+      "route": "/privacy",
+      "url": "/privacy",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [
+        "Your data stays protected"
+      ],
+      "sections": [],
+      "body": "PRIVACY POLICY\n\nYour data stays protected\n\nPicknPay uses customer data to improve shopping recommendations, order fulfillment and service discovery. We keep information limited to what supports a better local marketplace experience.\n\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer (public route)",
+      "width": 1440,
+      "theme": "dark",
+      "route": "/help",
+      "url": "/help",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [
+        "We’re here to help"
+      ],
+      "sections": [],
+      "body": "HELP & SUPPORT\n\nWe’re here to help\n\nContact support for account help, delivery questions, marketplace issues or service provider follow-up.\n\nEmail: support@picknpay.co.ke\n\nPhone: +254 727 555 076\n\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick",
+      "ready": "complete",
+      "hiddenSections": []
+    },
+    {
+      "role": "customer (public route)",
+      "width": 1440,
+      "theme": "dark",
+      "route": "/delivery",
+      "url": "/marketplace",
+      "title": "PicknPay | Your Local Marketplace",
+      "main": true,
+      "mainVisible": true,
+      "h1": [],
+      "sections": [],
+      "body": "Checking your session...\nPicknPay\n\nShop from nearby merchants, get everyday essentials, and find local service providers.\n\nQuick links\nHome\nMarketplace\nShops\nServices\nOrders\nAccount\nSupport\nHelp and support\nTerms of service\nPrivacy policy\nYour account\nSign in\nCreate an account\nDashboard\nNeed help?\n\n",
+      "ready": "interactive",
+      "hiddenSections": []
+    }
+  ],
+  "errors": [
+    "Page review: customer 360px light /dashboard rendered /dashboard; main=true; h1=[]",
+    "Page review: customer 360px light /business-applications rendered /business-applications; main=true; h1=[]",
+    "Page review: customer 360px light /cart rendered /cart; main=true; h1=[]",
+    "Page review: customer 360px light /orders rendered /orders; main=true; h1=[]",
+    "Page review: customer 360px light /orders/1 rendered /orders/1; main=true; h1=[]",
+    "Page review: customer 360px light /notifications rendered /notifications; main=true; h1=[]",
+    "Page review: customer 360px light /profile rendered /profile; main=true; h1=[]",
+    "Page review: customer 360px light /budget rendered /budget; main=true; h1=[]",
+    "Page review: customer 360px light /settings rendered /settings; main=true; h1=[]",
+    "Page review: customer 360px light /shops rendered /shops; main=true; h1=[]",
+    "Page review: customer 360px light /shops/1 rendered /shops/1; main=true; h1=[]",
+    "Page review: customer 360px light /products rendered /products; main=true; h1=[]",
+    "Page review: customer 360px light /products/1 rendered /products/1; main=true; h1=[]",
+    "Page review: customer 360px light /services rendered /services; main=true; h1=[]",
+    "Page review: customer 360px light /services/1 rendered /services/1; main=true; h1=[]",
+    "Page review: customer 360px light /marketplace rendered /marketplace; main=true; h1=[]",
+    "Page review: customer 360px light /marketplace/merchants rendered /marketplace/merchants; main=true; h1=[]",
+    "Page review: customer 360px light /marketplace/merchants/groceries rendered /marketplace/merchants/groceries; main=true; h1=[]",
+    "Page review: customer 360px light /marketplace/services rendered /marketplace/services; main=true; h1=[]",
+    "Page review: customer 360px light /marketplace/services/home-services rendered /marketplace/services/home-services; main=true; h1=[]",
+    "Page review: customer 360px light /rider-application rendered /rider-application; main=true; h1=[]",
+    "Page review: customer 360px dark /dashboard rendered /dashboard; main=true; h1=[]",
+    "Page review: customer 360px dark /business-applications rendered /business-applications; main=true; h1=[]",
+    "Page review: customer 360px dark /cart rendered /cart; main=true; h1=[]",
+    "Page review: customer 360px dark /orders rendered /orders; main=true; h1=[]",
+    "Page review: customer 360px dark /orders/1 rendered /orders/1; main=true; h1=[]",
+    "Page review: customer 360px dark /notifications rendered /notifications; main=true; h1=[]",
+    "Page review: customer 360px dark /profile rendered /profile; main=true; h1=[]",
+    "Page review: customer 360px dark /budget rendered /budget; main=true; h1=[]",
+    "Page review: customer 360px dark /settings rendered /settings; main=true; h1=[]",
+    "Page review: customer 360px dark /shops rendered /shops; main=true; h1=[]",
+    "Page review: customer 360px dark /shops/1 rendered /shops/1; main=true; h1=[]",
+    "Page review: customer 360px dark /products rendered /products; main=true; h1=[]",
+    "Page review: customer 360px dark /products/1 rendered /products/1; main=true; h1=[]",
+    "Page review: customer 360px dark /services rendered /services; main=true; h1=[]",
+    "Page review: customer 360px dark /services/1 rendered /services/1; main=true; h1=[]",
+    "Page review: customer 360px dark /marketplace rendered /marketplace; main=true; h1=[]",
+    "Page review: customer 360px dark /marketplace/merchants rendered /marketplace/merchants; main=true; h1=[]",
+    "Page review: customer 360px dark /marketplace/merchants/groceries rendered /marketplace/merchants/groceries; main=true; h1=[]",
+    "Page review: customer 360px dark /marketplace/services rendered /marketplace/services; main=true; h1=[]",
+    "Page review: customer 360px dark /marketplace/services/home-services rendered /marketplace/services/home-services; main=true; h1=[]",
+    "Page review: customer 360px dark /rider-application rendered /rider-application; main=true; h1=[]",
+    "Page review: customer 1440px light /dashboard rendered /dashboard; main=true; h1=[]",
+    "Page review: customer 1440px light /business-applications rendered /business-applications; main=true; h1=[]",
+    "Page review: customer 1440px light /cart rendered /cart; main=true; h1=[]",
+    "Page review: customer 1440px light /orders rendered /orders; main=true; h1=[]",
+    "Page review: customer 1440px light /orders/1 rendered /orders/1; main=true; h1=[]",
+    "Page review: customer 1440px light /notifications rendered /notifications; main=true; h1=[]",
+    "Page review: customer 1440px light /profile rendered /profile; main=true; h1=[]",
+    "Page review: customer 1440px light /budget rendered /budget; main=true; h1=[]",
+    "Page review: customer 1440px light /settings rendered /settings; main=true; h1=[]",
+    "Page review: customer 1440px light /shops rendered /shops; main=true; h1=[]",
+    "Page review: customer 1440px light /shops/1 rendered /shops/1; main=true; h1=[]",
+    "Page review: customer 1440px light /products rendered /products; main=true; h1=[]",
+    "Page review: customer 1440px light /products/1 rendered /products/1; main=true; h1=[]",
+    "Page review: customer 1440px light /services rendered /services; main=true; h1=[]",
+    "Page review: customer 1440px light /services/1 rendered /services/1; main=true; h1=[]",
+    "Page review: customer 1440px light /marketplace rendered /marketplace; main=true; h1=[]",
+    "Page review: customer 1440px light /marketplace/merchants rendered /marketplace/merchants; main=true; h1=[]",
+    "Page review: customer 1440px light /marketplace/merchants/groceries rendered /marketplace/merchants/groceries; main=true; h1=[]",
+    "Page review: customer 1440px light /marketplace/services rendered /marketplace/services; main=true; h1=[]",
+    "Page review: customer 1440px light /marketplace/services/home-services rendered /marketplace/services/home-services; main=true; h1=[]",
+    "Page review: customer 1440px light /rider-application rendered /rider-application; main=true; h1=[]",
+    "Page review: customer 1440px dark /dashboard rendered /dashboard; main=true; h1=[]",
+    "Page review: customer 1440px dark /business-applications rendered /business-applications; main=true; h1=[]",
+    "Page review: customer 1440px dark /cart rendered /cart; main=true; h1=[]",
+    "Page review: customer 1440px dark /orders rendered /orders; main=true; h1=[]",
+    "Page review: customer 1440px dark /orders/1 rendered /orders/1; main=true; h1=[]",
+    "Page review: customer 1440px dark /notifications rendered /notifications; main=true; h1=[]",
+    "Page review: customer 1440px dark /profile rendered /profile; main=true; h1=[]",
+    "Page review: customer 1440px dark /budget rendered /budget; main=true; h1=[]",
+    "Page review: customer 1440px dark /settings rendered /settings; main=true; h1=[]",
+    "Page review: customer 1440px dark /shops rendered /shops; main=true; h1=[]",
+    "Page review: customer 1440px dark /shops/1 rendered /shops/1; main=true; h1=[]",
+    "Page review: customer 1440px dark /products rendered /products; main=true; h1=[]",
+    "Page review: customer 1440px dark /products/1 rendered /products/1; main=true; h1=[]",
+    "Page review: customer 1440px dark /services rendered /services; main=true; h1=[]",
+    "Page review: customer 1440px dark /services/1 rendered /services/1; main=true; h1=[]",
+    "Page review: customer 1440px dark /marketplace rendered /marketplace; main=true; h1=[]",
+    "Page review: customer 1440px dark /marketplace/merchants rendered /marketplace/merchants; main=true; h1=[]",
+    "Page review: customer 1440px dark /marketplace/merchants/groceries rendered /marketplace/merchants/groceries; main=true; h1=[]",
+    "Page review: customer 1440px dark /marketplace/services rendered /marketplace/services; main=true; h1=[]",
+    "Page review: customer 1440px dark /marketplace/services/home-services rendered /marketplace/services/home-services; main=true; h1=[]",
+    "Page review: customer 1440px dark /rider-application rendered /rider-application; main=true; h1=[]",
+    "Page review: merchant 360px light /merchant/dashboard rendered /merchant/dashboard; main=true; h1=[]",
+    "Page review: merchant 360px light /merchant/orders rendered /merchant/orders; main=true; h1=[]",
+    "Page review: merchant 360px light /merchant/shops/1 rendered /merchant/shops/1; main=true; h1=[]",
+    "Page review: merchant 360px dark /merchant/dashboard rendered /merchant/dashboard; main=true; h1=[]",
+    "Page review: merchant 360px dark /merchant/orders rendered /merchant/orders; main=true; h1=[]",
+    "Page review: merchant 360px dark /merchant/shops/1 rendered /merchant/shops/1; main=true; h1=[]",
+    "Page review: merchant 1440px light /merchant/dashboard rendered /merchant/dashboard; main=true; h1=[]",
+    "Page review: merchant 1440px light /merchant/orders rendered /merchant/orders; main=true; h1=[]",
+    "Page review: merchant 1440px light /merchant/shops/1 rendered /merchant/shops/1; main=true; h1=[]",
+    "Page review: merchant 1440px dark /merchant/dashboard rendered /merchant/dashboard; main=true; h1=[]",
+    "Page review: merchant 1440px dark /merchant/orders rendered /merchant/orders; main=true; h1=[]",
+    "Page review: merchant 1440px dark /merchant/shops/1 rendered /merchant/shops/1; main=true; h1=[]",
+    "Page review: service_provider 360px light /service-provider/dashboard rendered /service-provider/dashboard; main=true; h1=[]",
+    "Page review: service_provider 360px dark /service-provider/dashboard rendered /service-provider/dashboard; main=true; h1=[]",
+    "Page review: service_provider 1440px light /service-provider/dashboard rendered /service-provider/dashboard; main=true; h1=[]",
+    "Page review: service_provider 1440px dark /service-provider/dashboard rendered /service-provider/dashboard; main=true; h1=[]",
+    "Page review: delivery_rider 360px light /rider/dashboard rendered /rider/dashboard; main=true; h1=[]",
+    "Page review: delivery_rider 360px dark /rider/dashboard rendered /rider/dashboard; main=true; h1=[]",
+    "Page review: delivery_rider 1440px light /rider/dashboard rendered /rider/dashboard; main=true; h1=[]",
+    "Page review: delivery_rider 1440px dark /rider/dashboard rendered /rider/dashboard; main=true; h1=[]",
+    "Page review: administrator 360px light /admin/dashboard rendered /admin/dashboard; main=true; h1=[]",
+    "Page review: administrator 360px light /admin/business rendered /admin/business; main=true; h1=[]",
+    "Page review: administrator 360px light /admin/customers rendered /admin/customers; main=true; h1=[]",
+    "Page review: administrator 360px light /admin/deliveries rendered /admin/deliveries; main=true; h1=[]",
+    "Page review: administrator 360px light /admin/riders rendered /admin/riders; main=true; h1=[]",
+    "Page review: administrator 360px dark /admin/dashboard rendered /admin/dashboard; main=true; h1=[]",
+    "Page review: administrator 360px dark /admin/business rendered /admin/business; main=true; h1=[]",
+    "Page review: administrator 360px dark /admin/customers rendered /admin/customers; main=true; h1=[]",
+    "Page review: administrator 360px dark /admin/deliveries rendered /admin/deliveries; main=true; h1=[]",
+    "Page review: administrator 360px dark /admin/riders rendered /admin/riders; main=true; h1=[]",
+    "Page review: administrator 1440px light /admin/dashboard rendered /admin/dashboard; main=true; h1=[]",
+    "Page review: administrator 1440px light /admin/business rendered /admin/business; main=true; h1=[]",
+    "Page review: administrator 1440px light /admin/customers rendered /admin/customers; main=true; h1=[]",
+    "Page review: administrator 1440px light /admin/deliveries rendered /admin/deliveries; main=true; h1=[]",
+    "Page review: administrator 1440px light /admin/riders rendered /admin/riders; main=true; h1=[]",
+    "Page review: administrator 1440px dark /admin/dashboard rendered /admin/dashboard; main=true; h1=[]",
+    "Page review: administrator 1440px dark /admin/business rendered /admin/business; main=true; h1=[]",
+    "Page review: administrator 1440px dark /admin/customers rendered /admin/customers; main=true; h1=[]",
+    "Page review: administrator 1440px dark /admin/deliveries rendered /admin/deliveries; main=true; h1=[]",
+    "Page review: administrator 1440px dark /admin/riders rendered /admin/riders; main=true; h1=[]"
+  ]
+}

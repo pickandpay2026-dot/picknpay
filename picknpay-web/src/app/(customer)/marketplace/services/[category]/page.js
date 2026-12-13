@@ -16,7 +16,7 @@ export default async function ServiceCategoryPage({ params }) {
         { label: "Dashboard", href: "/dashboard" },
         { label: "Marketplace", href: "/marketplace" },
         { label: "Services", href: "/marketplace/services" },
-        { label: catalog.title, href: `/marketplace/services/${category}` },
+        { label: title, href: `/marketplace/services/${category}` },
       ]}
     />
   );

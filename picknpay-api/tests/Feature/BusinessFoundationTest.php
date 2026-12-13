@@ -29,6 +29,29 @@ class BusinessFoundationTest extends TestCase
         $this->getJson('/api/service-provider/dashboard')->assertUnauthorized();
     }
 
+    public function test_admin_search_filters_work_with_portable_case_insensitive_matching(): void
+    {
+        $administrator = User::factory()->create(['role' => User::ROLE_ADMINISTRATOR]);
+        $owner = User::factory()->create(['role' => User::ROLE_CUSTOMER]);
+        $merchant = $owner->merchant()->create([
+            'business_name' => 'North Harbor Goods',
+            'status' => 'pending',
+        ]);
+        $shop = $merchant->shops()->create([
+            'name' => 'Riverside Pantry',
+            'category' => 'groceries',
+            'status' => 'pending',
+        ]);
+        Sanctum::actingAs($administrator);
+
+        $this->getJson('/api/admin/merchants?search=harbor')
+            ->assertOk()
+            ->assertJsonPath('data.0.id', $merchant->id);
+        $this->getJson('/api/admin/shops?search=RIVERSIDE')
+            ->assertOk()
+            ->assertJsonPath('data.0.id', $shop->id);
+    }
+
     public function test_customer_can_submit_business_application_without_changing_role(): void
     {
         $customer = User::factory()->create(['role' => User::ROLE_CUSTOMER]);
@@ -447,20 +470,101 @@ class BusinessFoundationTest extends TestCase
         $this->getJson('/api/marketplace/shops')
             ->assertOk()
             ->assertJsonFragment(['id' => $approvedShop->id])
-            ->assertJsonMissing(['id' => $draftShop->id]);
+            ->assertJsonMissing(['name' => 'Draft Shop']);
         $this->getJson("/api/marketplace/shops/{$draftShop->id}")->assertNotFound();
         $this->getJson('/api/marketplace/products')
             ->assertOk()
             ->assertJsonFragment(['id' => $visibleProduct->id])
-            ->assertJsonMissing(['id' => $hiddenProducts[0]->id])
-            ->assertJsonMissing(['id' => $hiddenProducts[1]->id])
-            ->assertJsonMissing(['id' => $hiddenProducts[2]->id]);
+            ->assertJsonMissing(['name' => 'Unavailable Product'])
+            ->assertJsonMissing(['name' => 'Out of Stock Product'])
+            ->assertJsonMissing(['name' => 'Draft Parent Product']);
         $this->getJson('/api/marketplace/services')
             ->assertOk()
             ->assertJsonFragment(['id' => $visibleService->id])
-            ->assertJsonMissing(['id' => $hiddenService->id])
-            ->assertJsonMissing(['id' => $unavailableService->id]);
+            ->assertJsonMissing(['name' => 'Draft Service'])
+            ->assertJsonMissing(['name' => 'Unavailable Service']);
         $this->getJson("/api/marketplace/products/{$hiddenProducts[0]->id}")->assertNotFound();
+    }
+
+    public function test_public_catalog_supports_search_category_sort_pagination_and_price_ranges(): void
+    {
+        $merchantUser = User::factory()->create(['role' => User::ROLE_MERCHANT]);
+        $providerUser = User::factory()->create(['role' => User::ROLE_SERVICE_PROVIDER]);
+        $merchant = $merchantUser->merchant()->create([
+            'business_name' => 'Filter Merchant',
+            'status' => 'approved',
+        ]);
+        $provider = $providerUser->serviceProvider()->create([
+            'display_name' => 'Filter Provider',
+            'status' => 'approved',
+        ]);
+        $shop = $merchant->shops()->create([
+            'name' => 'Filter Shop',
+            'category' => 'Groceries',
+            'status' => 'approved',
+        ]);
+
+        $cheapProduct = $shop->products()->create([
+            'name' => 'Cheap Tea',
+            'category' => 'Groceries',
+            'price_cents' => 500,
+            'stock' => 10,
+            'is_available' => true,
+            'status' => 'approved',
+        ]);
+        $expensiveProduct = $shop->products()->create([
+            'name' => 'Premium Tea',
+            'category' => 'Groceries',
+            'price_cents' => 2500,
+            'stock' => 10,
+            'is_available' => true,
+            'status' => 'approved',
+        ]);
+        $cheapService = $provider->services()->create([
+            'name' => 'Basic Cleaning',
+            'category' => 'Cleaning',
+            'price_cents' => 1000,
+            'is_available' => true,
+            'status' => 'approved',
+        ]);
+        $expensiveService = $provider->services()->create([
+            'name' => 'Deep Cleaning',
+            'category' => 'Cleaning',
+            'price_cents' => 5000,
+            'is_available' => true,
+            'status' => 'approved',
+        ]);
+
+        $this->getJson('/api/marketplace/products?search=Premium&category=Groceries&sort=price_cents&direction=asc')
+            ->assertOk()
+            ->assertJsonFragment(['id' => $expensiveProduct->id])
+            ->assertJsonMissing(['id' => $cheapProduct->id]);
+
+        $this->getJson('/api/marketplace/products?sort=name&direction=asc&per_page=1&page=2')
+            ->assertOk()
+            ->assertJsonCount(1, 'data')
+            ->assertJsonPath('meta.current_page', 2)
+            ->assertJsonPath('meta.per_page', 1);
+
+        $this->getJson('/api/marketplace/products?min_price_cents=2000&max_price_cents=3000')
+            ->assertOk()
+            ->assertJsonFragment(['id' => $expensiveProduct->id])
+            ->assertJsonMissing(['id' => $cheapProduct->id]);
+
+        $this->getJson('/api/marketplace/services?min_price_cents=900&max_price_cents=1500')
+            ->assertOk()
+            ->assertJsonFragment(['id' => $cheapService->id])
+            ->assertJsonMissing(['id' => $expensiveService->id]);
+
+        $this->getJson('/api/marketplace/products?min_price_cents=-1')
+            ->assertUnprocessable();
+        $this->getJson('/api/marketplace/products?min_price_cents=3000&max_price_cents=2000')
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['min_price_cents']);
+
+        $this->getJson('/api/marketplace/shops?category=groceries&sort=name&direction=asc')
+            ->assertOk()
+            ->assertJsonFragment(['id' => $shop->id]);
     }
 
     public function test_product_image_validation_rejects_non_images(): void

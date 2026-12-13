@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { Bell, Menu, UserRound, X } from "lucide-react";
+import { Bell, LogOut, Menu, UserRound, X } from "lucide-react";
 import Sidebar from "@/components/layout/Sidebar";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/AuthContext";
@@ -107,9 +107,11 @@ export default function Header() {
           <button
             type="button"
             onClick={handleLogout}
+            aria-label="Log out"
             className="inline-flex h-10 items-center rounded-xl border border-white/10 bg-white/[0.03] px-3 text-sm text-muted transition hover:bg-white/[0.08] hover:text-ink"
           >
-            Logout
+            <LogOut size={16} aria-hidden="true" className="sm:hidden" />
+            <span className="hidden sm:inline">Logout</span>
           </button>
         </div>
       </div>

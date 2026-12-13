@@ -14,7 +14,7 @@ const landingSlides = [
     items: [
       { name: "Fresh groceries", image: "/images/grocery-pnp.jpg", detail: "Everyday essentials", href: "/shops" },
       { name: "Market produce", image: "/images/fresh-food-pnp.jpg", detail: "Fresh from local shops", href: "/shops" },
-      { name: "Home essentials", image: "/images/household-pnp.jpg", detail: "Useful things for home", href: "/shops" },
+      { name: "Home essentials", image: "/images/household-cleaning.jpg", detail: "Useful things for home", href: "/shops" },
     ],
   },
   {

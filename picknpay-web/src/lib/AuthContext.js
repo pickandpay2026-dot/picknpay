@@ -5,7 +5,9 @@ import { authApi } from "@/lib/api";
 
 const AuthContext = createContext(null);
 const TOKEN_KEY = "picknpay_auth_token";
-const SUPPORTED_ROLES = new Set(["customer", "administrator", "merchant", "service_provider"]);
+const CUSTOMER_LOCATION_KEY = "picknpay_customer_location";
+const LEGACY_AUTO_LOCATION = "Ngong, Nairobi";
+const SUPPORTED_ROLES = new Set(["customer", "administrator", "merchant", "service_provider", "delivery_rider"]);
 
 function hasSupportedRole(user) {
   return Boolean(user?.role && SUPPORTED_ROLES.has(user.role));
@@ -19,7 +21,6 @@ export function AuthProvider({ children }) {
   const clearSession = useCallback(() => {
     window.localStorage.removeItem(TOKEN_KEY);
     window.localStorage.removeItem("picknpay_customer_name");
-    window.localStorage.removeItem("picknpay_customer_location");
     setToken(null);
     setUser(null);
   }, []);
@@ -40,6 +41,10 @@ export function AuthProvider({ children }) {
   }, [clearSession]);
 
   useEffect(() => {
+    if (window.localStorage.getItem(CUSTOMER_LOCATION_KEY) === LEGACY_AUTO_LOCATION) {
+      window.localStorage.removeItem(CUSTOMER_LOCATION_KEY);
+    }
+
     const storedToken = window.localStorage.getItem(TOKEN_KEY);
     if (!storedToken) {
       window.queueMicrotask(() => setIsLoading(false));
@@ -123,6 +128,7 @@ export function AuthProvider({ children }) {
       isAdministrator: user?.role === "administrator",
       isMerchant: user?.role === "merchant",
       isServiceProvider: user?.role === "service_provider",
+      isDeliveryRider: user?.role === "delivery_rider",
       isLoading,
       persistSession,
       refreshUser,

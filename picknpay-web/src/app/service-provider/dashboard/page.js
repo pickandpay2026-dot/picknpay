@@ -116,9 +116,25 @@ export default function ServiceProviderDashboardPage() {
         <h1 className="mt-2 text-2xl font-bold">Service dashboard</h1>
       </header>
       {feedback && <p role="status" className="rounded-xl border border-aqua/20 bg-aqua/10 px-4 py-3 text-sm text-aqua">{feedback}</p>}
-      {error && <p role="alert" className="rounded-xl border border-rose-400/20 bg-rose-400/10 px-4 py-3 text-sm text-rose-300">{error}</p>}
+      {error && (
+        <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-400/20 bg-rose-400/10 px-4 py-3 text-sm text-rose-300">
+          <p>{error}</p>
+          <button
+            type="button"
+            onClick={() => {
+              const controller = new AbortController();
+              loadDashboard(controller.signal);
+            }}
+            className="rounded-lg border border-border px-3 py-2 text-xs font-semibold text-ink"
+          >
+            Try again
+          </button>
+        </div>
+      )}
 
-      {loading ? <p role="status" className="text-sm text-muted">Loading provider data…</p> : data ? (
+      {loading ? <p role="status" className="text-sm text-muted">Loading provider data…</p> : error ? (
+        <p className="rounded-2xl border border-border p-6 text-sm text-muted">Service-provider data is unavailable.</p>
+      ) : data ? (
         <>
           <section className="grid gap-3 sm:grid-cols-2">
             <article className="rounded-2xl border border-white/[0.08] bg-white/[0.035] p-4">

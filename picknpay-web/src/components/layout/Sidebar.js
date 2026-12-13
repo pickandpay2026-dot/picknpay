@@ -12,6 +12,7 @@ const navItems = [
   [
     { href: "/budget", label: "Budget" },
     { href: "/orders", label: "Orders" },
+    { href: "/rider-application", label: "Rider application" },
     { href: "/business-applications", label: "Business applications" },
     { href: "/notifications", label: "Notifications" },
     { href: "/profile", label: "Profile" },

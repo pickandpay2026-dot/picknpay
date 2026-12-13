@@ -5,17 +5,8 @@ import { useEffect, useState } from "react";
 import { authApi } from "@/lib/api";
 import { useAuth } from "@/lib/AuthContext";
 import CustomerHeader from "@/components/dashboard/CustomerHeader";
-import HeroCarousel from "@/components/HeroCarousel";
 import MarketplaceDiscovery from "@/components/dashboard/MarketplaceDiscovery";
-import ReviewsCommunity from "@/components/dashboard/ReviewsCommunity";
-import {
-  customerProfile,
-  dashboardSlides,
-  merchantCategories,
-  serviceCategories,
-  reviews,
-  communityHighlights,
-} from "@/lib/mock/dashboard";
+import { merchantCategories, serviceCategories } from "@/lib/mock/dashboard";
 
 const sections = [
   { key: "shops", title: "Approved shops", kind: "merchant", href: "/marketplace/merchants" },
@@ -42,11 +33,13 @@ export default function DashboardPage() {
   const [catalog, setCatalog] = useState({ shops: [], products: [], services: [] });
   const [loading, setLoading] = useState(true);
   const [errors, setErrors] = useState({});
+  const [loadAttempt, setLoadAttempt] = useState(0);
 
   useEffect(() => {
     const controller = new AbortController();
     async function loadCatalog() {
       setLoading(true);
+      setErrors({});
       const results = await Promise.allSettled(
         sections.map((section) => listingApi[section.key]({ per_page: 4 }, { signal: controller.signal })),
       );
@@ -70,18 +63,20 @@ export default function DashboardPage() {
 
     loadCatalog();
     return () => controller.abort();
-  }, []);
+  }, [loadAttempt]);
+
+  function retryCatalog() {
+    setLoadAttempt((attempt) => attempt + 1);
+  }
 
   return (
     <div className="space-y-7 pb-10">
       <CustomerHeader
         profile={{
-          ...customerProfile,
-          name: user?.name || customerProfile.name,
+          name: user?.name,
+          location: user?.location,
         }}
       />
-
-      <HeroCarousel slides={dashboardSlides} />
 
       <MarketplaceDiscovery
         merchantCategories={merchantCategories}
@@ -92,7 +87,7 @@ export default function DashboardPage() {
         <section className="glass-panel rounded-[26px] p-4 sm:p-5">
           <div className="flex items-center justify-between gap-3">
             <div>
-              <p className="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-aqua">Budget-wise picks</p>
+              <p className="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-aqua">Browse options</p>
               <h2 className="mt-2 text-xl font-bold text-ink">Products and services</h2>
             </div>
             <Link href="/marketplace" className="text-sm font-semibold text-brand hover:underline">Browse</Link>
@@ -102,6 +97,14 @@ export default function DashboardPage() {
             <p role="status" className="mt-4 rounded-2xl border border-border p-4 text-sm text-muted">Loading recommendations…</p>
           ) : (
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              {(errors.products || errors.services) && (
+                <div role="alert" className="col-span-full rounded-xl border border-rose-400/20 bg-rose-400/10 p-4 text-sm text-rose-700 dark:text-rose-200">
+                  <p>Some products or services could not be loaded.</p>
+                  <button type="button" onClick={retryCatalog} className="mt-2 font-semibold underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">
+                    Try again
+                  </button>
+                </div>
+              )}
               {catalog.products.slice(0, 2).map((record) => (
                 <Link key={`product-${record.id}`} href={`/products/${record.id}`} className="rounded-2xl border border-border bg-surface/80 p-4 transition hover:border-brand/40">
                   <p className="text-xs uppercase tracking-wider text-muted">{record.category || "Product"}</p>
@@ -116,8 +119,8 @@ export default function DashboardPage() {
                   {price(record) && <p className="mt-3 text-sm font-bold text-brand">{price(record)}</p>}
                 </Link>
               ))}
-              {!catalog.products.length && !catalog.services.length && (
-                <p className="col-span-full rounded-2xl border border-dashed border-border p-5 text-sm text-muted">No budget recommendations are available right now.</p>
+              {!catalog.products.length && !catalog.services.length && !errors.products && !errors.services && (
+                <p className="col-span-full rounded-2xl border border-dashed border-border p-5 text-sm text-muted">No products or services are available right now.</p>
               )}
             </div>
           )}
@@ -126,14 +129,21 @@ export default function DashboardPage() {
         <section className="glass-panel rounded-[26px] p-4 sm:p-5">
           <div className="flex items-center justify-between gap-3">
             <div>
-              <p className="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-opal-lavender">Nearby recommendations</p>
-              <h2 className="mt-2 text-xl font-bold text-ink">Visited, rated and ordered</h2>
+              <p className="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-opal-lavender">Shop listings</p>
+              <h2 className="mt-2 text-xl font-bold text-ink">Available shops</h2>
             </div>
             <Link href="/shops" className="text-sm font-semibold text-brand hover:underline">Shops</Link>
           </div>
 
           {loading ? (
             <p role="status" className="mt-4 rounded-2xl border border-border p-4 text-sm text-muted">Loading nearby picks…</p>
+          ) : errors.shops ? (
+            <div role="alert" className="mt-4 rounded-xl border border-rose-400/20 bg-rose-400/10 p-4 text-sm text-rose-700 dark:text-rose-200">
+              <p>Shops could not be loaded.</p>
+              <button type="button" onClick={retryCatalog} className="mt-2 font-semibold underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">
+                Try again
+              </button>
+            </div>
           ) : catalog.shops.length ? (
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               {catalog.shops.slice(0, 4).map((shop) => (
@@ -145,12 +155,10 @@ export default function DashboardPage() {
               ))}
             </div>
           ) : (
-            <p className="mt-4 rounded-2xl border border-dashed border-border p-5 text-sm text-muted">No nearby shops are available right now.</p>
+            <p className="mt-4 rounded-2xl border border-dashed border-border p-5 text-sm text-muted">No shops are available right now.</p>
           )}
         </section>
       </div>
-
-      <ReviewsCommunity reviews={reviews} communityHighlights={communityHighlights} />
 
       {sections.map((section) => (
         <section key={section.key} className="space-y-3">
@@ -161,7 +169,12 @@ export default function DashboardPage() {
           {loading ? (
             <p role="status" className="rounded-2xl border border-border bg-surface p-5 text-sm text-muted">Loading listings…</p>
           ) : errors[section.key] ? (
-            <p role="alert" className="rounded-2xl border border-rose-400/20 bg-rose-400/10 p-5 text-sm text-rose-300">{errors[section.key]}</p>
+            <div role="alert" className="rounded-xl border border-rose-400/20 bg-rose-400/10 p-4 text-sm text-rose-700 dark:text-rose-200">
+              <p>{errors[section.key]}</p>
+              <button type="button" onClick={retryCatalog} className="mt-2 font-semibold underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">
+                Try again
+              </button>
+            </div>
           ) : catalog[section.key]?.length ? (
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {catalog[section.key].map((record) => {

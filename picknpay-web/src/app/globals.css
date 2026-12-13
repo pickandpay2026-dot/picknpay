@@ -1,8 +1,6 @@
 /* PicknPay colors and shared styles */
 
 /* Brand type */
-@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
-
 @import "tailwindcss";
 
 /* Design tokens */
@@ -11,33 +9,34 @@
   color-scheme: dark;
 
   /* Typography */
-  --font-brand: "Plus Jakarta Sans", sans-serif;
-  --font-body: "Plus Jakarta Sans", sans-serif;
+  --font-brand: var(--font-display), "Orbitron", sans-serif;
+  --font-body: var(--font-space-grotesk), "Space Grotesk", sans-serif;
+  --font-mono: var(--font-mono), "IBM Plex Mono", monospace;
 
   /* Core colors */
-  --pnp-pearl: #101016;
-  --pnp-surface: #191923;
-  --pnp-surface-raised: #222230;
-  --pnp-surface-soft: #292839;
+  --pnp-pearl: #160b24;
+  --pnp-surface: #20102f;
+  --pnp-surface-raised: #30104f;
+  --pnp-surface-soft: #542080;
 
   /* Accent colors */
-  --pnp-opal-lavender: #c5a8ff;
+  --pnp-opal-lavender: #cdb5f4;
   --pnp-aqua: #75f0ed;
   --pnp-iridescent-pink: #ed9bd7;
   --pnp-mint: #8cebc0;
   --pnp-iridescent-silver: #bfc3d1;
 
   /* Text */
-  --pnp-ink: #f0eff8;
-  --pnp-muted: #aaa9bd;
-  --pnp-subtle: #77768b;
+  --pnp-ink: #f5f0fa;
+  --pnp-muted: #cdb5f4;
+  --pnp-subtle: #a99abd;
 
   /* Brand */
-  --pnp-brand: #9b75ff;
-  --pnp-brand-hover: #b195ff;
+  --pnp-brand: #8b35ff;
+  --pnp-brand-hover: #b56bff;
 
   /* Borders */
-  --pnp-border: #383747;
+  --pnp-border: #542080;
   --pnp-border-soft: rgb(220 210 255 / 10%);
 
   /* Effects */
@@ -185,7 +184,42 @@ a {
   font-family: var(--font-body);
 }
 
+.font-mono,
+.technical-meta {
+  font-family: var(--font-mono);
+}
+
+.hero-primary-action {
+  color: #ffffff;
+  background-color: #8b35ff;
+}
+
+.hero-primary-action:hover {
+  background-color: #7c3aed;
+}
+
+:root[data-theme="light"] .hero-primary-action {
+  background-color: #6d28d9;
+}
+
+:root[data-theme="light"] .hero-primary-action:hover {
+  background-color: #5b21b6;
+}
+
 /* Surface effects */
+
+.neo-royal-panel {
+  position: relative;
+  background:
+    linear-gradient(145deg, rgb(181 107 255 / 7%), transparent 38%),
+    var(--pnp-glass);
+  border: 1px solid rgb(181 107 255 / 30%);
+  clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+  box-shadow:
+    inset 0 1px 0 rgb(245 240 250 / 8%),
+    0 14px 38px rgb(22 11 36 / 20%);
+  backdrop-filter: blur(16px) saturate(125%);
+}
 
 .glass-panel {
   background: var(--pnp-glass);
