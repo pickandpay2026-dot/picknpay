@@ -1,10 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { authApi } from "@/lib/api";
 import { useAuth } from "@/lib/AuthContext";
+import ProductGrid from "@/components/products/ProductGrid";
+import Button from "@/components/ui/Button";
+import Badge from "@/components/ui/Badge";
 
 const detailApi = {
   merchant: authApi.marketplaceShop,
@@ -26,14 +30,21 @@ export default function CatalogDetail({ kind }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [cartMessage, setCartMessage] = useState("");
+  const [cartError, setCartError] = useState("");
+  const [addingToCart, setAddingToCart] = useState(false);
 
   async function addToCart() {
+    if (!token || !record || addingToCart) return;
+    setAddingToCart(true);
     setCartMessage("");
+    setCartError("");
     try {
       await authApi.addCartItem(token, { product_id: record.id, quantity: 1 });
       setCartMessage("Added to cart.");
     } catch (requestError) {
-      setCartMessage(requestError.data?.message || "Could not add this product to the cart.");
+      setCartError(requestError.data?.message || "Could not add this product to the cart.");
+    } finally {
+      setAddingToCart(false);
     }
   }
 
@@ -61,15 +72,21 @@ export default function CatalogDetail({ kind }) {
   }, [id, kind]);
 
   if (loading) {
-    return <p role="status" className="rounded-2xl border border-border bg-surface p-6 text-sm text-muted">Loading listing…</p>;
+    return (
+      <div className={kind === "product" ? "shopping-page" : ""}>
+        <p role="status" className="rounded-2xl border border-border bg-surface p-6 text-sm text-muted">Loading listing…</p>
+      </div>
+    );
   }
 
   if (error || !record) {
     return (
-      <section role={error ? "alert" : undefined} className="space-y-4 rounded-2xl border border-border bg-surface p-6">
-        <p className="text-sm text-muted">{error || "Listing not found."}</p>
-        <Link href={listPath[kind]} className="text-sm font-semibold text-brand">Back to listings</Link>
-      </section>
+      <div className={kind === "product" ? "shopping-page" : ""}>
+        <section role={error ? "alert" : undefined} className={`space-y-4 rounded-2xl border border-border bg-surface p-6 ${kind === "product" ? "shopping-surface" : ""}`}>
+          <p className="text-sm text-muted">{error || "Listing not found."}</p>
+          <Link href={listPath[kind]} className="text-sm font-semibold text-brand">Back to listings</Link>
+        </section>
+      </div>
     );
   }
 
@@ -79,24 +96,43 @@ export default function CatalogDetail({ kind }) {
   const price = record.price_cents != null && Number.isFinite(cents)
     ? `KSh ${(cents / 100).toLocaleString("en-KE", { maximumFractionDigits: 2 })}`
     : "Price not specified";
+  const stock = record.stock == null ? null : Number(record.stock);
+  const productAvailable = record.is_available !== false && (stock === null || stock > 0);
+  const availabilityLabel = record.is_available === false
+    ? "Unavailable"
+    : stock !== null && stock <= 0
+      ? "Sold out"
+      : "In stock";
 
   return (
-    <div className="space-y-6 pb-20">
-      <section className="glass-panel rounded-3xl p-4 sm:p-6">
+    <div className={`${kind === "product" ? "shopping-page" : ""} space-y-6 pb-20`}>
+      <section className={`${kind === "product" ? "shopping-surface" : "glass-panel"} rounded-3xl border border-border p-4 shadow-sm sm:p-6`}>
         <div className="grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
           <div
-            role={record.image_url ? "img" : undefined}
-            aria-label={record.image_url ? title : undefined}
-            className="min-h-64 rounded-2xl bg-gradient-to-br from-brand/10 to-aqua/10 bg-cover bg-center"
-            style={record.image_url ? { backgroundImage: `url("${record.image_url}")` } : undefined}
-          />
+            className={`relative overflow-hidden rounded-2xl bg-surface-raised ${kind === "product" ? "aspect-square" : "min-h-64"}`}
+          >
+            {record.image_url ? (
+              <Image
+                src={record.image_url}
+                alt={title}
+                fill
+                unoptimized
+                sizes="(max-width: 1023px) 100vw, 50vw"
+                className="object-cover"
+              />
+            ) : (
+              <span className="flex h-full items-center justify-center text-sm text-muted">
+                No listing photo
+              </span>
+            )}
+          </div>
           <div>
             <p className="text-xs uppercase tracking-[0.2em] text-muted">{record.category || "Marketplace"}</p>
             <h1 className="mt-2 text-3xl font-bold text-ink">{title}</h1>
             {seller && <p className="mt-2 text-sm text-muted">{seller}</p>}
             {record.description && <p className="mt-3 text-sm leading-7 text-muted">{record.description}</p>}
             <p className="mt-6 text-2xl font-bold text-brand">{kind === "merchant" ? "Shop" : price}</p>
-            {kind === "product" && <p className="mt-2 text-sm text-muted">{record.stock} available</p>}
+            {kind === "product" && <Badge tone={productAvailable ? "success" : "muted"} className="mt-2">{availabilityLabel}</Badge>}
             {kind === "service" && record.duration_minutes && (
               <p className="mt-2 text-sm text-muted">Duration: {record.duration_minutes} minutes</p>
             )}
@@ -105,10 +141,11 @@ export default function CatalogDetail({ kind }) {
             )}
             {kind === "product" && isCustomer && (
               <div className="mt-5">
-                <button type="button" onClick={addToCart} className="rounded-full bg-brand px-4 py-2.5 text-sm font-semibold text-white">
-                  Add to cart
-                </button>
+                <Button type="button" disabled={!productAvailable || addingToCart || !token} onClick={addToCart}>
+                  {addingToCart ? "Adding…" : "Add to cart"}
+                </Button>
                 {cartMessage && <p role="status" className="mt-2 text-sm text-aqua">{cartMessage}</p>}
+                {cartError && <p role="alert" className="mt-2 text-sm text-danger">{cartError}</p>}
               </div>
             )}
             <Link href={listPath[kind]} className="mt-6 inline-flex rounded-full border border-border px-4 py-2.5 text-sm font-semibold text-ink">
@@ -124,14 +161,7 @@ export default function CatalogDetail({ kind }) {
           {products.length === 0 ? (
             <p className="rounded-2xl border border-border bg-surface p-5 text-sm text-muted">This shop has no available products yet.</p>
           ) : (
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {products.map((product) => (
-                <Link key={product.id} href={`/products/${product.id}`} className="rounded-2xl border border-border bg-surface p-4 hover:border-brand/40">
-                  <p className="font-semibold text-ink">{product.name}</p>
-                  <p className="mt-2 text-sm text-muted">{(Number(product.price_cents) / 100).toLocaleString("en-KE", { style: "currency", currency: "KES" })}</p>
-                </Link>
-              ))}
-            </div>
+            <ProductGrid products={products} />
           )}
         </section>
       )}

@@ -1,4 +1,5 @@
 import WelcomeAnnouncement from "../components/WelcomeAnnouncement";
+import GlobalBackground from "../components/GlobalBackground";
 import Navbar from "../components/Navbar";
 import MarketplaceTicker from "../components/MarketplaceTicker";
 import { Hero } from "../components/Hero";
@@ -10,11 +11,10 @@ import FinalCTA from "../components/FinalCTA";
 export default function Home() {
   return (
     <>
-      <header className="relative z-50">
-        <WelcomeAnnouncement />
-        <Navbar />
-        <MarketplaceTicker />
-      </header>
+      <GlobalBackground />
+      <WelcomeAnnouncement />
+      <Navbar />
+      <MarketplaceTicker />
 
       <main className="flex-1">
         <Hero />

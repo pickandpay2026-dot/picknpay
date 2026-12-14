@@ -2,28 +2,28 @@ import { Radio } from "lucide-react";
 
 export default function ActivityStream({ activity, loading, error }) {
   return (
-    <section className="rounded-[20px] border border-white/[0.09] bg-[#191923]/88 p-5">
+    <section className="rounded-2xl border border-border bg-surface p-5">
       <div className="flex items-start justify-between gap-4">
         <div>
           <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-muted">Recent accounts</p>
           <h2 className="mt-1 text-lg font-bold text-ink">Account registrations</h2>
         </div>
-        <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/[0.08] bg-white/[0.03] text-subtle">
+        <span className="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-surface-raised text-subtle">
           <Radio size={15} aria-hidden="true" />
         </span>
       </div>
 
       {loading ? (
-        <div className="mt-5 h-28 animate-pulse rounded-[16px] border border-white/[0.08] bg-white/[0.035]" />
+        <div className="mt-5 h-28 rounded-xl border border-border bg-surface-raised" role="status" aria-label="Loading recent accounts" />
       ) : error ? (
-        <div className="mt-5 rounded-[16px] border border-red-400/20 bg-red-500/[0.06] px-4 py-5 text-sm text-red-200">
+        <div className="mt-5 rounded-xl border border-danger/30 bg-surface px-4 py-5 text-sm text-danger">
           {error}
         </div>
       ) : activity?.length ? (
         <ol className="mt-5 space-y-2">
           {activity.map((item) => (
-            <li key={item.id} className="flex items-center gap-3 rounded-[14px] border border-white/[0.08] bg-white/[0.025] px-3 py-3">
-              <span className="h-2 w-2 shrink-0 rounded-full bg-aqua shadow-[0_0_12px_rgba(117,240,237,0.55)]" />
+            <li key={item.id} className="flex items-center gap-3 rounded-xl border border-border bg-surface-raised px-3 py-3">
+              <span className="h-2 w-2 shrink-0 rounded-full bg-brand" />
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-semibold text-ink">{item.name}</p>
                 <p className="text-xs text-muted">Account registered as {item.role}</p>
@@ -35,7 +35,7 @@ export default function ActivityStream({ activity, loading, error }) {
           ))}
         </ol>
       ) : (
-        <div className="mt-5 rounded-[16px] border border-dashed border-white/[0.10] px-4 py-8 text-center">
+        <div className="mt-5 rounded-xl border border-dashed border-border px-4 py-8 text-center">
           <p className="text-sm font-semibold text-ink">No recent account registrations</p>
           <p className="mt-2 text-xs leading-5 text-muted">
             The activity stream currently includes account registrations only.

@@ -71,20 +71,20 @@ export default function RiderDashboardPage() {
   }
 
   if (loading) {
-    return <p role="status" className="rounded-2xl border border-border bg-surface p-6 text-sm text-muted">Loading rider dashboard...</p>;
+    return <p role="status" className="rounded-2xl border border-border bg-surface p-6 text-base text-muted">Loading rider dashboard...</p>;
   }
 
   if (error) {
     return (
-      <section role="alert" className="space-y-4 rounded-2xl border border-rose-400/20 bg-rose-400/10 p-6">
-        <p className="text-sm text-rose-300">{error}</p>
+      <section role="alert" className="space-y-4 rounded-2xl border border-danger/30 bg-surface p-5">
+        <p className="text-base font-medium text-danger">{error}</p>
         <button
           type="button"
           onClick={() => {
             const controller = new AbortController();
             loadDashboard(controller.signal);
           }}
-          className="rounded-xl border border-border px-4 py-2 text-sm font-semibold text-ink"
+          className="min-h-12 rounded-xl border border-border px-5 text-base font-semibold text-ink focus-visible:ring-2 focus-visible:ring-focus"
         >
           Try again
         </button>
@@ -97,36 +97,37 @@ export default function RiderDashboardPage() {
   return (
     <div className="space-y-5">
       <header>
-        <p className="text-xs font-bold uppercase tracking-[0.22em] text-aqua">Rider workspace</p>
-        <h1 className="mt-2 text-2xl font-bold">Delivery dashboard</h1>
+        <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand">Rider workspace</p>
+        <h1 className="mt-1 text-3xl font-bold">Deliveries</h1>
       </header>
 
-      {feedback && <p role="status" className="rounded-xl border border-aqua/20 bg-aqua/10 px-4 py-3 text-sm text-aqua">{feedback}</p>}
+      {feedback && <p role="status" className="rounded-xl border border-success/25 bg-success/10 px-4 py-3 text-base font-medium text-success">{feedback}</p>}
 
       <section className="grid gap-4 md:grid-cols-2">
-        <article className="rounded-2xl border border-white/[0.08] bg-white/[0.035] p-5">
+        <article className="rounded-2xl border border-border bg-surface p-5">
           <p className="text-xs uppercase tracking-wider text-muted">Application status</p>
-          <p className="mt-2 text-2xl font-bold capitalize text-aqua">{application?.status}</p>
-          <dl className="mt-4 space-y-2 text-sm">
-            <div><dt className="text-muted">Applicant</dt><dd className="mt-1 font-semibold">{application?.full_name}</dd></div>
-            <div><dt className="text-muted">Vehicle</dt><dd className="mt-1 font-semibold capitalize">{application?.vehicle_type}</dd></div>
-            <div><dt className="text-muted">Phone</dt><dd className="mt-1 font-semibold">{application?.phone}</dd></div>
+          <p className="mt-2 text-2xl font-bold capitalize text-ink">{application?.status || "Unavailable"}</p>
+          <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
+            <div><dt className="text-muted">Applicant</dt><dd className="mt-1 font-semibold text-ink">{application?.full_name || "-"}</dd></div>
+            <div><dt className="text-muted">Vehicle</dt><dd className="mt-1 font-semibold capitalize text-ink">{application?.vehicle_type || "-"}</dd></div>
+            <div><dt className="text-muted">Phone</dt><dd className="mt-1 font-semibold text-ink">{application?.phone || "-"}</dd></div>
           </dl>
         </article>
 
-        <article className="rounded-2xl border border-white/[0.08] bg-white/[0.035] p-5">
+        <article className="rounded-2xl border border-border bg-surface p-5">
           <p className="text-xs uppercase tracking-wider text-muted">Availability</p>
-          <p className="mt-2 text-2xl font-bold capitalize">{dashboard?.availability}</p>
+          <p className="mt-2 text-2xl font-bold capitalize text-ink">{dashboard?.availability || "Unavailable"}</p>
           <div className="mt-5 flex flex-wrap gap-2">
             {availabilityOptions.map((option) => (
               <button
                 key={option.value}
                 type="button"
+                disabled={dashboard?.availability === option.value}
                 onClick={() => changeAvailability(option.value)}
-                className={`h-10 rounded-xl border px-3 text-sm font-semibold ${
+                className={`min-h-12 rounded-xl border px-4 text-base font-semibold focus-visible:ring-2 focus-visible:ring-focus ${
                   dashboard?.availability === option.value
-                    ? "border-brand/40 bg-brand/15 text-brand"
-                    : "border-white/10 text-muted"
+                    ? "border-brand bg-brand text-white"
+                    : "border-border bg-surface text-ink hover:bg-surface-raised"
                 }`}
               >
                 {option.label}
@@ -135,19 +136,33 @@ export default function RiderDashboardPage() {
           </div>
         </article>
       </section>
-      <section className="space-y-3 rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5">
-        <h2 className="text-lg font-semibold">Assigned deliveries</h2>
-        {deliveries.length === 0 ? <p className="text-sm text-muted">No deliveries in your assignment history.</p> : deliveries.map((delivery) => (
-          <article key={delivery.id} className="space-y-3 rounded-xl border border-white/[0.08] p-4">
-            <div className="flex flex-wrap items-start justify-between gap-2"><div><p className="font-semibold">Order #{delivery.order?.id} · {delivery.order?.delivery_name}</p><p className="text-sm text-muted">{delivery.order?.delivery_phone} · {delivery.order?.delivery_address}, {delivery.order?.delivery_city}</p><p className="text-xs text-muted">{delivery.order?.items?.map((item) => `${item.quantity} × ${item.product_name}`).join(", ")}</p></div><span className="rounded-full border border-aqua/20 px-3 py-1 text-xs capitalize text-aqua">{delivery.status.replaceAll("_", " ")}</span></div>
-            {delivery.reason && <p className="text-sm text-rose-300">Reason: {delivery.reason}</p>}
-            <div className="flex flex-wrap gap-2">
-              {delivery.status === "assigned" && <><button type="button" onClick={() => updateDelivery(delivery, "accepted")} className="rounded-lg border border-aqua/20 px-3 py-2 text-xs text-aqua">Accept</button><button type="button" onClick={() => updateDelivery(delivery, "rejected")} className="rounded-lg border border-rose-400/20 px-3 py-2 text-xs text-rose-300">Reject</button></>}
-              {delivery.status === "accepted" && <button type="button" onClick={() => updateDelivery(delivery, "picked_up")} className="rounded-lg border border-aqua/20 px-3 py-2 text-xs text-aqua">Confirm collection</button>}
-              {delivery.status === "picked_up" && <button type="button" onClick={() => updateDelivery(delivery, "out_for_delivery")} className="rounded-lg border border-aqua/20 px-3 py-2 text-xs text-aqua">Start delivery</button>}
-              {["accepted", "picked_up", "out_for_delivery"].includes(delivery.status) && <button type="button" onClick={() => updateDelivery(delivery, "failed")} className="rounded-lg border border-rose-400/20 px-3 py-2 text-xs text-rose-300">Report failed attempt</button>}
-              {delivery.status === "out_for_delivery" && <button type="button" onClick={() => updateDelivery(delivery, "delivered")} className="rounded-lg border border-brand/30 bg-brand/15 px-3 py-2 text-xs text-brand">Mark delivered</button>}
+      <section className="space-y-3">
+        <div className="flex flex-wrap items-end justify-between gap-2">
+          <div><p className="text-xs font-semibold uppercase tracking-wider text-muted">Current work</p><h2 className="mt-1 text-xl font-bold text-ink">Assigned deliveries</h2></div>
+          <p className="text-sm text-muted">{deliveries.length} {deliveries.length === 1 ? "delivery" : "deliveries"}</p>
+        </div>
+        {deliveries.length === 0 ? <p className="rounded-2xl border border-border bg-surface p-5 text-base text-muted">No deliveries in your assignment history.</p> : deliveries.map((delivery) => (
+          <article key={delivery.id} className="space-y-4 rounded-2xl border border-border bg-surface p-4 shadow-sm sm:p-5">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+              <div className="min-w-0">
+                <p className="text-lg font-bold text-ink">Order #{delivery.order?.id} · {delivery.order?.delivery_name || "Customer"}</p>
+                <p className="mt-2 break-words text-base font-medium text-ink">{delivery.order?.delivery_phone || "Phone unavailable"}</p>
+                <p className="mt-1 text-sm text-muted">{delivery.order?.delivery_address}{delivery.order?.delivery_address && delivery.order?.delivery_city ? ", " : ""}{delivery.order?.delivery_city}</p>
+                <p className="mt-2 text-sm text-muted">{delivery.order?.items?.map((item) => `${item.quantity} × ${item.product_name}`).join(", ")}</p>
+              </div>
+              <span className="inline-flex min-h-10 w-fit items-center rounded-full border border-brand/30 bg-brand/10 px-4 text-sm font-bold capitalize text-brand">{delivery.status.replaceAll("_", " ")}</span>
             </div>
+            {delivery.reason && <p className="rounded-xl border border-danger/30 bg-surface-raised p-3 text-sm font-medium text-danger">Reason: {delivery.reason}</p>}
+            {(delivery.status === "assigned" || ["accepted", "picked_up", "out_for_delivery"].includes(delivery.status)) && (
+              <div className="grid gap-2 border-t border-border pt-4 sm:flex sm:flex-wrap">
+                {delivery.status === "assigned" && <button type="button" onClick={() => updateDelivery(delivery, "accepted")} className="min-h-14 rounded-xl bg-brand px-5 text-base font-bold text-white hover:bg-brand-hover focus-visible:ring-2 focus-visible:ring-focus">Accept delivery</button>}
+                {delivery.status === "accepted" && <button type="button" onClick={() => updateDelivery(delivery, "picked_up")} className="min-h-14 rounded-xl bg-brand px-5 text-base font-bold text-white hover:bg-brand-hover focus-visible:ring-2 focus-visible:ring-focus">Confirm collection</button>}
+                {delivery.status === "picked_up" && <button type="button" onClick={() => updateDelivery(delivery, "out_for_delivery")} className="min-h-14 rounded-xl bg-brand px-5 text-base font-bold text-white hover:bg-brand-hover focus-visible:ring-2 focus-visible:ring-focus">Start delivery</button>}
+                {delivery.status === "out_for_delivery" && <button type="button" onClick={() => updateDelivery(delivery, "delivered")} className="min-h-14 rounded-xl bg-brand px-5 text-base font-bold text-white hover:bg-brand-hover focus-visible:ring-2 focus-visible:ring-focus">Mark delivered</button>}
+                {delivery.status === "assigned" && <button type="button" onClick={() => updateDelivery(delivery, "rejected")} className="min-h-14 rounded-xl border border-danger/40 px-5 text-base font-semibold text-danger hover:bg-surface-raised focus-visible:ring-2 focus-visible:ring-focus">Reject</button>}
+                {["accepted", "picked_up", "out_for_delivery"].includes(delivery.status) && <button type="button" onClick={() => updateDelivery(delivery, "failed")} className="min-h-14 rounded-xl border border-danger/40 px-5 text-base font-semibold text-danger hover:bg-surface-raised focus-visible:ring-2 focus-visible:ring-focus">Report failed attempt</button>}
+              </div>
+            )}
           </article>
         ))}
       </section>

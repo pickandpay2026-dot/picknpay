@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { authApi } from "@/lib/api";
+import ProductGrid from "@/components/products/ProductGrid";
 
 const catalogApi = {
   merchant: authApi.marketplaceShops,
@@ -22,12 +23,13 @@ export default function CategoryListing({
   kind = "merchant",
   category = "",
   searchPlaceholder = "Search listings",
+  initialSearch = "",
   breadcrumb = [{ label: "Marketplace", href: "/marketplace" }],
 }) {
   const [records, setRecords] = useState([]);
   const [meta, setMeta] = useState(null);
-  const [query, setQuery] = useState("");
-  const [searchInput, setSearchInput] = useState("");
+  const [query, setQuery] = useState(initialSearch);
+  const [searchInput, setSearchInput] = useState(initialSearch);
   const [filterCategory, setFilterCategory] = useState(category.split("-").join(" "));
   const [categoryInput, setCategoryInput] = useState(category.split("-").join(" "));
   const [sort, setSort] = useState("created_at");
@@ -129,8 +131,11 @@ export default function CategoryListing({
   }
 
   return (
-    <div className="space-y-6 pb-20">
-      <section className="neo-royal-panel rounded-[28px] p-4 sm:p-6">
+    <div className={`${kind === "product" ? "shopping-page" : ""} space-y-6 pb-20`}>
+      <section className={kind === "product"
+        ? "rounded-2xl border border-border bg-surface p-4 shadow-sm sm:p-6"
+        : "neo-royal-panel rounded-[28px] p-4 sm:p-6"}
+      >
         <nav className="mb-4 flex flex-wrap items-center gap-2 text-sm text-muted" aria-label="Breadcrumb">
           {breadcrumb.map((crumb, index) => (
             <div key={`${crumb.href}-${crumb.label}`} className="flex items-center gap-2">
@@ -251,44 +256,43 @@ export default function CategoryListing({
         </section>
       ) : (
         <>
-          <section className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-            {records.map((record) => {
-              const seller = record.shop?.name || record.merchant?.business_name || record.provider?.display_name;
-              const imageUrl = record.image_url;
-              const price = displayPrice(record);
-              return (
-                <article key={record.id} className="glass-panel overflow-hidden rounded-[24px]">
-                  <div
-                    aria-label={imageUrl ? record.name : undefined}
-                    role={imageUrl ? "img" : undefined}
-                    className="h-44 bg-gradient-to-br from-[#f4f1fb] to-[#e9f8f8] bg-cover bg-center"
-                    style={imageUrl ? { backgroundImage: `url("${imageUrl}")` } : undefined}
-                  />
-                  <div className="space-y-3 p-4">
-                    <div className="flex items-center justify-between gap-2">
+          {kind === "product" ? (
+            <ProductGrid products={records} />
+          ) : (
+            <section className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+              {records.map((record) => {
+                const seller = record.shop?.name || record.merchant?.business_name || record.provider?.display_name;
+                const imageUrl = record.image_url;
+                const price = displayPrice(record);
+                return (
+                  <article key={record.id} className="glass-panel overflow-hidden rounded-[24px]">
+                    <div
+                      aria-label={imageUrl ? record.name : undefined}
+                      role={imageUrl ? "img" : undefined}
+                      className="h-44 bg-gradient-to-br from-[#f4f1fb] to-[#e9f8f8] bg-cover bg-center"
+                      style={imageUrl ? { backgroundImage: `url("${imageUrl}")` } : undefined}
+                    />
+                    <div className="space-y-3 p-4">
                       <span className="rounded-full border border-brand/20 bg-brand/10 px-2 py-1 text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-brand">
                         {record.category || catalogLabels[kind]}
                       </span>
-                      {record.stock !== undefined && (
-                        <span className="text-xs text-muted">{record.stock} available</span>
-                      )}
+                      <div>
+                        <h2 className="text-xl font-extrabold tracking-[-0.05em] text-ink">{record.name}</h2>
+                        {seller && <p className="mt-1 text-sm text-muted">{seller}</p>}
+                      </div>
+                      {record.description && <p className="line-clamp-3 text-sm leading-6 text-muted">{record.description}</p>}
+                      <div className="flex items-center justify-between gap-3 border-t border-border pt-3">
+                        <p className="text-lg font-extrabold text-ink">{price || "View listing"}</p>
+                        <Link href={detailHref(record)} className="rounded-full bg-brand px-3 py-2 text-xs font-semibold text-white hover:brightness-110">
+                          View details
+                        </Link>
+                      </div>
                     </div>
-                    <div>
-                      <h2 className="text-xl font-extrabold tracking-[-0.05em] text-ink">{record.name}</h2>
-                      {seller && <p className="mt-1 text-sm text-muted">{seller}</p>}
-                    </div>
-                    {record.description && <p className="line-clamp-3 text-sm leading-6 text-muted">{record.description}</p>}
-                    <div className="flex items-center justify-between gap-3 border-t border-border pt-3">
-                      <p className="text-lg font-extrabold text-ink">{price || "View listing"}</p>
-                      <Link href={detailHref(record)} className="rounded-full bg-brand px-3 py-2 text-xs font-semibold text-white hover:brightness-110">
-                        View details
-                      </Link>
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
-          </section>
+                  </article>
+                );
+              })}
+            </section>
+          )}
           {meta?.last_page > 1 && (
             <nav aria-label="Catalog pagination" className="flex flex-wrap items-center justify-center gap-3 text-sm text-muted">
               <button

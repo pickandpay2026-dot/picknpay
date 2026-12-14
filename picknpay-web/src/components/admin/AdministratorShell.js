@@ -38,13 +38,7 @@ export default function AdministratorShell({ children }) {
   }
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-pearl text-ink">
-      <div className="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
-        <div className="absolute -left-32 top-24 h-72 w-72 rounded-full bg-brand/10 blur-[110px]" />
-        <div className="absolute right-[-8rem] top-[-6rem] h-[28rem] w-[28rem] rounded-full bg-aqua/[0.07] blur-[140px]" />
-        <div className="absolute bottom-[-10rem] left-[35%] h-[24rem] w-[24rem] rounded-full bg-iridescent-pink/[0.05] blur-[130px]" />
-      </div>
-
+    <div className="min-h-screen overflow-x-hidden bg-pearl text-ink">
       <AdministratorSidebar
         collapsed={collapsed}
         mobileOpen={mobileOpen}
@@ -53,7 +47,7 @@ export default function AdministratorShell({ children }) {
       />
 
       <div
-        className={`relative min-h-screen transition-[margin] duration-300 ${
+        className={`relative min-h-screen ${
           collapsed ? "lg:ml-[84px]" : "lg:ml-[248px]"
         }`}
       >
@@ -72,7 +66,7 @@ export default function AdministratorShell({ children }) {
 
         <AdministratorHeader />
 
-        <main className="mx-auto w-full max-w-[1500px] px-4 pb-12 pt-5 sm:px-6 lg:px-8 lg:pt-7">
+        <main className="mx-auto w-full max-w-[1500px] px-3 pb-12 pt-4 sm:px-6 lg:px-8 lg:pt-6">
           {children}
         </main>
       </div>

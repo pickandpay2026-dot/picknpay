@@ -120,7 +120,7 @@ export default function AdminBusinessPage() {
   return (
     <div className="space-y-5">
       <header>
-        <p className="text-xs font-bold uppercase tracking-[0.22em] text-aqua">Administration</p>
+        <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand">Administration</p>
         <h1 className="mt-2 text-2xl font-bold">Business oversight</h1>
       </header>
 
@@ -133,7 +133,7 @@ export default function AdminBusinessPage() {
             ["Products", overview.products.total],
             ["Services", overview.services.total],
           ].map(([label, value]) => (
-            <article key={label} className="rounded-2xl border border-white/[0.08] bg-white/[0.035] p-4">
+            <article key={label} className="rounded-2xl border border-border bg-surface p-4">
               <p className="text-xs uppercase tracking-wider text-muted">{label}</p>
               <p className="mt-2 text-2xl font-bold">{value}</p>
             </article>
@@ -141,16 +141,16 @@ export default function AdminBusinessPage() {
         </section>
       )}
 
-      {feedback && <p role="status" className="rounded-xl border border-aqua/20 bg-aqua/10 px-4 py-3 text-sm text-aqua">{feedback}</p>}
-      {error && <p role="alert" className="rounded-xl border border-rose-400/20 bg-rose-400/10 px-4 py-3 text-sm text-rose-300">{error}</p>}
+      {feedback && <p role="status" className="rounded-xl border border-success/25 bg-success/10 px-4 py-3 text-sm text-success">{feedback}</p>}
+      {error && <p role="alert" className="rounded-xl border border-danger/30 bg-surface px-4 py-3 text-sm text-danger">{error}</p>}
 
-      <nav className="flex gap-2 overflow-x-auto rounded-2xl border border-white/[0.08] bg-white/[0.025] p-2" aria-label="Business oversight sections">
+      <nav className="flex gap-2 overflow-x-auto rounded-2xl border border-border bg-surface p-2" aria-label="Business oversight sections">
         {tabs.map((item) => (
           <button
             key={item.key}
             type="button"
             onClick={() => changeTab(item.key)}
-            className={`h-9 shrink-0 rounded-xl px-3 text-xs font-semibold ${tab === item.key ? "bg-brand/15 text-brand" : "text-muted"}`}
+            className={`min-h-11 shrink-0 rounded-xl px-4 text-sm font-semibold focus-visible:ring-2 focus-visible:ring-focus ${tab === item.key ? "bg-brand text-white" : "text-muted hover:bg-surface-raised hover:text-ink"}`}
           >
             {item.label}
           </button>
@@ -158,7 +158,7 @@ export default function AdminBusinessPage() {
       </nav>
 
       <form
-        className="grid gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.025] p-3 sm:grid-cols-[1fr_0.7fr_0.7fr_auto]"
+        className="grid gap-3 rounded-2xl border border-border bg-surface p-3 sm:grid-cols-[1fr_0.7fr_0.7fr_auto]"
         onSubmit={(event) => {
           event.preventDefault();
           setFilters((current) => ({ ...current, search: searchDraft.trim(), page: 1 }));
@@ -168,13 +168,13 @@ export default function AdminBusinessPage() {
           value={searchDraft}
           onChange={(event) => setSearchDraft(event.target.value)}
           placeholder="Search name or owner"
-          className="h-10 rounded-xl border border-white/10 bg-black/20 px-3 text-sm"
+          className="min-h-11 rounded-xl border border-border bg-surface-raised px-3 text-sm text-ink focus-visible:ring-2 focus-visible:ring-focus"
           aria-label="Search business records"
         />
         <select
           value={filters.status}
           onChange={(event) => setFilters((current) => ({ ...current, status: event.target.value, page: 1 }))}
-          className="h-10 rounded-xl border border-white/10 bg-[#15151d] px-3 text-sm"
+          className="min-h-11 rounded-xl border border-border bg-surface-raised px-3 text-sm text-ink focus-visible:ring-2 focus-visible:ring-focus"
           aria-label="Filter by status"
         >
           <option value="">All statuses</option>
@@ -185,22 +185,22 @@ export default function AdminBusinessPage() {
             value={filters.category}
             onChange={(event) => setFilters((current) => ({ ...current, category: event.target.value, page: 1 }))}
             placeholder="Category"
-            className="h-10 rounded-xl border border-white/10 bg-black/20 px-3 text-sm"
+            className="min-h-11 rounded-xl border border-border bg-surface-raised px-3 text-sm text-ink focus-visible:ring-2 focus-visible:ring-focus"
             aria-label="Filter by category"
           />
         ) : <span />}
-        <button type="submit" className="h-10 rounded-xl border border-brand/30 bg-brand/15 px-4 text-sm font-semibold text-brand">
+        <button type="submit" className="min-h-11 rounded-xl bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-hover focus-visible:ring-2 focus-visible:ring-focus">
           Search
         </button>
       </form>
 
-      <section className="overflow-hidden rounded-2xl border border-white/[0.08]">
+      <section className="overflow-hidden rounded-2xl border border-border bg-surface">
         {loading ? (
           <p className="p-6 text-sm text-muted">Loading records...</p>
         ) : records.length === 0 ? (
           <p className="p-6 text-sm text-muted">No records in this section.</p>
         ) : (
-          <div className="divide-y divide-white/[0.06]">
+          <div className="divide-y divide-border">
             {records.map((record) => (
               <article key={record.id} className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
@@ -214,20 +214,20 @@ export default function AdminBusinessPage() {
                     </p>
                   )}
                   {ownership(record) && <p className="mt-1 text-xs text-muted">{ownership(record)}</p>}
-                  {record.rejection_reason && <p className="mt-2 text-xs text-rose-300">Reason: {record.rejection_reason}</p>}
+                  {record.rejection_reason && <p className="mt-2 text-xs text-danger">Reason: {record.rejection_reason}</p>}
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {record.status === "pending" && (
                     <>
-                      <button type="button" onClick={() => takeAction(record, "approve")} className="h-9 rounded-lg border border-aqua/20 bg-aqua/10 px-3 text-xs font-semibold text-aqua">Approve</button>
-                      <button type="button" onClick={() => takeAction(record, "reject")} className="h-9 rounded-lg border border-rose-400/20 bg-rose-400/10 px-3 text-xs font-semibold text-rose-300">Reject</button>
+                      <button type="button" onClick={() => takeAction(record, "approve")} className="min-h-11 rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-hover focus-visible:ring-2 focus-visible:ring-focus">Approve</button>
+                      <button type="button" onClick={() => takeAction(record, "reject")} className="min-h-11 rounded-lg border border-danger/40 px-4 text-sm font-semibold text-danger hover:bg-surface-raised focus-visible:ring-2 focus-visible:ring-focus">Reject</button>
                     </>
                   )}
                   {record.status === "approved" && (
-                    <button type="button" onClick={() => takeAction(record, "suspend")} className="h-9 rounded-lg border border-rose-400/20 bg-rose-400/10 px-3 text-xs font-semibold text-rose-300">Suspend</button>
+                    <button type="button" onClick={() => takeAction(record, "suspend")} className="min-h-11 rounded-lg border border-danger/40 px-4 text-sm font-semibold text-danger hover:bg-surface-raised focus-visible:ring-2 focus-visible:ring-focus">Suspend</button>
                   )}
                   {record.status === "suspended" && (
-                    <button type="button" onClick={() => takeAction(record, "restore")} className="h-9 rounded-lg border border-aqua/20 bg-aqua/10 px-3 text-xs font-semibold text-aqua">Restore</button>
+                    <button type="button" onClick={() => takeAction(record, "restore")} className="min-h-11 rounded-lg border border-border px-4 text-sm font-semibold text-ink hover:bg-surface-raised focus-visible:ring-2 focus-visible:ring-focus">Restore</button>
                   )}
                 </div>
               </article>
@@ -241,14 +241,14 @@ export default function AdminBusinessPage() {
             type="button"
             disabled={meta.current_page <= 1}
             onClick={() => setFilters((current) => ({ ...current, page: current.page - 1 }))}
-            className="rounded-lg border border-white/10 px-3 py-2 disabled:opacity-40"
+            className="min-h-11 rounded-lg border border-border px-4 text-ink disabled:opacity-40 focus-visible:ring-2 focus-visible:ring-focus"
           >Previous</button>
           <span>Page {meta.current_page} of {meta.last_page}</span>
           <button
             type="button"
             disabled={meta.current_page >= meta.last_page}
             onClick={() => setFilters((current) => ({ ...current, page: current.page + 1 }))}
-            className="rounded-lg border border-white/10 px-3 py-2 disabled:opacity-40"
+            className="min-h-11 rounded-lg border border-border px-4 text-ink disabled:opacity-40 focus-visible:ring-2 focus-visible:ring-focus"
           >Next</button>
         </div>
       )}

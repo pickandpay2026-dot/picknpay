@@ -63,20 +63,20 @@ export default function MerchantDashboardPage() {
   return (
     <div className="space-y-5">
       <header>
-        <p className="text-xs font-bold uppercase tracking-[0.22em] text-aqua">Merchant</p>
+        <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand">Merchant account</p>
         <h1 className="mt-2 text-2xl font-bold">Merchant dashboard</h1>
       </header>
-      {feedback && <p role="status" className="rounded-xl border border-aqua/20 bg-aqua/10 px-4 py-3 text-sm text-aqua">{feedback}</p>}
+      {feedback && <p role="status" className="rounded-xl border border-success/25 bg-success/10 px-4 py-3 text-sm text-success">{feedback}</p>}
       {error && (
-        <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-400/20 bg-rose-400/10 px-4 py-3 text-sm text-rose-300">
-          <p>{error}</p>
+        <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-danger/30 bg-surface p-4 text-sm text-danger">
+          <p className="flex-1">{error}</p>
           <button
             type="button"
             onClick={() => {
               const controller = new AbortController();
               loadDashboard(controller.signal);
             }}
-            className="rounded-lg border border-border px-3 py-2 text-xs font-semibold text-ink"
+            className="min-h-11 rounded-lg border border-border px-4 text-sm font-semibold text-ink focus-visible:ring-2 focus-visible:ring-focus"
           >
             Try again
           </button>
@@ -86,7 +86,7 @@ export default function MerchantDashboardPage() {
       {loading ? (
         <p className="text-sm text-muted">Loading merchant data...</p>
       ) : error ? (
-        <p className="rounded-2xl border border-border p-6 text-sm text-muted">Merchant data is unavailable.</p>
+        <p className="rounded-2xl border border-border bg-surface p-6 text-sm text-muted">Merchant data is unavailable.</p>
       ) : data ? (
         <>
           <section className="grid gap-3 sm:grid-cols-3">
@@ -95,7 +95,7 @@ export default function MerchantDashboardPage() {
               ["Shops", data.shops.length],
               ["Products", data.shops.reduce((total, shop) => total + (shop.products_count || 0), 0)],
             ].map(([label, value]) => (
-              <article key={label} className="rounded-2xl border border-white/[0.08] bg-white/[0.035] p-4">
+              <article key={label} className="rounded-2xl border border-border bg-surface p-4">
                 <p className="text-xs uppercase tracking-wider text-muted">{label}</p>
                 <p className="mt-2 text-2xl font-bold capitalize">{value}</p>
               </article>
@@ -103,31 +103,31 @@ export default function MerchantDashboardPage() {
           </section>
 
           {data.profile.status === "approved" && (
-            <form onSubmit={createShop} className="flex flex-col gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.035] p-4 sm:flex-row">
+            <form onSubmit={createShop} className="flex flex-col gap-3 rounded-2xl border border-border bg-surface p-4 sm:flex-row">
               <label className="flex-1">
                 <span className="sr-only">Shop name</span>
-                <input value={shopName} onChange={(event) => setShopName(event.target.value)} required maxLength={255} placeholder="New shop name" className="h-10 w-full rounded-xl border border-white/10 bg-black/20 px-3 text-sm" />
+                <input value={shopName} onChange={(event) => setShopName(event.target.value)} required maxLength={255} placeholder="New shop name" className="min-h-11 w-full rounded-xl border border-border bg-surface px-3 text-sm text-ink focus-visible:ring-2 focus-visible:ring-focus" />
               </label>
-              <button type="submit" className="h-10 rounded-xl border border-brand/30 bg-brand/15 px-4 text-sm font-semibold text-brand">Create draft shop</button>
+              <button type="submit" className="min-h-11 rounded-xl bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-hover focus-visible:ring-2 focus-visible:ring-focus">Create draft shop</button>
             </form>
           )}
 
-          <section className="overflow-hidden rounded-2xl border border-white/[0.08]">
+          <section className="overflow-hidden rounded-2xl border border-border bg-surface">
             {data.shops.length === 0 ? (
               <p className="p-6 text-sm text-muted">No shops created yet.</p>
             ) : (
-              <div className="divide-y divide-white/[0.06]">
+              <div className="divide-y divide-border">
                 {data.shops.map((shop) => (
                   <article key={shop.id} className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
                     <div>
-                      <Link href={`/merchant/shops/${shop.id}`} className="font-semibold hover:text-aqua">{shop.name}</Link>
+                      <Link href={`/merchant/shops/${shop.id}`} className="font-semibold text-ink hover:text-brand focus-visible:ring-2 focus-visible:ring-focus">{shop.name}</Link>
                       <p className="text-xs text-muted capitalize">{shop.status}</p>
-                      {shop.rejection_reason && <p className="mt-1 text-xs text-rose-300">Reason: {shop.rejection_reason}</p>}
+                      {shop.rejection_reason && <p className="mt-1 text-xs text-danger">Reason: {shop.rejection_reason}</p>}
                     </div>
                     <div className="flex flex-wrap gap-2">
-                      <Link href={`/merchant/shops/${shop.id}`} className="inline-flex h-9 items-center rounded-lg border border-white/10 px-3 text-xs font-semibold">Manage shop</Link>
+                      <Link href={`/merchant/shops/${shop.id}`} className="inline-flex min-h-11 items-center rounded-lg border border-border px-4 text-sm font-semibold text-ink focus-visible:ring-2 focus-visible:ring-focus">Manage shop</Link>
                       {data.profile.status === "approved" && ["draft", "rejected"].includes(shop.status) && (
-                        <button type="button" onClick={() => submitShop(shop.id)} className="h-9 rounded-lg border border-aqua/20 bg-aqua/10 px-3 text-xs font-semibold text-aqua">Submit for approval</button>
+                        <button type="button" onClick={() => submitShop(shop.id)} className="min-h-11 rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-hover focus-visible:ring-2 focus-visible:ring-focus">Submit for approval</button>
                       )}
                     </div>
                   </article>

@@ -55,27 +55,27 @@ export default function AdminDeliveriesPage() {
 
   return (
     <div className="space-y-6">
-      <header><p className="text-xs font-bold uppercase tracking-[0.22em] text-aqua">Administration</p><h1 className="mt-2 text-2xl font-bold">Delivery operations</h1></header>
-      {feedback && <p role="status" className="rounded-xl border border-aqua/20 bg-aqua/10 p-3 text-sm text-aqua">{feedback}</p>}
-      {error && <p role="alert" className="rounded-xl border border-rose-400/20 bg-rose-400/10 p-3 text-sm text-rose-300">{error}</p>}
-      <section className="space-y-3 rounded-2xl border border-white/10 p-4">
+      <header><p className="text-xs font-bold uppercase tracking-[0.18em] text-brand">Administration</p><h1 className="mt-2 text-2xl font-bold">Delivery operations</h1></header>
+      {feedback && <p role="status" className="rounded-xl border border-success/25 bg-success/10 p-3 text-sm text-success">{feedback}</p>}
+      {error && <p role="alert" className="rounded-xl border border-danger/30 bg-surface p-3 text-sm text-danger">{error}</p>}
+      <section className="space-y-3 rounded-2xl border border-border bg-surface p-4">
         <h2 className="text-lg font-semibold">Orders ready for delivery</h2>
         {loading ? <p role="status" className="text-sm text-muted">Loading eligible orders...</p> : orders.length === 0 ? <p className="text-sm text-muted">No eligible orders awaiting assignment.</p> : orders.map((order) => (
-          <article key={order.id} className="flex flex-col gap-3 rounded-xl border border-white/[0.08] p-3 sm:flex-row sm:items-center sm:justify-between">
+          <article key={order.id} className="flex flex-col gap-3 rounded-xl border border-border bg-surface-raised p-3 sm:flex-row sm:items-center sm:justify-between">
             <div><p className="font-semibold">Order #{order.id} · {order.customer?.name}</p><p className="text-sm text-muted">{order.delivery_address}, {order.delivery_city} · Payment successful · {order.items?.length || 0} item(s)</p></div>
-            <div className="flex gap-2">
-              <select aria-label={`Rider for order ${order.id}`} value={selection[order.id] || ""} onChange={(event) => setSelection((old) => ({ ...old, [order.id]: event.target.value }))} className="rounded-lg border border-white/10 bg-[#15151d] px-3 py-2 text-sm">
+            <div className="flex flex-col gap-2 sm:flex-row">
+              <select aria-label={`Rider for order ${order.id}`} value={selection[order.id] || ""} onChange={(event) => setSelection((old) => ({ ...old, [order.id]: event.target.value }))} className="min-h-11 rounded-lg border border-border bg-surface px-3 text-sm text-ink focus-visible:ring-2 focus-visible:ring-focus">
                 <option value="">Choose available rider</option>{riders.map((rider) => <option key={rider.id} value={rider.id}>{rider.full_name} · {rider.vehicle_type}</option>)}
               </select>
-              <button type="button" disabled={!selection[order.id]} onClick={() => runAction(() => authApi.assignDelivery(token, order.id, Number(selection[order.id])), `Rider assigned to order #${order.id}.`)} className="rounded-lg border border-brand/30 bg-brand/15 px-3 py-2 text-sm font-semibold text-brand disabled:opacity-40">Assign</button>
+              <button type="button" disabled={!selection[order.id]} onClick={() => runAction(() => authApi.assignDelivery(token, order.id, Number(selection[order.id])), `Rider assigned to order #${order.id}.`)} className="min-h-11 rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-hover disabled:opacity-40 focus-visible:ring-2 focus-visible:ring-focus">Assign</button>
             </div>
           </article>
         ))}
       </section>
-      <section className="space-y-3 rounded-2xl border border-white/10 p-4">
-        <div className="flex flex-wrap items-center justify-between gap-3"><h2 className="text-lg font-semibold">Delivery tracking</h2><label className="text-sm text-muted">Filter <select value={filter} onChange={(event) => setFilter(event.target.value)} className="ml-2 rounded-lg border border-white/10 bg-[#15151d] px-3 py-2 text-ink"><option value="active">Active</option><option value="all">All</option><option value="delivered">Delivered</option><option value="failed">Failed</option><option value="cancelled">Cancelled</option></select></label></div>
+      <section className="space-y-3 rounded-2xl border border-border bg-surface p-4">
+        <div className="flex flex-wrap items-center justify-between gap-3"><h2 className="text-lg font-semibold">Delivery tracking</h2><label className="text-sm text-muted">Filter <select value={filter} onChange={(event) => setFilter(event.target.value)} className="ml-2 min-h-11 rounded-lg border border-border bg-surface-raised px-3 text-ink focus-visible:ring-2 focus-visible:ring-focus"><option value="active">Active</option><option value="all">All</option><option value="delivered">Delivered</option><option value="failed">Failed</option><option value="cancelled">Cancelled</option></select></label></div>
         {loading ? <p role="status" className="text-sm text-muted">Loading deliveries...</p> : deliveries.length === 0 ? <p className="text-sm text-muted">No deliveries match this filter.</p> : deliveries.map((delivery) => (
-          <article key={delivery.id} className="space-y-3 rounded-xl border border-white/[0.08] p-3">
+          <article key={delivery.id} className="space-y-3 rounded-xl border border-border bg-surface-raised p-3">
             <div className="flex flex-wrap items-start justify-between gap-2"><div><p className="font-semibold">Order #{delivery.order?.id} · {delivery.order?.delivery_name}</p><p className="text-sm text-muted">{delivery.order?.delivery_address}, {delivery.order?.delivery_city} · Rider: {delivery.rider?.full_name || "Unassigned"}</p></div><span className="rounded-full border border-aqua/20 px-3 py-1 text-xs capitalize text-aqua">{delivery.status.replaceAll("_", " ")}</span></div>
             {delivery.reason && <p className="text-sm text-rose-300">Reason: {delivery.reason}</p>}
             <ol aria-label={`History for delivery ${delivery.id}`} className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">{delivery.history?.map((entry) => <li key={entry.id} className="capitalize">{entry.to_status.replaceAll("_", " ")} · {entry.actor || "System"}</li>)}</ol>

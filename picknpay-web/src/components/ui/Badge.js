@@ -1,8 +1,8 @@
 export default function Badge({ children, className = "", tone = "default" }) {
   const tones = {
     default: "border border-brand/25 bg-brand/10 text-brand",
-    success: "border border-emerald-400/20 bg-emerald-500/10 text-emerald-300",
-    warning: "border border-amber-400/20 bg-amber-500/10 text-amber-300",
+    success: "border border-success/25 bg-success/10 text-success",
+    warning: "border border-warning/25 bg-warning/10 text-warning",
     muted: "border border-border bg-surface text-muted",
   };
 

@@ -106,26 +106,26 @@ export default function ServiceProviderDashboardPage() {
   }
 
   const services = data?.services || [];
-  const inputClass = "h-10 w-full rounded-xl border border-white/10 bg-black/20 px-3 text-sm text-ink";
-  const textareaClass = "w-full rounded-xl border border-white/10 bg-black/20 px-3 py-2 text-sm text-ink";
+  const inputClass = "min-h-11 w-full rounded-xl border border-border bg-surface px-3 text-sm text-ink focus-visible:ring-2 focus-visible:ring-focus";
+  const textareaClass = "w-full rounded-xl border border-border bg-surface px-3 py-2 text-sm text-ink focus-visible:ring-2 focus-visible:ring-focus";
 
   return (
     <div className="space-y-5">
       <header>
-        <p className="text-xs font-bold uppercase tracking-[0.22em] text-aqua">Service Provider</p>
+        <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand">Service provider account</p>
         <h1 className="mt-2 text-2xl font-bold">Service dashboard</h1>
       </header>
-      {feedback && <p role="status" className="rounded-xl border border-aqua/20 bg-aqua/10 px-4 py-3 text-sm text-aqua">{feedback}</p>}
+      {feedback && <p role="status" className="rounded-xl border border-success/25 bg-success/10 px-4 py-3 text-sm text-success">{feedback}</p>}
       {error && (
-        <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-400/20 bg-rose-400/10 px-4 py-3 text-sm text-rose-300">
-          <p>{error}</p>
+        <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-danger/30 bg-surface p-4 text-sm text-danger">
+          <p className="flex-1">{error}</p>
           <button
             type="button"
             onClick={() => {
               const controller = new AbortController();
               loadDashboard(controller.signal);
             }}
-            className="rounded-lg border border-border px-3 py-2 text-xs font-semibold text-ink"
+            className="min-h-11 rounded-lg border border-border px-4 text-sm font-semibold text-ink focus-visible:ring-2 focus-visible:ring-focus"
           >
             Try again
           </button>
@@ -137,19 +137,19 @@ export default function ServiceProviderDashboardPage() {
       ) : data ? (
         <>
           <section className="grid gap-3 sm:grid-cols-2">
-            <article className="rounded-2xl border border-white/[0.08] bg-white/[0.035] p-4">
+            <article className="rounded-2xl border border-border bg-surface p-4">
               <p className="text-xs uppercase tracking-wider text-muted">Account</p>
               <p className="mt-2 text-2xl font-bold capitalize">{data.profile.status}</p>
-              {data.profile.rejection_reason && <p className="mt-2 text-xs text-rose-300">Reason: {data.profile.rejection_reason}</p>}
+              {data.profile.rejection_reason && <p className="mt-2 text-xs text-danger">Reason: {data.profile.rejection_reason}</p>}
             </article>
-            <article className="rounded-2xl border border-white/[0.08] bg-white/[0.035] p-4">
+            <article className="rounded-2xl border border-border bg-surface p-4">
               <p className="text-xs uppercase tracking-wider text-muted">Services</p>
               <p className="mt-2 text-2xl font-bold">{services.length}</p>
             </article>
           </section>
 
           {data.profile.status === "approved" && (
-            <form onSubmit={saveService} className="space-y-3 rounded-2xl border border-white/[0.08] bg-white/[0.035] p-4">
+            <form onSubmit={saveService} className="space-y-3 rounded-2xl border border-border bg-surface p-4">
               <h2 className="font-semibold">{editing ? "Edit service" : "Create a service draft"}</h2>
               <div className="grid gap-3 sm:grid-cols-2">
                 <label className="space-y-1 text-xs text-muted">Name<input required maxLength={255} className={inputClass} value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} /></label>
@@ -160,22 +160,22 @@ export default function ServiceProviderDashboardPage() {
               <label className="block space-y-1 text-xs text-muted">Description<textarea maxLength={2000} rows={3} className={textareaClass} value={form.description} onChange={(event) => setForm({ ...form, description: event.target.value })} /></label>
               <label className="flex items-center gap-2 text-sm text-muted"><input type="checkbox" checked={form.is_available} onChange={(event) => setForm({ ...form, is_available: event.target.checked })} />Available to customers</label>
               {data.profile.status === "approved" && <div className="flex flex-wrap gap-2">
-                <button disabled={saving} className="rounded-xl border border-brand/30 bg-brand/15 px-4 py-2 text-sm font-semibold text-brand disabled:opacity-50">{saving ? "Saving…" : editing ? "Save changes" : "Create draft service"}</button>
-                {editing && <button type="button" onClick={() => { setEditing(null); setForm(emptyForm); }} className="rounded-xl border border-white/10 px-4 py-2 text-sm">Cancel</button>}
+                <button disabled={saving} className="min-h-11 rounded-xl bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-hover disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-focus">{saving ? "Saving..." : editing ? "Save changes" : "Create draft service"}</button>
+                {editing && <button type="button" onClick={() => { setEditing(null); setForm(emptyForm); }} className="min-h-11 rounded-xl border border-border px-4 text-sm text-ink focus-visible:ring-2 focus-visible:ring-focus">Cancel</button>}
               </div>}
             </form>
           )}
 
-          <section className="overflow-hidden rounded-2xl border border-white/[0.08]">
+          <section className="overflow-hidden rounded-2xl border border-border bg-surface">
             {services.length === 0 ? <p className="p-6 text-sm text-muted">No services created yet.</p> : (
-              <div className="divide-y divide-white/[0.06]">
+              <div className="divide-y divide-border">
                 {services.map((service) => (
                   <article key={service.id} className="space-y-2 p-4">
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div>
                         <p className="font-semibold">{service.name}</p>
                         <p className="text-xs capitalize text-muted">{service.status} · {service.is_available ? "available" : "unavailable"}</p>
-                        {service.rejection_reason && <p className="mt-1 text-xs text-rose-300">Reason: {service.rejection_reason}</p>}
+                        {service.rejection_reason && <p className="mt-1 text-xs text-danger">Reason: {service.rejection_reason}</p>}
                       </div>
                       <div className="flex flex-wrap gap-2">
                         {["draft", "rejected"].includes(service.status) && <button type="button" onClick={() => editService(service)} className="rounded-lg border border-white/10 px-3 py-2 text-xs">Edit</button>}

@@ -166,8 +166,8 @@ export default function MerchantShopPage() {
     }
   }
 
-  const inputClass = "h-10 w-full rounded-xl border border-white/10 bg-black/20 px-3 text-sm text-ink";
-  const textareaClass = "w-full rounded-xl border border-white/10 bg-black/20 px-3 py-2 text-sm text-ink";
+  const inputClass = "min-h-11 w-full rounded-xl border border-border bg-surface-raised px-3 text-sm text-ink focus-visible:ring-2 focus-visible:ring-focus";
+  const textareaClass = "w-full rounded-xl border border-border bg-surface-raised px-3 py-2 text-sm text-ink focus-visible:ring-2 focus-visible:ring-focus";
 
   if (loading) return <p role="status" className="text-sm text-muted">Loading shop…</p>;
 
@@ -175,22 +175,22 @@ export default function MerchantShopPage() {
     <div className="space-y-5">
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <Link href="/merchant/dashboard" className="text-xs font-semibold text-aqua">← Merchant dashboard</Link>
+          <Link href="/merchant/dashboard" className="text-sm font-semibold text-brand focus-visible:ring-2 focus-visible:ring-focus">Back to merchant dashboard</Link>
           <h1 className="mt-2 text-2xl font-bold">{shop?.name || "Shop management"}</h1>
           {shop && <p className="mt-1 text-sm capitalize text-muted">{shop.status}</p>}
         </div>
         {shop?.merchant?.status === "approved" && ["draft", "rejected"].includes(shop.status) && (
-          <button type="button" onClick={submitShop} className="rounded-xl border border-aqua/20 bg-aqua/10 px-4 py-2 text-sm font-semibold text-aqua">
+          <button type="button" onClick={submitShop} className="min-h-11 rounded-xl bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-hover focus-visible:ring-2 focus-visible:ring-focus">
             Submit shop for approval
           </button>
         )}
       </header>
-      {feedback && <p role="status" className="rounded-xl border border-aqua/20 bg-aqua/10 px-4 py-3 text-sm text-aqua">{feedback}</p>}
-      {error && <p role="alert" className="rounded-xl border border-rose-400/20 bg-rose-400/10 px-4 py-3 text-sm text-rose-300">{error}</p>}
-      {shop?.rejection_reason && <p className="rounded-xl border border-rose-400/20 bg-rose-400/10 px-4 py-3 text-sm text-rose-300">Rejection reason: {shop.rejection_reason}</p>}
+      {feedback && <p role="status" className="rounded-xl border border-success/25 bg-success/10 px-4 py-3 text-sm text-success">{feedback}</p>}
+      {error && <p role="alert" className="rounded-xl border border-danger/30 bg-surface px-4 py-3 text-sm text-danger">{error}</p>}
+      {shop?.rejection_reason && <p className="rounded-xl border border-danger/30 bg-surface px-4 py-3 text-sm text-danger">Rejection reason: {shop.rejection_reason}</p>}
 
       {shop?.merchant?.status === "approved" && !["pending", "suspended"].includes(shop.status) && (
-        <form onSubmit={saveShop} className="space-y-3 rounded-2xl border border-white/[0.08] bg-white/[0.035] p-4">
+        <form onSubmit={saveShop} className="space-y-3 rounded-2xl border border-border bg-surface p-4">
           <h2 className="font-semibold">Shop details</h2>
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="space-y-1 text-xs text-muted">Name<input required maxLength={255} className={inputClass} value={shopForm.name} onChange={(event) => setShopForm({ ...shopForm, name: event.target.value })} /></label>
@@ -198,12 +198,12 @@ export default function MerchantShopPage() {
             <label className="space-y-1 text-xs text-muted sm:col-span-2">Address<input maxLength={255} className={inputClass} value={shopForm.address_line} onChange={(event) => setShopForm({ ...shopForm, address_line: event.target.value })} /></label>
           </div>
           <label className="block space-y-1 text-xs text-muted">Description<textarea maxLength={2000} rows={3} className={textareaClass} value={shopForm.description} onChange={(event) => setShopForm({ ...shopForm, description: event.target.value })} /></label>
-          <button disabled={saving} className="rounded-xl border border-brand/30 bg-brand/15 px-4 py-2 text-sm font-semibold text-brand disabled:opacity-50">{saving ? "Saving…" : "Save shop"}</button>
+          <button disabled={saving} className="min-h-11 rounded-xl bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-hover disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-focus">{saving ? "Saving..." : "Save shop"}</button>
         </form>
       )}
 
       {shop && shop.merchant?.status === "approved" && shop.status !== "suspended" && (
-        <form onSubmit={saveProduct} className="space-y-3 rounded-2xl border border-white/[0.08] bg-white/[0.035] p-4">
+        <form onSubmit={saveProduct} className="space-y-3 rounded-2xl border border-border bg-surface p-4">
           <h2 className="font-semibold">{editingProduct ? "Edit product" : "Add a product"}</h2>
           {shop.status !== "approved" && <p className="text-xs text-muted">Products can be saved as drafts here, but cannot be submitted until the shop is approved.</p>}
           <div className="grid gap-3 sm:grid-cols-2">
@@ -213,26 +213,26 @@ export default function MerchantShopPage() {
             <label className="space-y-1 text-xs text-muted">Stock<input type="number" min="0" max="1000000" required className={inputClass} value={productForm.stock} onChange={(event) => setProductForm({ ...productForm, stock: event.target.value })} /></label>
           </div>
           <label className="block space-y-1 text-xs text-muted">Description<textarea maxLength={2000} rows={3} className={textareaClass} value={productForm.description} onChange={(event) => setProductForm({ ...productForm, description: event.target.value })} /></label>
-          <label className="block space-y-1 text-xs text-muted">Product image (JPEG, PNG or WebP, max 5 MB)<input type="file" accept="image/jpeg,image/png,image/webp" onChange={(event) => setImage(event.target.files?.[0] || null)} className="block w-full text-sm" /></label>
+          <label className="block space-y-1 text-xs text-muted">Product image (JPEG, PNG or WebP, max 5 MB)<input type="file" accept="image/jpeg,image/png,image/webp" onChange={(event) => setImage(event.target.files?.[0] || null)} className="block min-h-11 w-full text-sm text-ink file:mr-3 file:min-h-11 file:rounded-lg file:border file:border-border file:bg-surface-raised file:px-3 file:font-medium" /></label>
           <label className="flex items-center gap-2 text-sm text-muted"><input type="checkbox" checked={productForm.is_available} onChange={(event) => setProductForm({ ...productForm, is_available: event.target.checked })} />Available for customers</label>
           {shop?.merchant?.status === "approved" && <div className="flex flex-wrap gap-2">
-            <button disabled={saving} className="rounded-xl border border-brand/30 bg-brand/15 px-4 py-2 text-sm font-semibold text-brand disabled:opacity-50">{saving ? "Saving…" : editingProduct ? "Save product" : "Create draft product"}</button>
-            {editingProduct && <button type="button" onClick={cancelProductEdit} className="rounded-xl border border-white/10 px-4 py-2 text-sm">Cancel</button>}
+            <button disabled={saving} className="min-h-11 rounded-xl bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-hover disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-focus">{saving ? "Saving..." : editingProduct ? "Save product" : "Create draft product"}</button>
+            {editingProduct && <button type="button" onClick={cancelProductEdit} className="min-h-11 rounded-xl border border-border px-4 text-sm text-ink focus-visible:ring-2 focus-visible:ring-focus">Cancel</button>}
           </div>}
         </form>
       )}
 
-      <section className="overflow-hidden rounded-2xl border border-white/[0.08]">
-        <h2 className="border-b border-white/[0.08] p-4 font-semibold">Products</h2>
+      <section className="overflow-hidden rounded-2xl border border-border bg-surface">
+        <h2 className="border-b border-border p-4 font-semibold">Products</h2>
         {products.length === 0 ? <p className="p-5 text-sm text-muted">No products in this shop.</p> : (
-          <div className="divide-y divide-white/[0.06]">
+          <div className="divide-y divide-border">
             {products.map((product) => (
               <article key={product.id} className="space-y-2 p-4">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <p className="font-semibold">{product.name}</p>
                     <p className="text-xs capitalize text-muted">{product.status} · {product.stock} in stock · {product.is_available ? "available" : "unavailable"}</p>
-                    {product.rejection_reason && <p className="mt-1 text-xs text-rose-300">Reason: {product.rejection_reason}</p>}
+                    {product.rejection_reason && <p className="mt-1 text-xs text-danger">Reason: {product.rejection_reason}</p>}
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {["draft", "rejected"].includes(product.status) && <button type="button" onClick={() => startProductEdit(product)} className="rounded-lg border border-white/10 px-3 py-2 text-xs">Edit</button>}

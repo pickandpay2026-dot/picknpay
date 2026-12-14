@@ -13,9 +13,9 @@ export default function AdministratorHeader() {
   }).format(new Date());
 
   return (
-    <header className="flex min-h-[96px] items-center justify-between gap-4 px-4 py-5 sm:px-6 lg:px-8">
+    <header className="flex min-h-20 items-center justify-between gap-4 border-b border-border bg-surface px-4 py-4 sm:px-6 lg:px-8">
       <div className="min-w-0">
-        <p className="mb-1 text-[11px] font-bold uppercase tracking-[0.18em] text-aqua">
+        <p className="mb-1 text-[11px] font-bold uppercase tracking-[0.18em] text-brand">
           PicknPay operations
         </p>
         <h1 className="truncate text-xl font-bold text-ink sm:text-2xl">
@@ -25,7 +25,7 @@ export default function AdministratorHeader() {
 
       <div className="flex items-center gap-2 sm:gap-3">
         <ThemeToggle />
-        <div className="hidden items-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.035] px-3 py-2 text-xs text-muted md:flex">
+        <div className="hidden min-h-10 items-center gap-2 rounded-xl border border-border bg-surface-raised px-3 text-xs text-muted md:flex">
           <CalendarDays size={15} aria-hidden="true" />
           <span>{dateLabel}</span>
         </div>
@@ -34,12 +34,12 @@ export default function AdministratorHeader() {
           aria-label="Notifications are not connected"
           title="Notifications are not connected"
           disabled
-          className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.035] text-muted opacity-70"
+          className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-surface-raised text-muted opacity-70"
         >
           <Bell size={17} aria-hidden="true" />
         </button>
         <div
-          className="flex h-10 items-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.035] px-2"
+          className="flex h-10 items-center gap-2 rounded-xl border border-border bg-surface-raised px-2"
           aria-label={`Signed in as ${user?.name || "administrator"}`}
         >
           <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-brand/15 text-xs font-bold text-brand">

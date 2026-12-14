@@ -66,21 +66,21 @@ export default function AdminRidersPage() {
   return (
     <div className="space-y-5">
       <header>
-        <p className="text-xs font-bold uppercase tracking-[0.22em] text-aqua">Administration</p>
+        <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand">Administration</p>
         <h1 className="mt-2 text-2xl font-bold">Rider management</h1>
       </header>
 
-      {feedback && <p role="status" className="rounded-xl border border-aqua/20 bg-aqua/10 px-4 py-3 text-sm text-aqua">{feedback}</p>}
+      {feedback && <p role="status" className="rounded-xl border border-success/25 bg-success/10 px-4 py-3 text-sm text-success">{feedback}</p>}
       {error && (
-        <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-400/20 bg-rose-400/10 px-4 py-3 text-sm text-rose-300">
-          <p>{error}</p>
+        <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-danger/30 bg-surface p-4 text-sm text-danger">
+          <p className="flex-1">{error}</p>
           <button
             type="button"
             onClick={() => {
               const controller = new AbortController();
               loadRiders(controller.signal);
             }}
-            className="rounded-lg border border-border px-3 py-2 text-xs font-semibold text-ink"
+            className="min-h-11 rounded-lg border border-border px-4 text-sm font-semibold text-ink focus-visible:ring-2 focus-visible:ring-focus"
           >
             Try again
           </button>
@@ -88,7 +88,7 @@ export default function AdminRidersPage() {
       )}
 
       <form
-        className="grid gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.025] p-3 sm:grid-cols-[1fr_0.7fr_auto]"
+        className="grid gap-3 rounded-2xl border border-border bg-surface p-3 sm:grid-cols-[1fr_0.7fr_auto]"
         onSubmit={(event) => {
           event.preventDefault();
           setFilters((current) => ({ ...current, search: searchDraft.trim(), page: 1 }));
@@ -98,13 +98,13 @@ export default function AdminRidersPage() {
           value={searchDraft}
           onChange={(event) => setSearchDraft(event.target.value)}
           placeholder="Search rider name, email or phone"
-          className="h-10 rounded-xl border border-white/10 bg-black/20 px-3 text-sm"
+          className="min-h-11 rounded-xl border border-border bg-surface-raised px-3 text-sm text-ink focus-visible:ring-2 focus-visible:ring-focus"
           aria-label="Search rider applications"
         />
         <select
           value={filters.status}
           onChange={(event) => setFilters((current) => ({ ...current, status: event.target.value, page: 1 }))}
-          className="h-10 rounded-xl border border-white/10 bg-[#15151d] px-3 text-sm"
+          className="min-h-11 rounded-xl border border-border bg-surface-raised px-3 text-sm text-ink focus-visible:ring-2 focus-visible:ring-focus"
           aria-label="Filter rider applications by status"
         >
           <option value="">All statuses</option>
@@ -113,10 +113,10 @@ export default function AdminRidersPage() {
           <option value="rejected">Rejected</option>
           <option value="suspended">Suspended</option>
         </select>
-        <button type="submit" className="h-10 rounded-xl border border-brand/30 bg-brand/15 px-4 text-sm font-semibold text-brand">Search</button>
+        <button type="submit" className="min-h-11 rounded-xl bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-hover focus-visible:ring-2 focus-visible:ring-focus">Search</button>
       </form>
 
-      <section className="overflow-hidden rounded-2xl border border-white/[0.08]">
+      <section className="overflow-hidden rounded-2xl border border-border bg-surface">
         {loading ? (
           <p className="p-6 text-sm text-muted">Loading rider applications...</p>
         ) : error ? (
@@ -124,7 +124,7 @@ export default function AdminRidersPage() {
         ) : riders.length === 0 ? (
           <p className="p-6 text-sm text-muted">No rider applications found.</p>
         ) : (
-          <div className="divide-y divide-white/[0.06]">
+          <div className="divide-y divide-border">
             {riders.map((rider) => (
               <article key={rider.id} className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
@@ -132,23 +132,23 @@ export default function AdminRidersPage() {
                   <p className="mt-1 text-xs capitalize text-muted">{rider.status} · {rider.availability}</p>
                   <p className="mt-1 text-xs text-muted">{rider.vehicle_type} · {rider.phone}</p>
                   {rider.user && <p className="mt-1 text-xs text-muted">{rider.user.name} · {rider.user.email}</p>}
-                  {rider.rejection_reason && <p className="mt-2 text-xs text-rose-300">Reason: {rider.rejection_reason}</p>}
+                  {rider.rejection_reason && <p className="mt-2 text-xs text-danger">Reason: {rider.rejection_reason}</p>}
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {rider.status === "pending" && (
                     <>
-                      <button type="button" onClick={() => takeAction(rider, "approve")} className="h-9 rounded-lg border border-aqua/20 bg-aqua/10 px-3 text-xs font-semibold text-aqua">Approve</button>
-                      <button type="button" onClick={() => takeAction(rider, "reject")} className="h-9 rounded-lg border border-rose-400/20 bg-rose-400/10 px-3 text-xs font-semibold text-rose-300">Reject</button>
+                      <button type="button" onClick={() => takeAction(rider, "approve")} className="min-h-11 rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-hover focus-visible:ring-2 focus-visible:ring-focus">Approve</button>
+                      <button type="button" onClick={() => takeAction(rider, "reject")} className="min-h-11 rounded-lg border border-danger/40 px-4 text-sm font-semibold text-danger hover:bg-surface-raised focus-visible:ring-2 focus-visible:ring-focus">Reject</button>
                     </>
                   )}
                   {rider.status === "approved" && (
-                    <button type="button" onClick={() => takeAction(rider, "suspend")} className="h-9 rounded-lg border border-rose-400/20 bg-rose-400/10 px-3 text-xs font-semibold text-rose-300">Suspend</button>
+                    <button type="button" onClick={() => takeAction(rider, "suspend")} className="min-h-11 rounded-lg border border-danger/40 px-4 text-sm font-semibold text-danger hover:bg-surface-raised focus-visible:ring-2 focus-visible:ring-focus">Suspend</button>
                   )}
                   {rider.status === "suspended" && (
-                    <button type="button" onClick={() => takeAction(rider, "restore")} className="h-9 rounded-lg border border-aqua/20 bg-aqua/10 px-3 text-xs font-semibold text-aqua">Restore</button>
+                    <button type="button" onClick={() => takeAction(rider, "restore")} className="min-h-11 rounded-lg border border-border px-4 text-sm font-semibold text-ink hover:bg-surface-raised focus-visible:ring-2 focus-visible:ring-focus">Restore</button>
                   )}
                   {rider.status === "rejected" && (
-                    <button type="button" onClick={() => takeAction(rider, "approve")} className="h-9 rounded-lg border border-aqua/20 bg-aqua/10 px-3 text-xs font-semibold text-aqua">Approve</button>
+                    <button type="button" onClick={() => takeAction(rider, "approve")} className="min-h-11 rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-hover focus-visible:ring-2 focus-visible:ring-focus">Approve</button>
                   )}
                 </div>
               </article>
@@ -159,9 +159,9 @@ export default function AdminRidersPage() {
 
       {meta && meta.last_page > 1 && (
         <div className="flex items-center justify-between text-sm text-muted">
-          <button type="button" disabled={meta.current_page <= 1} onClick={() => setFilters((current) => ({ ...current, page: current.page - 1 }))} className="rounded-lg border border-white/10 px-3 py-2 disabled:opacity-40">Previous</button>
+          <button type="button" disabled={meta.current_page <= 1} onClick={() => setFilters((current) => ({ ...current, page: current.page - 1 }))} className="min-h-11 rounded-lg border border-border px-4 disabled:opacity-40 focus-visible:ring-2 focus-visible:ring-focus">Previous</button>
           <span>Page {meta.current_page} of {meta.last_page}</span>
-          <button type="button" disabled={meta.current_page >= meta.last_page} onClick={() => setFilters((current) => ({ ...current, page: current.page + 1 }))} className="rounded-lg border border-white/10 px-3 py-2 disabled:opacity-40">Next</button>
+          <button type="button" disabled={meta.current_page >= meta.last_page} onClick={() => setFilters((current) => ({ ...current, page: current.page + 1 }))} className="min-h-11 rounded-lg border border-border px-4 disabled:opacity-40 focus-visible:ring-2 focus-visible:ring-focus">Next</button>
         </div>
       )}
     </div>

@@ -62,6 +62,15 @@ export const http = {
   del: (path, options) => apiRequest(path, { ...options, method: "DELETE" }),
 };
 
+function notifyCartMutation(request) {
+  return request.then((response) => {
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(new Event("picknpay:cart-updated"));
+    }
+    return response;
+  });
+}
+
 export const authApi = {
   register(userData) {
     return http.post("/api/register", userData);
@@ -79,19 +88,19 @@ export const authApi = {
     return http.get("/api/cart", { ...options, token });
   },
   addCartItem(token, payload, options = {}) {
-    return http.post("/api/cart/items", payload, { ...options, token });
+    return notifyCartMutation(http.post("/api/cart/items", payload, { ...options, token }));
   },
   updateCartItem(token, itemId, quantity, options = {}) {
-    return http.patch(`/api/cart/items/${itemId}`, { quantity }, { ...options, token });
+    return notifyCartMutation(http.patch(`/api/cart/items/${itemId}`, { quantity }, { ...options, token }));
   },
   removeCartItem(token, itemId, options = {}) {
-    return http.del(`/api/cart/items/${itemId}`, { ...options, token });
+    return notifyCartMutation(http.del(`/api/cart/items/${itemId}`, { ...options, token }));
   },
   clearCart(token, options = {}) {
-    return http.del("/api/cart", { ...options, token });
+    return notifyCartMutation(http.del("/api/cart", { ...options, token }));
   },
   checkoutCart(token, delivery, options = {}) {
-    return http.post("/api/cart/checkout", delivery, { ...options, token });
+    return notifyCartMutation(http.post("/api/cart/checkout", delivery, { ...options, token }));
   },
   customerOrders(token, options = {}) {
     return http.get("/api/orders", { ...options, token });

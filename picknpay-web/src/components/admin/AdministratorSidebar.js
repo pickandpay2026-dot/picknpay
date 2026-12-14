@@ -55,11 +55,11 @@ export default function AdministratorSidebar({
 
   const renderSidebar = (isCollapsed) => (
     <aside
-      className={`relative flex h-full flex-col border-r border-border bg-surface/95 backdrop-blur-2xl ${
+      className={`relative flex h-full flex-col border-r border-border bg-surface ${
         isCollapsed ? "w-[84px]" : "w-[248px]"
-      } transition-[width] duration-300`}
+      }`}
     >
-      <div className="flex h-16 items-center border-b border-white/[0.08] px-4">
+      <div className="flex h-16 items-center border-b border-border px-4">
         <Link
           href="/admin/dashboard"
           onClick={onMobileClose}
@@ -71,7 +71,7 @@ export default function AdministratorSidebar({
           </span>
           {!isCollapsed && (
             <span className="truncate text-[15px] font-bold tracking-tight text-ink">
-              PicknPay <span className="text-aqua">Control</span>
+              PicknPay <span className="text-brand">Admin</span>
             </span>
           )}
         </Link>
@@ -108,7 +108,7 @@ export default function AdministratorSidebar({
               )}
               {!implemented && !isCollapsed && (
                 <span className="text-[9px] font-bold uppercase tracking-widest text-subtle">
-                  Soon
+                  Unavailable
                 </span>
               )}
               {active && (
@@ -121,7 +121,7 @@ export default function AdministratorSidebar({
             return (
               <span
                 key={item.href}
-                title={`${item.label} management is coming soon`}
+                title={`${item.label} management is not available`}
                 aria-disabled="true"
                 className={`group relative flex h-12 items-center gap-3 rounded-xl px-2 text-sm text-subtle opacity-70 ${
                   isCollapsed ? "justify-center" : ""
@@ -138,10 +138,10 @@ export default function AdministratorSidebar({
               href={item.href}
               onClick={onMobileClose}
               aria-current={active ? "page" : undefined}
-              className={`group relative flex h-12 items-center gap-3 rounded-xl px-2 text-sm transition ${
+                className={`group relative flex h-12 items-center gap-3 rounded-xl px-2 text-sm focus-visible:ring-2 focus-visible:ring-focus ${
                 active
-                  ? "bg-white/[0.07] font-semibold text-ink"
-                  : "text-muted hover:bg-white/[0.04] hover:text-ink"
+                    ? "bg-brand/10 font-semibold text-ink"
+                    : "text-muted hover:bg-surface-raised hover:text-ink"
               } ${isCollapsed ? "justify-center" : ""}`}
             >
               {content}
@@ -150,9 +150,9 @@ export default function AdministratorSidebar({
         })}
       </nav>
 
-      <div className="border-t border-white/[0.08] p-3">
+      <div className="border-t border-border p-3">
         <div className={`flex items-center gap-3 ${isCollapsed ? "justify-center" : ""}`}>
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-aqua/20 bg-aqua/10 text-sm font-bold text-aqua">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-brand/20 bg-brand/10 text-sm font-bold text-brand">
             {user?.name?.charAt(0)?.toUpperCase() || "A"}
           </div>
           {!isCollapsed && (
@@ -166,7 +166,7 @@ export default function AdministratorSidebar({
             onClick={handleLogout}
             aria-label="Log out"
             title="Log out"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-muted transition hover:bg-white/[0.06] hover:text-ink"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-muted hover:bg-surface-raised hover:text-ink focus-visible:ring-2 focus-visible:ring-focus"
           >
             <LogOut size={16} aria-hidden="true" />
           </button>
@@ -177,7 +177,7 @@ export default function AdministratorSidebar({
         type="button"
         onClick={onToggle}
         aria-label={isCollapsed ? "Expand administrator navigation" : "Collapse administrator navigation"}
-        className="absolute -right-3 top-[72px] hidden h-6 w-6 items-center justify-center rounded-full border border-border bg-surface-raised text-muted shadow-lg transition hover:text-ink lg:flex"
+        className="absolute -right-3 top-[72px] hidden h-8 w-8 items-center justify-center rounded-full border border-border bg-surface-raised text-muted hover:text-ink focus-visible:ring-2 focus-visible:ring-focus lg:flex"
       >
         {isCollapsed ? <ChevronRight size={14} /> : <ChevronLeft size={14} />}
       </button>
@@ -200,12 +200,10 @@ export default function AdministratorSidebar({
           type="button"
           aria-label="Close administrator navigation"
           onClick={onMobileClose}
-          className={`absolute inset-0 bg-black/65 backdrop-blur-sm transition-opacity ${
-            mobileOpen ? "opacity-100" : "opacity-0"
-          }`}
+          className={`absolute inset-0 bg-black/65 ${mobileOpen ? "opacity-100" : "opacity-0"}`}
         />
         <div
-          className={`absolute inset-y-0 left-0 transition-transform duration-300 ${
+          className={`absolute inset-y-0 left-0 ${
             mobileOpen ? "translate-x-0" : "-translate-x-full"
           }`}
         >

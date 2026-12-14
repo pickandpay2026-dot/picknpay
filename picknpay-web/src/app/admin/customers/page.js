@@ -7,8 +7,8 @@ import { useAuth } from "@/lib/AuthContext";
 import { authApi } from "@/lib/api";
 
 const statusStyles = {
-  active: "border-aqua/20 bg-aqua/10 text-aqua",
-  suspended: "border-rose-400/20 bg-rose-400/10 text-rose-300",
+  active: "border-success/25 bg-success/10 text-success",
+  suspended: "border-danger/30 bg-danger/10 text-danger",
 };
 
 export default function CustomerManagementPage() {
@@ -97,41 +97,41 @@ export default function CustomerManagementPage() {
   return (
     <div className="space-y-5">
       <header>
-        <p className="text-xs font-bold uppercase tracking-[0.24em] text-aqua/80">Administration</p>
+        <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand">Administration</p>
         <h1 className="mt-2 text-2xl font-bold tracking-tight text-ink">Customer management</h1>
       </header>
 
       <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4" aria-label="Customer overview">
         {cards.map(({ label, value, icon: Icon }) => (
-          <article key={label} className="rounded-2xl border border-white/[0.08] bg-white/[0.035] p-4">
+          <article key={label} className="rounded-2xl border border-border bg-surface p-4">
             <div className="flex items-center justify-between">
               <p className="text-xs font-semibold uppercase tracking-wider text-muted">{label}</p>
-              <Icon size={17} className="text-aqua" />
+              <Icon size={17} className="text-brand" />
             </div>
             <p className="mt-3 text-3xl font-bold text-ink">{loading && value == null ? "..." : value ?? "0"}</p>
           </article>
         ))}
       </section>
 
-      {feedback && <p role="status" className="rounded-xl border border-aqua/20 bg-aqua/10 px-4 py-3 text-sm text-aqua">{feedback}</p>}
+      {feedback && <p role="status" className="rounded-xl border border-success/25 bg-success/10 px-4 py-3 text-sm text-success">{feedback}</p>}
       {error && (
-        <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-400/20 bg-rose-400/10 px-4 py-3 text-sm text-rose-300">
-          <p>{error}</p>
+        <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-danger/30 bg-surface p-4 text-sm text-danger">
+          <p className="flex-1">{error}</p>
           <button
             type="button"
             onClick={() => {
               const controller = new AbortController();
               loadCustomers(controller);
             }}
-            className="rounded-lg border border-border px-3 py-2 text-xs font-semibold text-ink"
+            className="min-h-11 rounded-lg border border-border px-4 text-sm font-semibold text-ink focus-visible:ring-2 focus-visible:ring-focus"
           >
             Try again
           </button>
         </div>
       )}
 
-      <section className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#171720]/70">
-        <div className="flex flex-col gap-3 border-b border-white/[0.08] p-4 sm:flex-row">
+      <section className="overflow-hidden rounded-2xl border border-border bg-surface">
+        <div className="flex flex-col gap-3 border-b border-border p-4 sm:flex-row">
           <label className="relative flex-1">
             <span className="sr-only">Search customers</span>
             <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
@@ -139,14 +139,14 @@ export default function CustomerManagementPage() {
               value={search}
               onChange={(event) => { setPage(1); setSearch(event.target.value); }}
               placeholder="Search name or email"
-              className="h-10 w-full rounded-xl border border-white/10 bg-black/20 pl-9 pr-3 text-sm text-ink outline-none placeholder:text-subtle focus:border-brand/50"
+              className="min-h-11 w-full rounded-xl border border-border bg-surface-raised pl-9 pr-3 text-sm text-ink outline-none placeholder:text-subtle focus-visible:ring-2 focus-visible:ring-focus"
             />
           </label>
           <select
             value={status}
             onChange={(event) => { setPage(1); setStatus(event.target.value); }}
             aria-label="Filter by account status"
-            className="h-10 rounded-xl border border-white/10 bg-[#1d1d27] px-3 text-sm text-ink"
+            className="min-h-11 rounded-xl border border-border bg-surface-raised px-3 text-sm text-ink focus-visible:ring-2 focus-visible:ring-focus"
           >
             <option value="">All statuses</option>
             <option value="active">Active</option>
@@ -156,7 +156,7 @@ export default function CustomerManagementPage() {
 
         <div className="overflow-x-auto">
           <table className="w-full min-w-[760px] text-left">
-            <thead className="border-b border-white/[0.08] text-xs uppercase tracking-wider text-muted">
+            <thead className="border-b border-border text-xs uppercase tracking-wider text-muted">
               <tr>
                 <th className="px-4 py-3">Customer</th>
                 <th className="px-4 py-3">Status</th>
@@ -164,7 +164,7 @@ export default function CustomerManagementPage() {
                 <th className="px-4 py-3 text-right">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.06]">
+            <tbody className="divide-y divide-border">
               {loading ? (
                 <tr><td colSpan="4" className="px-4 py-12 text-center text-sm text-muted">Loading customers...</td></tr>
               ) : error ? (
@@ -172,7 +172,7 @@ export default function CustomerManagementPage() {
               ) : customers.length === 0 ? (
                 <tr><td colSpan="4" className="px-4 py-12 text-center text-sm text-muted">No customers match this view.</td></tr>
               ) : customers.map((customer) => (
-                <tr key={customer.id} className="text-sm transition hover:bg-white/[0.025]">
+                <tr key={customer.id} className="text-sm hover:bg-surface-raised">
                   <td className="px-4 py-4">
                     <p className="font-semibold text-ink">{customer.name}</p>
                     <p className="mt-0.5 text-xs text-muted">{customer.email}</p>
@@ -189,7 +189,7 @@ export default function CustomerManagementPage() {
                         type="button"
                         disabled={updatingId === customer.id}
                         onClick={() => changeStatus(customer, "active")}
-                        className="inline-flex h-9 items-center gap-2 rounded-lg border border-aqua/20 bg-aqua/10 px-3 text-xs font-semibold text-aqua disabled:opacity-50"
+                        className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-border px-4 text-sm font-semibold text-ink hover:bg-surface-raised disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-focus"
                       >
                         <RotateCcw size={14} /> Restore
                       </button>
@@ -198,7 +198,7 @@ export default function CustomerManagementPage() {
                         type="button"
                         disabled={updatingId === customer.id}
                         onClick={() => changeStatus(customer, "suspended")}
-                        className="h-9 rounded-lg border border-rose-400/20 bg-rose-400/10 px-3 text-xs font-semibold text-rose-300 disabled:opacity-50"
+                        className="min-h-11 rounded-lg border border-danger/40 px-4 text-sm font-semibold text-danger hover:bg-surface-raised disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-focus"
                       >
                         Suspend
                       </button>
@@ -211,11 +211,11 @@ export default function CustomerManagementPage() {
         </div>
 
         {meta && meta.last_page > 1 && (
-          <div className="flex items-center justify-between border-t border-white/[0.08] px-4 py-3 text-sm">
+          <div className="flex items-center justify-between border-t border-border px-4 py-3 text-sm">
             <p className="text-muted">Page {meta.current_page} of {meta.last_page}</p>
             <div className="flex gap-2">
-              <button type="button" disabled={page <= 1} onClick={() => setPage((value) => value - 1)} className="h-9 rounded-lg border border-white/10 px-3 text-ink disabled:opacity-40">Previous</button>
-              <button type="button" disabled={page >= meta.last_page} onClick={() => setPage((value) => value + 1)} className="h-9 rounded-lg border border-white/10 px-3 text-ink disabled:opacity-40">Next</button>
+              <button type="button" disabled={page <= 1} onClick={() => setPage((value) => value - 1)} className="min-h-11 rounded-lg border border-border px-4 text-ink disabled:opacity-40 focus-visible:ring-2 focus-visible:ring-focus">Previous</button>
+              <button type="button" disabled={page >= meta.last_page} onClick={() => setPage((value) => value + 1)} className="min-h-11 rounded-lg border border-border px-4 text-ink disabled:opacity-40 focus-visible:ring-2 focus-visible:ring-focus">Next</button>
             </div>
           </div>
         )}

@@ -12,7 +12,7 @@ export function Hero() {
 
       <div className="mx-auto grid w-full min-w-0 max-w-7xl grid-cols-1 items-center gap-6 px-4 py-8 sm:gap-10 sm:px-6 sm:py-12 lg:grid-cols-2 lg:gap-8 lg:px-8 lg:py-16">
         <div className="w-full min-w-0 space-y-5 text-center lg:text-left">
-          <span className="inline-flex rounded-full border border-brand/25 bg-surface/80 px-4 py-2 text-xs font-semibold tracking-wide text-opal-lavender sm:text-sm">
+          <span className="inline-flex max-w-full whitespace-normal rounded-full border border-brand/25 bg-surface/80 px-4 py-2 text-center text-xs font-semibold tracking-wide text-opal-lavender sm:text-sm">
             Your neighborhood marketplace
           </span>
 

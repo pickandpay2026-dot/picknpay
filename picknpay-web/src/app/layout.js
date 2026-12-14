@@ -1,24 +1,23 @@
-import { Space_Grotesk, Orbitron, IBM_Plex_Mono } from "next/font/google";
+import { Inter, Oxanium, IBM_Plex_Mono } from "next/font/google";
 import { Suspense } from "react";
 import "./globals.css";
 import Footer from "../components/Footer";
 import { AuthProvider } from "@/lib/AuthContext";
 import { ThemeProvider } from "@/lib/ThemeContext";
-import GlobalBackground from "@/components/GlobalBackground";
-import { ThemeToggle } from "@/lib/ThemeContext";
+import ThemeToggleHost from "@/components/layout/ThemeToggleHost";
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
   display: "swap",
 });
-const orbitron = Orbitron({
-  variable: "--font-display",
+const oxanium = Oxanium({
+  variable: "--font-oxanium",
   subsets: ["latin"],
   display: "swap",
 });
 const ibmPlexMono = IBM_Plex_Mono({
-  variable: "--font-mono",
+  variable: "--font-ibm-plex-mono",
   weight: ["400", "500", "600"],
   subsets: ["latin"],
   display: "swap",
@@ -40,7 +39,7 @@ export default function RootLayout({ children }) {
       lang="en"
       suppressHydrationWarning
       data-scroll-behavior="smooth"
-      className={`${spaceGrotesk.variable} ${orbitron.variable} ${ibmPlexMono.variable} h-full antialiased`}
+      className={`${inter.variable} ${oxanium.variable} ${ibmPlexMono.variable} h-full antialiased`}
     >
       <head>
         <script
@@ -50,16 +49,17 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body className="min-h-full flex flex-col">
-        <ThemeProvider>
-          <AuthProvider>
-            <GlobalBackground />
-            <ThemeToggle className="fixed bottom-4 right-4 z-[80] shadow-lg md:bottom-5 md:right-5" />
-            {children}
-            <Suspense fallback={null}>
-              <Footer />
-            </Suspense>
-          </AuthProvider>
-        </ThemeProvider>
+        <div className="relative z-10 flex min-h-screen w-screen max-w-screen min-w-0 flex-1 flex-col">
+          <ThemeProvider>
+            <AuthProvider>
+              <ThemeToggleHost />
+              {children}
+              <Suspense fallback={null}>
+                <Footer />
+              </Suspense>
+            </AuthProvider>
+          </ThemeProvider>
+        </div>
       </body>
     </html>
   );

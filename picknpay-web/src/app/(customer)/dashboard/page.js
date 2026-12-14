@@ -6,6 +6,7 @@ import { authApi } from "@/lib/api";
 import { useAuth } from "@/lib/AuthContext";
 import CustomerHeader from "@/components/dashboard/CustomerHeader";
 import MarketplaceDiscovery from "@/components/dashboard/MarketplaceDiscovery";
+import ProductCard from "@/components/products/ProductCard";
 import { merchantCategories, serviceCategories } from "@/lib/mock/dashboard";
 
 const sections = [
@@ -106,11 +107,7 @@ export default function DashboardPage() {
                 </div>
               )}
               {catalog.products.slice(0, 2).map((record) => (
-                <Link key={`product-${record.id}`} href={`/products/${record.id}`} className="rounded-2xl border border-border bg-surface/80 p-4 transition hover:border-brand/40">
-                  <p className="text-xs uppercase tracking-wider text-muted">{record.category || "Product"}</p>
-                  <h3 className="mt-1 font-semibold text-ink">{record.name}</h3>
-                  {price(record) && <p className="mt-3 text-sm font-bold text-brand">{price(record)}</p>}
-                </Link>
+                <ProductCard key={`product-${record.id}`} product={record} />
               ))}
               {catalog.services.slice(0, 2).map((record) => (
                 <Link key={`service-${record.id}`} href={`/services/${record.id}`} className="rounded-2xl border border-border bg-surface/80 p-4 transition hover:border-brand/40">
