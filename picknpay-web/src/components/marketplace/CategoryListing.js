@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { authApi } from "@/lib/api";
 import ProductGrid from "@/components/products/ProductGrid";
+import { formatCents, parseKshToCents } from "@/lib/money";
 
 const catalogApi = {
   merchant: authApi.marketplaceShops,
@@ -30,8 +31,8 @@ export default function CategoryListing({
   const [meta, setMeta] = useState(null);
   const [query, setQuery] = useState(initialSearch);
   const [searchInput, setSearchInput] = useState(initialSearch);
-  const [filterCategory, setFilterCategory] = useState(category.split("-").join(" "));
-  const [categoryInput, setCategoryInput] = useState(category.split("-").join(" "));
+  const [filterCategory, setFilterCategory] = useState(category);
+  const [categoryInput, setCategoryInput] = useState(category);
   const [sort, setSort] = useState("created_at");
   const [direction, setDirection] = useState("desc");
   const [minPriceInput, setMinPriceInput] = useState("");
@@ -82,36 +83,33 @@ export default function CategoryListing({
   const detailHref = (record) => `${backHref}/${record.id}`;
   const displayPrice = (record) => {
     if (record.price_cents == null) return null;
-    const cents = Number(record.price_cents);
-    return Number.isFinite(cents)
-      ? `KSh ${(cents / 100).toLocaleString("en-KE", { maximumFractionDigits: 2 })}`
-      : null;
+    return formatCents(record.price_cents);
   };
 
   function applyFilters(event) {
     event.preventDefault();
     setFilterError("");
 
-    const minPrice = minPriceInput.trim() === "" ? undefined : Number(minPriceInput);
-    const maxPrice = maxPriceInput.trim() === "" ? undefined : Number(maxPriceInput);
+    const minPrice = minPriceInput.trim() === "" ? undefined : parseKshToCents(minPriceInput);
+    const maxPrice = maxPriceInput.trim() === "" ? undefined : parseKshToCents(maxPriceInput);
 
     if (
-      (minPrice !== undefined && (!Number.isFinite(minPrice) || minPrice < 0))
-      || (maxPrice !== undefined && (!Number.isFinite(maxPrice) || maxPrice < 0))
+      (minPrice !== undefined && minPrice === null)
+      || (maxPrice !== undefined && maxPrice === null)
     ) {
-      setFilterError("Prices must be zero or greater.");
+      setFilterError("Enter prices using up to two decimal places.");
       return;
     }
 
-    if (minPrice !== undefined && maxPrice !== undefined && minPrice > maxPrice) {
+    if (minPrice !== undefined && maxPrice !== undefined && BigInt(minPrice) > BigInt(maxPrice)) {
       setFilterError("Minimum price must not exceed maximum price.");
       return;
     }
 
     setQuery(searchInput.trim());
     setFilterCategory(categoryInput.trim());
-    setMinPriceCents(minPrice === undefined ? undefined : Math.round(minPrice * 100));
-    setMaxPriceCents(maxPrice === undefined ? undefined : Math.round(maxPrice * 100));
+    setMinPriceCents(minPrice);
+    setMaxPriceCents(maxPrice);
     setPage(1);
   }
 

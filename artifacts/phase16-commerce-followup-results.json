@@ -1,0 +1,31 @@
+{
+  "results": [
+    {
+      "test": "whole-KSh product prices approved for direct merchant receipt test",
+      "status": "PASS"
+    },
+    {
+      "test": "multi-merchant checkout splits exact totals into two payable obligations",
+      "status": "PASS",
+      "orderId": 1273,
+      "obligationCount": 2,
+      "statuses": [
+        "unpaid",
+        "unpaid"
+      ],
+      "subtotalCents": 40000,
+      "totalCents": 40000
+    },
+    {
+      "test": "customer submits two synthetic receipt claims; UI states receipt is unverified",
+      "status": "PASS"
+    },
+    {
+      "test": "workflow halted at first failed assertion/action",
+      "status": "FAIL",
+      "message": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('status').filter({ hasText: /resolution saved/i }) to be visible\u001b[22m\n",
+      "stack": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('status').filter({ hasText: /resolution saved/i }) to be visible\u001b[22m\n\n    at C:\\picknpay\\artifacts\\phase16-commerce-followup.mjs:114:80"
+    }
+  ],
+  "runtimeErrors": []
+}

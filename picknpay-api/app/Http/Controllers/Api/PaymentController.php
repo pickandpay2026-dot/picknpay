@@ -19,6 +19,11 @@ class PaymentController extends Controller
         if ((int) $order->user_id !== (int) $request->user()->id) {
             abort(404);
         }
+        if ($order->paymentObligations()->exists()) {
+            return response()->json([
+                'message' => 'This checkout has separate merchant payment obligations. Pay each obligation from the order details.',
+            ], 409);
+        }
         if (! in_array($order->status, ['pending', 'confirmed'], true)) {
             return response()->json(['message' => 'This order is not eligible for payment.'], 422);
         }

@@ -1,13 +1,7 @@
 # Architecture
 
-**Updated:** 2026-12-13
+**Updated:** 15 December 2026
 
-The web client is Next.js App Router and calls the Laravel API using Sanctum bearer tokens. Role middleware protects administrator, merchant, customer, and rider routes. The API owns eligibility, authorization, state transitions, locking, and status history; UI controls do not establish permission.
+The current source architecture, domain boundaries, transaction controls, PWA behavior, and deployment boundary are documented in [TECHNICAL_ARCHITECTURE.md](TECHNICAL_ARCHITECTURE.md). That document supersedes this delivery-only summary.
 
-## Delivery workflow
-
-`DeliveryWorkflowService` owns assignment, reassignment, rider transitions, cancellation, history writes, rider availability, and best-effort notifications. Operations use database transactions and row locks. `DeliveryController` exposes role-protected operations and shapes separate administrator, rider, and customer payloads to limit private information. Customer and merchant order controllers expose only the delivery details relevant to their owner/merchant.
-
-Delivery is separate from `Order.status` and `Payment.status`. Assignment requires a completed order, at least one order item, all items completed, and a successful payment. A unique delivery `order_id` prevents duplicate delivery rows. Active delivery states prevent one rider receiving conflicting work.
-
-Notifications use Laravel's existing `Notifiable` integration. GPS, live location, and external map services are not part of this module.
+At a high level, the Next.js client calls the Laravel API with Sanctum bearer tokens. Role middleware and server-side ownership checks protect customer, merchant, provider, rider, and administrator actions. PostgreSQL stores marketplace records, merchant-specific payment obligations, refund outcomes, service slots/bookings, and separate delivery histories.

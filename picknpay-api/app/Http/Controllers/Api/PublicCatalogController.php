@@ -147,8 +147,15 @@ class PublicCatalogController extends Controller
     private function applySearchAndCategory(Builder $query, array $filters, array $searchFields): void
     {
         if (! empty($filters['category'])) {
-            $category = str_replace('-', ' ', $filters['category']);
-            $query->whereRaw('LOWER(category) = LOWER(?)', [$category]);
+            $category = trim($filters['category']);
+            $categoryWords = str_replace('-', ' ', $category);
+            $query->where(function (Builder $builder) use ($category, $categoryWords): void {
+                $builder->whereRaw('LOWER(category) = LOWER(?)', [$category]);
+
+                if ($categoryWords !== $category) {
+                    $builder->orWhereRaw('LOWER(category) = LOWER(?)', [$categoryWords]);
+                }
+            });
         }
 
         if (! empty($filters['search'])) {

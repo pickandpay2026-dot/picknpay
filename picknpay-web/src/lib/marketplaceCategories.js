@@ -1,0 +1,70 @@
+export const MARKETPLACE_CATEGORIES = {
+  shops: [
+    { name: "Groceries", description: "Everyday essentials and fresh food." },
+    { name: "Food and drink", description: "Meals, snacks, drinks, and local treats." },
+    { name: "Fashion", description: "Clothing, shoes, and accessories." },
+    { name: "Electronics", description: "Phones, devices, and household electronics." },
+    { name: "Home and furniture", description: "Furniture, decor, and home essentials." },
+    { name: "Beauty and personal care", description: "Beauty products and personal care." },
+    { name: "Health and pharmacy", description: "Health, wellness, and pharmacy goods." },
+    { name: "Books and stationery", description: "Books, school, and office supplies." },
+    { name: "Hardware and building", description: "Tools, hardware, and building supplies." },
+    { name: "Baby and kids", description: "Products for babies and growing families." },
+    { name: "Sports and outdoors", description: "Fitness, sports, and outdoor gear." },
+    { name: "Automotive", description: "Vehicle parts and motoring essentials." },
+    { name: "Gifts and crafts", description: "Gifts, handmade goods, and local crafts." },
+    { name: "Pet supplies", description: "Food and essentials for pets." },
+    { name: "General retail", description: "Independent shops and everyday finds." },
+    { name: "Other shops", description: "Local shops in other categories." },
+  ],
+  products: [
+    { name: "Groceries", description: "Pantry staples and fresh produce." },
+    { name: "Food and drink", description: "Ready-to-enjoy food and refreshments." },
+    { name: "Fashion", description: "Clothing, footwear, and accessories." },
+    { name: "Electronics", description: "Devices and useful electronics." },
+    { name: "Home and living", description: "Furniture, decor, and household goods." },
+    { name: "Beauty and personal care", description: "Beauty and care products." },
+    { name: "Health and wellness", description: "Everyday health and wellness items." },
+    { name: "Books and stationery", description: "Reading, school, and office supplies." },
+    { name: "Hardware and tools", description: "Tools and practical hardware." },
+    { name: "Baby and kids", description: "Family essentials and children's items." },
+    { name: "Sports and outdoors", description: "Gear for fitness and outdoor activities." },
+    { name: "Automotive", description: "Vehicle accessories and parts." },
+    { name: "Gifts and crafts", description: "Thoughtful gifts and locally made crafts." },
+    { name: "Pet supplies", description: "Food and accessories for pets." },
+    { name: "Other products", description: "Available products in other categories." },
+  ],
+  services: [
+    { name: "Home services", description: "Help with everyday jobs around the home." },
+    { name: "Cleaning and laundry", description: "Home cleaning, washing, and garment care." },
+    { name: "Plumbing", description: "Installation, repairs, and plumbing maintenance." },
+    { name: "Electrical", description: "Electrical repairs and installations." },
+    { name: "Beauty and grooming", description: "Barbers, salons, and personal care." },
+    { name: "Automotive", description: "Vehicle servicing, repair, and detailing." },
+    { name: "Education and tutoring", description: "Tutoring, lessons, and learning support." },
+    { name: "Health and wellness", description: "Wellness and personal health services." },
+    { name: "Events and photography", description: "Event planning and photography." },
+    { name: "Technology and design", description: "Technology support and creative work." },
+    { name: "Moving and removals", description: "Local moving and item transport." },
+    { name: "Gardening", description: "Garden care and outdoor maintenance." },
+    { name: "Professional services", description: "Specialist and professional support." },
+    { name: "Repairs and maintenance", description: "Repairs for household items and spaces." },
+    { name: "Other services", description: "Local services in other categories." },
+  ],
+  delivery: [
+    { name: "Groceries", description: "Local delivery for grocery orders." },
+    { name: "Food and takeaway", description: "Meal and takeaway delivery." },
+    { name: "Shop orders", description: "Delivery from neighbourhood shops." },
+    { name: "Same-day parcels", description: "Short-distance parcel delivery." },
+    { name: "Scheduled delivery", description: "Plan a delivery for a convenient time." },
+    { name: "Local courier", description: "Courier services within the local area." },
+    { name: "Furniture and bulky items", description: "Help moving larger purchases." },
+  ],
+};
+
+export function normalizeCategory(value) {
+  return String(value || "")
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, " ");
+}

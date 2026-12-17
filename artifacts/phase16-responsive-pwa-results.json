@@ -1,0 +1,294 @@
+{
+  "results": [
+    {
+      "test": "responsive / at 1440x900",
+      "status": "PASS",
+      "http": 200,
+      "scrollWidth": 1440,
+      "viewport": 1440
+    },
+    {
+      "test": "responsive /marketplace at 1440x900",
+      "status": "PASS",
+      "http": 200,
+      "scrollWidth": 1440,
+      "viewport": 1440
+    },
+    {
+      "test": "responsive /shops at 1440x900",
+      "status": "PASS",
+      "http": 200,
+      "scrollWidth": 1440,
+      "viewport": 1440
+    },
+    {
+      "test": "responsive /products at 1440x900",
+      "status": "PASS",
+      "http": 200,
+      "scrollWidth": 1440,
+      "viewport": 1440
+    },
+    {
+      "test": "responsive /services at 1440x900",
+      "status": "PASS",
+      "http": 200,
+      "scrollWidth": 1440,
+      "viewport": 1440
+    },
+    {
+      "test": "responsive /login at 1440x900",
+      "status": "PASS",
+      "http": 200,
+      "scrollWidth": 1440,
+      "viewport": 1440
+    },
+    {
+      "test": "responsive /signup at 1440x900",
+      "status": "PASS",
+      "http": 200,
+      "scrollWidth": 1440,
+      "viewport": 1440
+    },
+    {
+      "test": "responsive / at 1366x768",
+      "status": "PASS",
+      "http": 200,
+      "scrollWidth": 1366,
+      "viewport": 1366
+    },
+    {
+      "test": "responsive /marketplace at 1366x768",
+      "status": "PASS",
+      "http": 200,
+      "scrollWidth": 1366,
+      "viewport": 1366
+    },
+    {
+      "test": "responsive /shops at 1366x768",
+      "status": "PASS",
+      "http": 200,
+      "scrollWidth": 1366,
+      "viewport": 1366
+    },
+    {
+      "test": "responsive /products at 1366x768",
+      "status": "PASS",
+      "http": 200,
+      "scrollWidth": 1366,
+      "viewport": 1366
+    },
+    {
+      "test": "responsive /services at 1366x768",
+      "status": "PASS",
+      "http": 200,
+      "scrollWidth": 1366,
+      "viewport": 1366
+    },
+    {
+      "test": "responsive /login at 1366x768",
+      "status": "PASS",
+      "http": 200,
+      "scrollWidth": 1366,
+      "viewport": 1366
+    },
+    {
+      "test": "responsive /signup at 1366x768",
+      "status": "PASS",
+      "http": 200,
+      "scrollWidth": 1366,
+      "viewport": 1366
+    },
+    {
+      "test": "responsive / at 768x1024",
+      "status": "PASS",
+      "http": 200,
+      "scrollWidth": 768,
+      "viewport": 768
+    },
+    {
+      "test": "responsive /marketplace at 768x1024",
+      "status": "PASS",
+      "http": 200,
+      "scrollWidth": 768,
+      "viewport": 768
+    },
+    {
+      "test": "responsive /shops at 768x1024",
+      "status": "PASS",
+      "http": 200,
+      "scrollWidth": 768,
+      "viewport": 768
+    },
+    {
+      "test": "responsive /products at 768x1024",
+      "status": "PASS",
+      "http": 200,
+      "scrollWidth": 768,
+      "viewport": 768
+    },
+    {
+      "test": "responsive /services at 768x1024",
+      "status": "PASS",
+      "http": 200,
+      "scrollWidth": 768,
+      "viewport": 768
+    },
+    {
+      "test": "responsive /login at 768x1024",
+      "status": "PASS",
+      "http": 200,
+      "scrollWidth": 768,
+      "viewport": 768
+    },
+    {
+      "test": "responsive /signup at 768x1024",
+      "status": "PASS",
+      "http": 200,
+      "scrollWidth": 768,
+      "viewport": 768
+    },
+    {
+      "test": "responsive / at 390x844",
+      "status": "PASS",
+      "http": 200,
+      "scrollWidth": 390,
+      "viewport": 390
+    },
+    {
+      "test": "responsive /marketplace at 390x844",
+      "status": "PASS",
+      "http": 200,
+      "scrollWidth": 390,
+      "viewport": 390
+    },
+    {
+      "test": "responsive /shops at 390x844",
+      "status": "PASS",
+      "http": 200,
+      "scrollWidth": 390,
+      "viewport": 390
+    },
+    {
+      "test": "responsive /products at 390x844",
+      "status": "PASS",
+      "http": 200,
+      "scrollWidth": 390,
+      "viewport": 390
+    },
+    {
+      "test": "responsive /services at 390x844",
+      "status": "PASS",
+      "http": 200,
+      "scrollWidth": 390,
+      "viewport": 390
+    },
+    {
+      "test": "responsive /login at 390x844",
+      "status": "PASS",
+      "http": 200,
+      "scrollWidth": 390,
+      "viewport": 390
+    },
+    {
+      "test": "responsive /signup at 390x844",
+      "status": "PASS",
+      "http": 200,
+      "scrollWidth": 390,
+      "viewport": 390
+    },
+    {
+      "test": "responsive / at 360x800",
+      "status": "PASS",
+      "http": 200,
+      "scrollWidth": 360,
+      "viewport": 360
+    },
+    {
+      "test": "responsive /marketplace at 360x800",
+      "status": "PASS",
+      "http": 200,
+      "scrollWidth": 360,
+      "viewport": 360
+    },
+    {
+      "test": "responsive /shops at 360x800",
+      "status": "PASS",
+      "http": 200,
+      "scrollWidth": 360,
+      "viewport": 360
+    },
+    {
+      "test": "responsive /products at 360x800",
+      "status": "PASS",
+      "http": 200,
+      "scrollWidth": 360,
+      "viewport": 360
+    },
+    {
+      "test": "responsive /services at 360x800",
+      "status": "PASS",
+      "http": 200,
+      "scrollWidth": 360,
+      "viewport": 360
+    },
+    {
+      "test": "responsive /login at 360x800",
+      "status": "PASS",
+      "http": 200,
+      "scrollWidth": 360,
+      "viewport": 360
+    },
+    {
+      "test": "responsive /signup at 360x800",
+      "status": "PASS",
+      "http": 200,
+      "scrollWidth": 360,
+      "viewport": 360
+    },
+    {
+      "test": "PWA manifest, service worker registration, and shell assets",
+      "status": "PASS",
+      "details": {
+        "manifestStatus": 200,
+        "display": "standalone",
+        "registrations": 1,
+        "icons": [
+          {
+            "path": "/pwa-icon-192.png",
+            "status": 200,
+            "contentType": "image/png"
+          },
+          {
+            "path": "/pwa-icon-512.png",
+            "status": 200,
+            "contentType": "image/png"
+          },
+          {
+            "path": "/sw.js",
+            "status": 200,
+            "contentType": "application/javascript; charset=UTF-8"
+          },
+          {
+            "path": "/offline.html",
+            "status": 200,
+            "contentType": "text/html; charset=UTF-8"
+          }
+        ]
+      }
+    },
+    {
+      "test": "PWA cache excludes API and account data",
+      "status": "PASS",
+      "cachedUrls": [
+        "/offline.html",
+        "/pwa-icon.svg"
+      ]
+    },
+    {
+      "test": "offline navigation shows offline shell",
+      "status": "PASS",
+      "visibleText": "You’re offline\n\nConnect to the internet and try again. PicknPay does not save shopping, payment, delivery, or booking ac"
+    }
+  ],
+  "errors": []
+}

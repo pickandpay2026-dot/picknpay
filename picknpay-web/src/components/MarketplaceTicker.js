@@ -1,7 +1,7 @@
 const messages = [
   "Shop from local businesses",
   "Discover trusted service providers",
-  "Choose delivery or pickup",
+  "Convenient local delivery",
   "Find options that fit your budget",
 ];
 

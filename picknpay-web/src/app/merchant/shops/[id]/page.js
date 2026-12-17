@@ -5,6 +5,7 @@ import { useParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "@/lib/AuthContext";
 import { authApi } from "@/lib/api";
+import { centsToKshInput, parseKshToCents } from "@/lib/money";
 
 const emptyProduct = {
   name: "",
@@ -14,11 +15,6 @@ const emptyProduct = {
   stock: "0",
   is_available: true,
 };
-
-function priceInCents(value) {
-  const amount = Number(value);
-  return Number.isFinite(amount) ? Math.round(amount * 100) : 0;
-}
 
 export default function MerchantShopPage() {
   const { id } = useParams();
@@ -89,7 +85,7 @@ export default function MerchantShopPage() {
       name: product.name || "",
       description: product.description || "",
       category: product.category || "",
-      price: (Number(product.price_cents || 0) / 100).toFixed(2),
+      price: centsToKshInput(product.price_cents || 0),
       stock: String(product.stock ?? 0),
       is_available: Boolean(product.is_available),
     });
@@ -104,14 +100,20 @@ export default function MerchantShopPage() {
 
   async function saveProduct(event) {
     event.preventDefault();
-    setSaving(true);
     setError("");
     setFeedback("");
+    const priceCents = parseKshToCents(productForm.price);
+    if (priceCents === null) {
+      setError("Enter a product price using up to two decimal places.");
+      return;
+    }
+
+    setSaving(true);
     const payload = new FormData();
     payload.set("name", productForm.name);
     payload.set("description", productForm.description);
     payload.set("category", productForm.category);
-    payload.set("price_cents", String(priceInCents(productForm.price)));
+    payload.set("price_cents", priceCents);
     payload.set("stock", productForm.stock);
     payload.set("is_available", productForm.is_available ? "1" : "0");
     if (image) payload.set("image", image);
@@ -209,7 +211,7 @@ export default function MerchantShopPage() {
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="space-y-1 text-xs text-muted">Name<input required maxLength={255} className={inputClass} value={productForm.name} onChange={(event) => setProductForm({ ...productForm, name: event.target.value })} /></label>
             <label className="space-y-1 text-xs text-muted">Category<input maxLength={100} className={inputClass} value={productForm.category} onChange={(event) => setProductForm({ ...productForm, category: event.target.value })} /></label>
-            <label className="space-y-1 text-xs text-muted">Price (KES)<input type="number" min="0" step="0.01" required className={inputClass} value={productForm.price} onChange={(event) => setProductForm({ ...productForm, price: event.target.value })} /></label>
+            <label className="space-y-1 text-xs text-muted">Price (KES)<input type="number" min="0" step="0.01" required className={inputClass} value={productForm.price} onChange={(event) => setProductForm({ ...productForm, price: event.target.value })} /><span className="block text-[11px] leading-5">Up to 2 decimal places. Each merchant subtotal must settle to a whole KSh for manual M-PESA; checkout never rounds.</span></label>
             <label className="space-y-1 text-xs text-muted">Stock<input type="number" min="0" max="1000000" required className={inputClass} value={productForm.stock} onChange={(event) => setProductForm({ ...productForm, stock: event.target.value })} /></label>
           </div>
           <label className="block space-y-1 text-xs text-muted">Description<textarea maxLength={2000} rows={3} className={textareaClass} value={productForm.description} onChange={(event) => setProductForm({ ...productForm, description: event.target.value })} /></label>

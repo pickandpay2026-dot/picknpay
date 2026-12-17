@@ -1,0 +1,20 @@
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const { chromium } = require('C:/Users/The Comrade/AppData/Local/npm-cache/_npx/e41f203b7505f1fb/node_modules/playwright');
+const browser = await chromium.launch({ headless: true, executablePath: 'C:/Users/The Comrade/AppData/Local/ms-playwright/chromium-1259/chrome-win64/chrome.exe', args: ['--disable-gpu', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--disable-vulkan'] }).catch(() => chromium.launch({ headless: true, executablePath: 'C:/Users/The Comrade/AppData/Local/ms-playwright/chromium-1259/chrome-win64/chrome.exe', args: ['--disable-gpu', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--disable-vulkan'] }));
+const ctx = await browser.newContext();
+await ctx.route('http://127.0.0.1:8000/**', route => route.continue({ url: route.request().url().replace('127.0.0.1:8000', '127.0.0.1:8014') }));
+const page = await ctx.newPage();
+await page.goto('http://127.0.0.1:3001/login', { waitUntil: 'networkidle' });
+await page.getByLabel('Email address').fill('phase16-admin-20261215@acceptance.test');
+await page.getByLabel('Password', { exact: true }).fill('password');
+await page.getByRole('button', { name: 'Sign in', exact: true }).click();
+await page.waitForURL('**/admin/dashboard');
+await page.goto('http://127.0.0.1:3001/admin/payments', { waitUntil: 'networkidle' });
+console.log('TEXT', (await page.locator('main').innerText()).slice(0, 5000));
+console.log('DETAIL', JSON.stringify(await page.evaluate(async () => {
+  const token = localStorage.getItem('picknpay_auth_token');
+  const r = await fetch('http://127.0.0.1:8000/api/admin/manual-payments?status=processing', { headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' } });
+  return { status: r.status, body: await r.json() };
+}), null, 2));
+await browser.close();

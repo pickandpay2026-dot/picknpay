@@ -1,27 +1,10 @@
-import { Inter, Oxanium, IBM_Plex_Mono } from "next/font/google";
 import { Suspense } from "react";
 import "./globals.css";
 import Footer from "../components/Footer";
 import { AuthProvider } from "@/lib/AuthContext";
 import { ThemeProvider } from "@/lib/ThemeContext";
 import ThemeToggleHost from "@/components/layout/ThemeToggleHost";
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  display: "swap",
-});
-const oxanium = Oxanium({
-  variable: "--font-oxanium",
-  subsets: ["latin"],
-  display: "swap",
-});
-const ibmPlexMono = IBM_Plex_Mono({
-  variable: "--font-ibm-plex-mono",
-  weight: ["400", "500", "600"],
-  subsets: ["latin"],
-  display: "swap",
-});
+import ServiceWorkerRegistration from "@/components/ServiceWorkerRegistration";
 
 export const metadata = {
   title: {
@@ -29,8 +12,21 @@ export const metadata = {
     template: "%s | PicknPay",
   },
   description:
-    "Discover local shops, trusted service providers, and convenient delivery or pickup in your neighborhood.",
+    "Discover local shops, trusted service providers, and convenient delivery in your neighborhood.",
   applicationName: "PicknPay",
+  icons: {
+    icon: [
+      { url: "/pwa-icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/pwa-icon-512.png", sizes: "512x512", type: "image/png" },
+      { url: "/pwa-icon.svg", type: "image/svg+xml" },
+    ],
+    apple: "/pwa-icon-192.png",
+  },
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: "PicknPay",
+  },
 };
 
 export default function RootLayout({ children }) {
@@ -39,7 +35,7 @@ export default function RootLayout({ children }) {
       lang="en"
       suppressHydrationWarning
       data-scroll-behavior="smooth"
-      className={`${inter.variable} ${oxanium.variable} ${ibmPlexMono.variable} h-full antialiased`}
+      className="h-full antialiased"
     >
       <head>
         <script
@@ -53,6 +49,7 @@ export default function RootLayout({ children }) {
           <ThemeProvider>
             <AuthProvider>
               <ThemeToggleHost />
+              <ServiceWorkerRegistration />
               {children}
               <Suspense fallback={null}>
                 <Footer />

@@ -2,54 +2,15 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Fragment, useCallback, useEffect, useState } from "react";
-import { ArrowLeft, ArrowRight, Plus, Star } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 
-const landingSlides = [
-  {
-    id: "local-shops",
-    label: "Shop local",
-    title: "Good finds, close to home",
-    description: "Browse fresh food and everyday essentials from nearby shops.",
-    items: [
-      { name: "Fresh groceries", image: "/images/grocery-pnp.jpg", detail: "Everyday essentials", href: "/shops" },
-      { name: "Market produce", image: "/images/fresh-food-pnp.jpg", detail: "Fresh from local shops", href: "/shops" },
-      { name: "Home essentials", image: "/images/household-cleaning.jpg", detail: "Useful things for home", href: "/shops" },
-    ],
-  },
-  {
-    id: "delivery-options",
-    label: "Delivery or pickup",
-    title: "Get your order your way",
-    description: "Choose delivery or pickup from the options each shop provides.",
-    items: [
-      { name: "Local delivery", image: "/images/local-delivery-pnp.jpg", detail: "From shops nearby", href: "/marketplace" },
-      { name: "Home delivery", image: "/images/grocery-drop-pnp.jpg", detail: "To your doorstep", href: "/marketplace" },
-      { name: "Store pickup", image: "/images/pickup-pnp.jpg", detail: "Collect when ready", href: "/marketplace" },
-    ],
-  },
-  {
-    id: "local-services",
-    label: "Local services",
-    title: "Find a hand when you need one",
-    description: "Connect with local people offering practical services for home and everyday life.",
-    items: [
-      { name: "Home cleaning", image: "/images/cleaner-pnp.jpg", detail: "Help around the house", href: "/services" },
-      { name: "Plumbing", image: "/images/plumbing-pnp.jpg", detail: "Repairs and maintenance", href: "/services" },
-      { name: "Barbers & salons", image: "/images/barber-pnp.jpg", detail: "Personal care nearby", href: "/services" },
-    ],
-  },
-];
-
-export default function HeroCarousel({ slides = landingSlides }) {
+export default function HeroCarousel({ slides = [] }) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [touchStart, setTouchStart] = useState(null);
   const [isPaused, setIsPaused] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(() => {
-    if (typeof window === "undefined") return false;
-    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  });
+  const [reducedMotion, setReducedMotion] = useState(false);
   const totalSlides = slides.length;
+  const safeIndex = Math.min(activeIndex, Math.max(totalSlides - 1, 0));
 
   const showNext = useCallback(() => {
     setActiveIndex((current) => (current + 1) % totalSlides);
@@ -63,6 +24,7 @@ export default function HeroCarousel({ slides = landingSlides }) {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const updatePreference = (event) => setReducedMotion(event.matches);
 
+    setReducedMotion(preference.matches);
     preference.addEventListener("change", updatePreference);
 
     return () => preference.removeEventListener("change", updatePreference);
@@ -71,42 +33,19 @@ export default function HeroCarousel({ slides = landingSlides }) {
   useEffect(() => {
     if (totalSlides < 2 || isPaused || reducedMotion) return undefined;
 
-    const timer = window.setInterval(showNext, 6500);
+    const timer = window.setInterval(showNext, 7000);
     return () => window.clearInterval(timer);
   }, [isPaused, reducedMotion, showNext, totalSlides]);
 
   if (!totalSlides) return null;
 
-  const invalidSlide = slides.find(
-    (slide) => !Array.isArray(slide.items) || slide.items.length !== 3,
-  );
-
-  if (invalidSlide) {
-    console.error("HeroCarousel: Every slide must contain exactly 3 items.");
-    return null;
-  }
-
-  const activeSlide = slides[activeIndex];
-  const title = activeSlide.heading || activeSlide.title || "Featured picks";
-
-  function handleTouchStart(event) {
-    setTouchStart(event.touches[0].clientX);
-  }
-
-  function handleTouchEnd(event) {
-    if (touchStart === null) return;
-
-    const distance = touchStart - event.changedTouches[0].clientX;
-    if (distance > 50) showNext();
-    if (distance < -50) showPrevious();
-    setTouchStart(null);
-  }
+  const activeSlide = slides[safeIndex];
 
   return (
     <section
-      aria-label="Explore the PicknPay marketplace"
+      aria-label="Current PicknPay listings"
       aria-roledescription="carousel"
-      className="w-full min-w-0 py-4 sm:py-6"
+      className="relative overflow-hidden rounded-[28px] border border-border bg-shopping-canvas p-4 shadow-[0_20px_55px_rgba(30,20,55,0.09)] sm:p-6"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onFocusCapture={() => setIsPaused(true)}
@@ -115,138 +54,126 @@ export default function HeroCarousel({ slides = landingSlides }) {
           setIsPaused(false);
         }
       }}
-      onTouchStart={handleTouchStart}
-      onTouchEnd={handleTouchEnd}
     >
-      <div className="relative overflow-hidden rounded-[26px] border border-white/10 bg-white/[0.035] p-3 shadow-[0_20px_48px_rgba(0,0,0,0.2)] backdrop-blur-xl sm:p-5">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(197,168,255,0.12),transparent_42%),radial-gradient(circle_at_bottom_left,rgba(117,240,237,0.08),transparent_38%)]"
-        />
+      <div className="absolute -right-14 -top-16 h-52 w-52 rounded-full bg-brand/[0.08] blur-3xl" aria-hidden="true" />
+      <div className="absolute -bottom-24 left-1/4 h-48 w-48 rounded-full bg-aqua/[0.12] blur-3xl" aria-hidden="true" />
 
-        <div className="relative">
-          <div className="mb-4 flex flex-col gap-3 sm:mb-5 sm:flex-row sm:items-start sm:justify-between">
-            <div className="min-w-0">
-              <span className="mb-2 inline-flex items-center gap-2 rounded-full border border-brand/20 bg-brand/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-opal-lavender">
-                <Star size={12} fill="currentColor" aria-hidden="true" />
-                {activeSlide.label || "PicknPay"}
-              </span>
-              <h2 className="text-base font-bold leading-tight tracking-tight text-ink sm:text-2xl">
-                {title}
-              </h2>
-              {activeSlide.description && (
-                <p className="mt-1.5 line-clamp-2 max-w-xl text-xs leading-5 text-muted sm:text-sm sm:leading-6">
-                  {activeSlide.description}
-                </p>
-              )}
-            </div>
+      <div className="relative">
+        <div className="mb-5 flex items-start justify-between gap-4">
+          <div className="min-w-0">
+            <span className="inline-flex rounded-full border border-brand/15 bg-brand/[0.07] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-brand">
+              {activeSlide.label}
+            </span>
+            <h2 className="mt-3 max-w-lg text-xl font-bold leading-tight tracking-tight text-shopping-ink sm:text-2xl">
+              {activeSlide.title}
+            </h2>
+            <p className="mt-1.5 max-w-xl text-xs leading-5 shopping-muted sm:text-sm sm:leading-6">
+              {activeSlide.description}
+            </p>
+          </div>
 
-            <div className="flex shrink-0 gap-2 self-end pt-1 sm:self-auto">
+          {totalSlides > 1 && (
+            <div className="flex shrink-0 gap-2">
               <button
                 type="button"
                 onClick={showPrevious}
-                aria-label="Previous slide"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-ink transition hover:border-brand/40 hover:bg-white/[0.09] sm:h-10 sm:w-10"
+                aria-label="Previous listings"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-shopping-surface text-shopping-ink transition hover:border-brand/40 hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
               >
                 <ArrowLeft size={17} aria-hidden="true" />
               </button>
               <button
                 type="button"
                 onClick={showNext}
-                aria-label="Next slide"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-ink transition hover:border-brand/40 hover:bg-white/[0.09] sm:h-10 sm:w-10"
+                aria-label="Next listings"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-shopping-surface text-shopping-ink transition hover:border-brand/40 hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
               >
                 <ArrowRight size={17} aria-hidden="true" />
               </button>
             </div>
-          </div>
+          )}
+        </div>
 
-          <div
-            key={activeSlide.id || activeIndex}
-            className="carousel-slide-enter grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-0 sm:gap-3"
-            aria-live="off"
-          >
-            {activeSlide.items.map((item, index) => (
-              <Fragment key={item.id || `${item.name}-${item.href || "marketplace"}-${index}`}>
-                <Link
-                  href={item.href || activeSlide.href || "/marketplace"}
-                  aria-label={`${item.name}${item.detail ? `: ${item.detail}` : ""}`}
-                  className="group relative h-[138px] min-w-0 overflow-hidden rounded-xl border border-white/10 bg-white/[0.04] shadow-md transition duration-300 hover:-translate-y-0.5 hover:border-white/25 hover:shadow-lg sm:h-[230px] sm:rounded-2xl lg:h-[250px]"
-                >
-                  <Image
-                    src={item.image}
-                    alt=""
-                    fill
-                    loading="eager"
-                    sizes="(max-width: 640px) 28vw, (max-width: 1024px) 24vw, 18vw"
-                    className="object-cover transition duration-500 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#101016]/95 via-[#101016]/25 to-transparent" />
-                  {item.badge && (
-                    <span className="absolute left-2 top-2 max-w-[calc(100%-1rem)] truncate rounded-full border border-white/15 bg-black/25 px-2 py-1 text-[8px] font-medium uppercase tracking-wide text-white/85 backdrop-blur-md sm:left-3 sm:top-3 sm:text-[9px]">
-                      {item.badge}
-                    </span>
-                  )}
-                  <div className="absolute inset-x-0 bottom-0 p-1.5 sm:p-3">
-                    <p className="hidden truncate text-[9px] font-medium text-opal-lavender sm:block sm:text-[10px]">
-                      {item.merchant || item.detail || activeSlide.label || "Nearby"}
-                    </p>
-                    <h3 className="line-clamp-2 text-[9px] font-semibold leading-3 tracking-tight text-white sm:mt-1 sm:text-sm sm:leading-5 sm:tracking-normal">
-                      {item.name}
-                    </h3>
-                    {item.price && (
-                      <p className="mt-1 hidden text-xs font-medium text-white/80 sm:block">
-                        {item.price}
-                      </p>
-                    )}
-                    <span className="mt-2 hidden items-center gap-1 text-[9px] font-semibold text-white/80 transition group-hover:text-white sm:inline-flex sm:text-[10px]">
-                      {item.cta || "Explore"}
-                      <ArrowRight size={11} aria-hidden="true" />
-                    </span>
-                  </div>
-                </Link>
-                {index < 2 && (
-                  <span
-                    aria-hidden="true"
-                    className="flex h-5 w-5 items-center justify-center rounded-full border border-white/10 bg-white/[0.06] text-opal-lavender shadow-sm backdrop-blur-md sm:h-8 sm:w-8"
-                  >
-                    <Plus size={13} strokeWidth={2.25} />
+        <div
+          key={activeSlide.id}
+          className="grid gap-3 sm:gap-4"
+          style={{ gridTemplateColumns: `repeat(${Math.min(activeSlide.items.length, 3)}, minmax(0, 1fr))` }}
+          aria-live="off"
+        >
+          {activeSlide.items.slice(0, 3).map((item) => (
+            <Link
+              key={item.id}
+              href={item.href}
+              className="group relative flex min-h-48 min-w-0 flex-col justify-end overflow-hidden rounded-2xl border border-border bg-shopping-surface p-3 transition duration-300 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus sm:min-h-64 sm:p-4"
+            >
+              {item.image ? (
+                <Image
+                  src={item.image}
+                  alt=""
+                  fill
+                  unoptimized
+                  sizes="(max-width: 639px) 36vw, (max-width: 1023px) 35vw, 22vw"
+                  className="object-cover transition duration-500 group-hover:scale-105"
+                />
+              ) : (
+                <span className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-brand via-[#34234e] to-aqua/80 text-6xl font-black uppercase tracking-tight text-white/20 sm:text-8xl" aria-hidden="true">
+                  {item.name.slice(0, 1)}
+                </span>
+              )}
+              {item.image && (
+                <span className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent" aria-hidden="true" />
+              )}
+
+              <span className="relative min-w-0">
+                {item.category && (
+                  <span className="block truncate text-[9px] font-bold uppercase tracking-[0.14em] text-white/75 sm:text-[10px]">
+                    {item.category}
                   </span>
                 )}
-              </Fragment>
-            ))}
-          </div>
+                <span className="mt-1 block line-clamp-2 text-sm font-bold leading-5 text-white sm:text-base">
+                  {item.name}
+                </span>
+                {item.detail && (
+                  <span className="mt-1 block truncate text-[10px] text-white/75 sm:text-xs">
+                    {item.detail}
+                  </span>
+                )}
+                {item.price && (
+                  <span className="mt-2 block text-xs font-bold text-white sm:text-sm">
+                    {item.price}
+                  </span>
+                )}
+              </span>
 
-          <div className="mt-4 flex items-center justify-between gap-3 sm:mt-5">
-            <p className="text-[10px] font-medium tabular-nums text-muted">
-              {String(activeIndex + 1).padStart(2, "0")} /{" "}
-              {String(totalSlides).padStart(2, "0")}
-            </p>
-            <div className="flex items-center gap-2">
+              <span className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-shopping-ink transition group-hover:bg-white group-hover:text-brand sm:right-4 sm:top-4">
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </span>
+            </Link>
+          ))}
+        </div>
+
+        <div className="mt-5 flex items-center justify-between gap-3">
+          <Link href={activeSlide.href} className="inline-flex items-center gap-1.5 text-xs font-bold text-brand hover:underline sm:text-sm">
+            Browse {activeSlide.label.toLowerCase()} <ArrowRight size={14} aria-hidden="true" />
+          </Link>
+          {totalSlides > 1 && (
+            <div className="flex items-center gap-2" aria-label="Listing categories">
               {slides.map((slide, index) => (
                 <button
-                  key={slide.id || index}
+                  key={slide.id}
                   type="button"
                   onClick={() => setActiveIndex(index)}
-                  aria-label={`Show ${slide.heading || slide.title || `slide ${index + 1}`}`}
-                  aria-current={activeIndex === index ? "true" : undefined}
-                  className={`h-1.5 rounded-full transition-all duration-300 ${
-                    activeIndex === index
-                      ? "w-7 bg-brand"
-                      : "w-2 bg-white/25 hover:bg-white/50"
-                  }`}
+                  aria-label={`Show ${slide.label}`}
+                  aria-current={safeIndex === index ? "true" : undefined}
+                  className={`h-2 rounded-full transition-all ${safeIndex === index ? "w-7 bg-brand" : "w-2 bg-shopping-ink/20 hover:bg-shopping-ink/40"}`}
                 />
               ))}
             </div>
-            <span className="text-[10px] font-medium uppercase tracking-[0.12em] text-muted">
-              Discover
-            </span>
-          </div>
+          )}
         </div>
       </div>
-
       <p className="sr-only" aria-live="polite">
-        Slide {activeIndex + 1} of {totalSlides}: {title}
+        {activeSlide.title}, category {safeIndex + 1} of {totalSlides}.
       </p>
     </section>
   );

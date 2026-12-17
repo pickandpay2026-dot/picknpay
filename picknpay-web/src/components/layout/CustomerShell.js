@@ -2,23 +2,27 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useAuth } from "@/lib/AuthContext";
 import Header from "@/components/layout/Header";
 import AccessDenied from "@/components/layout/AccessDenied";
 
 export default function CustomerShell({ children }) {
   const router = useRouter();
+  const pathname = usePathname();
   const { isAuthenticated, isCustomer, isLoading } = useAuth();
+  const publicCatalogPath = ["/marketplace", "/products", "/shops", "/services"]
+    .some((path) => pathname === path || pathname.startsWith(`${path}/`));
 
   useEffect(() => {
     if (isLoading) return;
 
-    if (!isAuthenticated) {
+    if (!isAuthenticated && !publicCatalogPath) {
       router.replace("/login");
       return;
     }
 
-  }, [isAuthenticated, isLoading, router]);
+  }, [isAuthenticated, isLoading, pathname, publicCatalogPath, router]);
 
   if (isLoading) {
     return (
@@ -28,8 +32,8 @@ export default function CustomerShell({ children }) {
     );
   }
 
-  if (!isAuthenticated) return null;
-  if (!isCustomer) {
+  if (!isAuthenticated && !publicCatalogPath) return null;
+  if (isAuthenticated && !isCustomer && !publicCatalogPath) {
     return <AccessDenied requiredRole="customer" />;
   }
 

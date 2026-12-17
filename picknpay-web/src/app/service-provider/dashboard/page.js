@@ -3,13 +3,9 @@
 import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "@/lib/AuthContext";
 import { authApi } from "@/lib/api";
+import { centsToKshInput, parseKshToCents } from "@/lib/money";
 
 const emptyForm = { name: "", description: "", category: "", price: "", duration_minutes: "", is_available: true };
-
-function priceInCents(value) {
-  const amount = Number(value);
-  return Number.isFinite(amount) ? Math.round(amount * 100) : null;
-}
 
 export default function ServiceProviderDashboardPage() {
   const { token } = useAuth();
@@ -48,7 +44,7 @@ export default function ServiceProviderDashboardPage() {
       name: service.name || "",
       description: service.description || "",
       category: service.category || "",
-      price: service.price_cents == null ? "" : (Number(service.price_cents) / 100).toFixed(2),
+      price: service.price_cents == null ? "" : centsToKshInput(service.price_cents),
       duration_minutes: service.duration_minutes == null ? "" : String(service.duration_minutes),
       is_available: Boolean(service.is_available),
     });
@@ -56,12 +52,18 @@ export default function ServiceProviderDashboardPage() {
 
   async function saveService(event) {
     event.preventDefault();
-    setSaving(true);
     setError("");
     setFeedback("");
+    const priceCents = form.price === "" ? null : parseKshToCents(form.price);
+    if (form.price !== "" && priceCents === null) {
+      setError("Enter a service price using up to two decimal places.");
+      return;
+    }
+
+    setSaving(true);
     const payload = {
       ...form,
-      price_cents: form.price === "" ? null : priceInCents(form.price),
+      price_cents: priceCents,
       duration_minutes: form.duration_minutes === "" ? null : Number(form.duration_minutes),
     };
     delete payload.price;

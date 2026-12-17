@@ -6,6 +6,7 @@ import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { authApi } from "@/lib/api";
 import { useAuth } from "@/lib/AuthContext";
+import { formatCents } from "@/lib/money";
 import ProductGrid from "@/components/products/ProductGrid";
 import Button from "@/components/ui/Button";
 import Badge from "@/components/ui/Badge";
@@ -22,6 +23,14 @@ const listPath = {
   service: "/services",
 };
 
+function formatAppointmentTime(value) {
+  return new Intl.DateTimeFormat("en-KE", {
+    timeZone: "Africa/Nairobi",
+    dateStyle: "medium",
+    timeStyle: "short",
+  }).format(new Date(value));
+}
+
 export default function CatalogDetail({ kind }) {
   const { id } = useParams();
   const { token, isCustomer } = useAuth();
@@ -32,6 +41,12 @@ export default function CatalogDetail({ kind }) {
   const [cartMessage, setCartMessage] = useState("");
   const [cartError, setCartError] = useState("");
   const [addingToCart, setAddingToCart] = useState(false);
+  const [slots, setSlots] = useState([]);
+  const [selectedSlotId, setSelectedSlotId] = useState("");
+  const [bookingNotes, setBookingNotes] = useState("");
+  const [bookingSaving, setBookingSaving] = useState(false);
+  const [bookingFeedback, setBookingFeedback] = useState("");
+  const [bookingError, setBookingError] = useState("");
 
   async function addToCart() {
     if (!token || !record || addingToCart) return;
@@ -57,6 +72,14 @@ export default function CatalogDetail({ kind }) {
         const response = await detailApi[kind](id, { signal: controller.signal });
         setRecord(response.data || null);
         setProducts(response.products || []);
+        if (kind === "service") {
+          try {
+            const slotResponse = await authApi.marketplaceServiceSlots(id, { signal: controller.signal });
+            setSlots(slotResponse.data || []);
+          } catch (slotError) {
+            if (!controller.signal.aborted) setBookingError(slotError.data?.message || "Appointment availability could not be loaded.");
+          }
+        }
       } catch (requestError) {
         if (controller.signal.aborted) return;
         setError(requestError.status === 404
@@ -70,6 +93,28 @@ export default function CatalogDetail({ kind }) {
     if (id) load();
     return () => controller.abort();
   }, [id, kind]);
+
+  async function submitBooking(event) {
+    event.preventDefault();
+    if (!token || !selectedSlotId || bookingSaving) return;
+    setBookingSaving(true);
+    setBookingError("");
+    setBookingFeedback("");
+    try {
+      const response = await authApi.createServiceBooking(token, {
+        slot_id: Number(selectedSlotId),
+        customer_notes: bookingNotes.trim() || null,
+      });
+      setSlots((current) => current.filter((slot) => slot.id !== Number(selectedSlotId)));
+      setSelectedSlotId("");
+      setBookingNotes("");
+      setBookingFeedback(response.message || "Booking request sent to the provider.");
+    } catch (requestError) {
+      setBookingError(requestError.data?.message || "The appointment request could not be submitted.");
+    } finally {
+      setBookingSaving(false);
+    }
+  }
 
   if (loading) {
     return (
@@ -92,10 +137,7 @@ export default function CatalogDetail({ kind }) {
 
   const title = record.name;
   const seller = record.shop?.name || record.provider?.display_name || record.merchant?.business_name;
-  const cents = Number(record.price_cents);
-  const price = record.price_cents != null && Number.isFinite(cents)
-    ? `KSh ${(cents / 100).toLocaleString("en-KE", { maximumFractionDigits: 2 })}`
-    : "Price not specified";
+  const price = record.price_cents != null ? formatCents(record.price_cents) : "Price not specified";
   const stock = record.stock == null ? null : Number(record.stock);
   const productAvailable = record.is_available !== false && (stock === null || stock > 0);
   const availabilityLabel = record.is_available === false
@@ -135,6 +177,31 @@ export default function CatalogDetail({ kind }) {
             {kind === "product" && <Badge tone={productAvailable ? "success" : "muted"} className="mt-2">{availabilityLabel}</Badge>}
             {kind === "service" && record.duration_minutes && (
               <p className="mt-2 text-sm text-muted">Duration: {record.duration_minutes} minutes</p>
+            )}
+            {kind === "service" && isCustomer && (
+              <form onSubmit={submitBooking} className="mt-5 space-y-3 rounded-2xl border border-border bg-surface p-4">
+                <div>
+                  <h2 className="font-semibold text-ink">Request an appointment</h2>
+                  <p className="mt-1 text-xs leading-5 text-muted">Choose one of the provider&apos;s exact future slots. The provider confirms every request; no service payment is taken here.</p>
+                </div>
+                <label className="grid gap-1 text-sm font-medium text-ink" htmlFor="service-slot">Available appointment time</label>
+                <select id="service-slot" required value={selectedSlotId} onChange={(event) => setSelectedSlotId(event.target.value)} className="min-h-11 w-full rounded-xl border border-border bg-surface-raised px-3 text-sm text-ink focus-visible:ring-2 focus-visible:ring-focus">
+                  <option value="">Choose a time</option>
+                  {slots.map((slot) => <option key={slot.id} value={slot.id}>{formatAppointmentTime(slot.starts_at)} – {formatAppointmentTime(slot.ends_at)}</option>)}
+                </select>
+                {!slots.length && !bookingError && <p className="text-sm text-muted">The provider has no future appointment slots available.</p>}
+                <label className="grid gap-1 text-sm font-medium text-ink" htmlFor="booking-notes">Notes for the provider (optional)</label>
+                <textarea id="booking-notes" maxLength={2000} rows={3} value={bookingNotes} onChange={(event) => setBookingNotes(event.target.value)} className="w-full rounded-xl border border-border bg-surface-raised px-3 py-2 text-sm text-ink focus-visible:ring-2 focus-visible:ring-focus" />
+                {bookingError && <p role="alert" className="text-sm text-danger">{bookingError}</p>}
+                {bookingFeedback && <p role="status" className="text-sm text-success">{bookingFeedback} <Link href="/bookings" className="font-semibold underline">View appointments</Link></p>}
+                <Button type="submit" disabled={!selectedSlotId || bookingSaving || !slots.length}>
+                  {bookingSaving ? "Sending request..." : "Request appointment"}
+                </Button>
+              </form>
+            )}
+            {kind === "service" && token && !isCustomer && <p className="mt-5 text-sm text-muted">Sign in with a customer account to request an appointment.</p>}
+            {kind === "service" && !token && (
+              <p className="mt-5 text-sm text-muted"><Link href="/login" className="font-semibold text-brand underline">Sign in</Link> with a customer account to request an appointment.</p>
             )}
             {kind === "merchant" && record.address_line && (
               <p className="mt-2 text-sm text-muted">{record.address_line}</p>

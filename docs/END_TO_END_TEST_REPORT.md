@@ -6,6 +6,8 @@
 **Backend:** Laravel API, PostgreSQL  
 **Automated database:** `picknpay_verification_test`
 
+> This report is historical browser evidence only. The current 15 December payment, booking, cancellation, rider preference, and PWA workflows were verified in Phase 16; use [PHASE_16_ACCEPTANCE_REPORT.md](PHASE_16_ACCEPTANCE_REPORT.md) and [FINAL_TESTING_RECORD.md](FINAL_TESTING_RECORD.md) for current results. This historical report is not evidence of live payments or production readiness.
+
 ## Overall readiness
 
 **MOSTLY STABLE**

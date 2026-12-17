@@ -115,11 +115,11 @@ export const serviceCategories = [
     heightClass: "h-40 md:h-52",
   },
   {
-    id: "delivery-pickup",
-    name: "Delivery & pickup",
+    id: "local-delivery",
+    name: "Local delivery",
     subtitle: "On-demand local logistics",
     image: "/images/local-delivery-pnp.jpg",
-    href: "/marketplace/services/delivery-pickup",
+    href: "/marketplace/services/local-delivery",
     heightClass: "h-44 md:h-56",
   },
 ];

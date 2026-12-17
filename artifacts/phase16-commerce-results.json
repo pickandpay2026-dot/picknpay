@@ -1,0 +1,23 @@
+{
+  "results": [
+    {
+      "test": "administrator sign-in",
+      "status": "PASS"
+    },
+    {
+      "test": "merchant onboarding, shop/product approval, and synthetic destination verification: P16 Market Alpha",
+      "status": "PASS"
+    },
+    {
+      "test": "merchant onboarding, shop/product approval, and synthetic destination verification: P16 Market Beta",
+      "status": "PASS"
+    },
+    {
+      "test": "workflow halted at first failed assertion/action",
+      "status": "FAIL",
+      "message": "new checkout has unexpected obligation state",
+      "stack": "Error: new checkout has unexpected obligation state\n    at assert (file:///C:/picknpay/artifacts/phase16-commerce-workflow.mjs:20:61)\n    at file:///C:/picknpay/artifacts/phase16-commerce-workflow.mjs:163:3"
+    }
+  ],
+  "runtimeErrors": []
+}

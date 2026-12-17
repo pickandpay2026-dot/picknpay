@@ -9,6 +9,7 @@ class OrderItem extends Model
 {
     protected $fillable = [
         'order_id',
+        'merchant_order_id',
         'product_id',
         'shop_id',
         'merchant_id',
@@ -32,6 +33,11 @@ class OrderItem extends Model
     public function order(): BelongsTo
     {
         return $this->belongsTo(Order::class);
+    }
+
+    public function merchantOrder(): BelongsTo
+    {
+        return $this->belongsTo(MerchantOrder::class);
     }
 
     public function product(): BelongsTo

@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class ServiceListing extends Model
 {
@@ -43,5 +44,15 @@ class ServiceListing extends Model
     public function reviewedBy(): BelongsTo
     {
         return $this->belongsTo(User::class, 'reviewed_by');
+    }
+
+    public function slots(): HasMany
+    {
+        return $this->hasMany(ServiceSlot::class, 'service_id');
+    }
+
+    public function bookings(): HasMany
+    {
+        return $this->hasMany(ServiceBooking::class, 'service_id');
     }
 }

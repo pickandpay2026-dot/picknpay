@@ -5,13 +5,12 @@ namespace Tests\Feature;
 use App\Models\Merchant;
 use App\Models\Product;
 use App\Models\ServiceListing;
-use App\Models\ServiceProvider;
 use App\Models\Shop;
 use App\Models\User;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Http\UploadedFile;
-use Laravel\Sanctum\Sanctum;
 use Illuminate\Support\Facades\Storage;
+use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
 
 class BusinessFoundationTest extends TestCase
@@ -537,8 +536,8 @@ class BusinessFoundationTest extends TestCase
 
         $this->getJson('/api/marketplace/products?search=Premium&category=Groceries&sort=price_cents&direction=asc')
             ->assertOk()
-            ->assertJsonFragment(['id' => $expensiveProduct->id])
-            ->assertJsonMissing(['id' => $cheapProduct->id]);
+            ->assertJsonCount(1, 'data')
+            ->assertJsonPath('data.0.id', $expensiveProduct->id);
 
         $this->getJson('/api/marketplace/products?sort=name&direction=asc&per_page=1&page=2')
             ->assertOk()
@@ -548,13 +547,13 @@ class BusinessFoundationTest extends TestCase
 
         $this->getJson('/api/marketplace/products?min_price_cents=2000&max_price_cents=3000')
             ->assertOk()
-            ->assertJsonFragment(['id' => $expensiveProduct->id])
-            ->assertJsonMissing(['id' => $cheapProduct->id]);
+            ->assertJsonCount(1, 'data')
+            ->assertJsonPath('data.0.id', $expensiveProduct->id);
 
         $this->getJson('/api/marketplace/services?min_price_cents=900&max_price_cents=1500')
             ->assertOk()
-            ->assertJsonFragment(['id' => $cheapService->id])
-            ->assertJsonMissing(['id' => $expensiveService->id]);
+            ->assertJsonCount(1, 'data')
+            ->assertJsonPath('data.0.id', $cheapService->id);
 
         $this->getJson('/api/marketplace/products?min_price_cents=-1')
             ->assertUnprocessable();

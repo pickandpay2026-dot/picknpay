@@ -38,6 +38,7 @@ export default function MerchantShell({ children }) {
           <nav aria-label="Merchant" className="flex items-center gap-1">
             <Link href="/merchant/dashboard" className="inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-muted hover:bg-surface-raised hover:text-ink focus-visible:ring-2 focus-visible:ring-focus">Overview</Link>
             <Link href="/merchant/orders" className="inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-muted hover:bg-surface-raised hover:text-ink focus-visible:ring-2 focus-visible:ring-focus">Orders</Link>
+            <Link href="/merchant/payments" className="inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-muted hover:bg-surface-raised hover:text-ink focus-visible:ring-2 focus-visible:ring-focus">Payments</Link>
           </nav>
         </div>
         <div className="flex shrink-0 items-center gap-2">

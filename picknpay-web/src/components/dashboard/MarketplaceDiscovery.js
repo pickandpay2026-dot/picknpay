@@ -1,89 +1,89 @@
 import Link from "next/link";
-import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Store, Wrench } from "lucide-react";
 
-export default function MarketplaceDiscovery({ merchantCategories = [], serviceCategories = [] }) {
-  const columns = [
-    {
-      title: "Local merchants",
-      subtitle: "Shop local businesses.",
-      href: "/marketplace/merchants",
-      cards: merchantCategories,
-      accent: "text-aqua",
-    },
-    {
-      title: "Local services",
-      subtitle: "Find trusted people to help.",
-      href: "/marketplace/services",
-      cards: serviceCategories,
-      accent: "text-brand",
-    },
-  ];
+function availableCategories(records = [], baseHref) {
+  return [...new Set(records.map((record) => record.category?.trim()).filter(Boolean))]
+    .sort((first, second) => first.localeCompare(second))
+    .map((name) => ({
+      name,
+      href: `${baseHref}/${encodeURIComponent(name.toLowerCase().replaceAll(" ", "-"))}`,
+    }));
+}
+
+function CategoryPanel({ title, description, href, categories, icon: Icon, loading }) {
+  return (
+    <article className="flex min-w-0 flex-col rounded-3xl border border-border bg-surface p-4 sm:p-5">
+      <header className="flex items-start justify-between gap-3">
+        <div className="flex gap-3">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand">
+            <Icon size={19} aria-hidden="true" />
+          </span>
+          <div>
+            <h3 className="font-bold text-ink">{title}</h3>
+            <p className="mt-1 text-xs leading-5 text-muted">{description}</p>
+          </div>
+        </div>
+        <Link href={href} aria-label={`Browse all ${title.toLowerCase()}`} className="rounded-lg p-2 text-brand hover:bg-brand/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
+          <ArrowUpRight size={17} aria-hidden="true" />
+        </Link>
+      </header>
+
+      {loading ? (
+        <p role="status" className="mt-5 rounded-2xl border border-border p-4 text-sm text-muted">Loading available categories…</p>
+      ) : categories.length ? (
+        <nav className="mt-5 flex flex-wrap gap-2" aria-label={`${title} categories`}>
+          {categories.map((category) => (
+            <Link key={category.name} href={category.href} className="inline-flex min-h-10 items-center gap-2 rounded-full border border-border bg-surface px-3.5 text-sm font-semibold text-ink transition hover:border-brand/40 hover:bg-brand/5 hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
+              {category.name}
+              <ArrowUpRight size={14} aria-hidden="true" />
+            </Link>
+          ))}
+        </nav>
+      ) : (
+        <p className="mt-5 rounded-2xl border border-dashed border-border p-4 text-sm leading-6 text-muted">
+          Approved {title.toLowerCase()} categories will appear here when listings are available.
+        </p>
+      )}
+    </article>
+  );
+}
+
+export default function MarketplaceDiscovery({ shops = [], services = [], loading = false }) {
+  const merchantCategories = availableCategories(shops, "/marketplace/merchants");
+  const serviceCategories = availableCategories(services, "/marketplace/services");
 
   return (
     <section className="mt-6 w-full">
-      <p className="text-xs font-bold uppercase tracking-[0.18em] text-aqua">
-        One local marketplace
-      </p>
-
-      <h2 className="mt-2 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-        Everything closer to home
-      </h2>
-
-      <p className="mt-2 max-w-xl text-sm leading-6 text-muted sm:text-base">
-        Discover local services and neighborhood merchants in one place.
-      </p>
+      <p className="text-xs font-bold uppercase tracking-[0.16em] text-aqua">Your local marketplace</p>
+      <div className="mt-2 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h2 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">Explore what is available</h2>
+          <p className="mt-2 max-w-xl text-sm leading-6 text-muted sm:text-base">
+            Browse real categories from approved businesses and service providers.
+          </p>
+        </div>
+        <Link href="/marketplace" className="inline-flex min-h-10 w-fit items-center gap-2 text-sm font-semibold text-brand hover:underline">
+          Open marketplace <ArrowUpRight size={16} aria-hidden="true" />
+        </Link>
+      </div>
 
       <div className="mt-5 grid gap-4 lg:grid-cols-2">
-        {columns.map((column) => (
-          <article
-            key={column.title}
-            className="glass-panel flex min-h-[32rem] flex-col rounded-[24px] p-3 sm:p-4"
-          >
-            <header className="mb-4 flex items-start justify-between gap-2">
-              <div>
-                <h3 className="text-sm font-bold text-ink">{column.title}</h3>
-                <p className="mt-1 text-xs leading-5 text-muted">{column.subtitle}</p>
-              </div>
-
-              <Link
-                href={column.href}
-                aria-label={`View all ${column.title.toLowerCase()}`}
-                className="inline-flex shrink-0 items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-semibold text-brand transition hover:bg-brand/10"
-              >
-                View all
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </Link>
-            </header>
-
-            <div className="grid grid-cols-2 gap-3">
-              {column.cards.map((category, index) => (
-                <Link
-                  key={category.id}
-                  href={category.href}
-                  className={`group relative overflow-hidden rounded-[22px] border border-white/10 bg-white/[0.04] shadow-md backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:border-white/25 hover:shadow-lg ${category.heightClass} ${index % 2 === 1 ? "mt-4" : ""}`}
-                >
-                  <Image
-                    src={category.image}
-                    alt={category.name}
-                    fill
-                    sizes="(max-width: 768px) 50vw, 25vw"
-                    className="object-cover transition duration-300 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
-                  <div className="absolute inset-x-0 bottom-0 p-3">
-                    <span className="block text-[9px] font-medium uppercase tracking-[0.16em] text-opal-lavender">
-                      {category.subtitle}
-                    </span>
-                    <h4 className="mt-1 text-sm font-bold leading-tight text-white">
-                      {category.name}
-                    </h4>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </article>
-        ))}
+        <CategoryPanel
+          title="Local shops"
+          description="Shop businesses and products in your area."
+          href="/marketplace/merchants"
+          categories={merchantCategories}
+          icon={Store}
+          loading={loading}
+        />
+        <CategoryPanel
+          title="Local services"
+          description="Find a local professional for the job."
+          href="/marketplace/services"
+          categories={serviceCategories}
+          icon={Wrench}
+          loading={loading}
+        />
       </div>
     </section>
   );

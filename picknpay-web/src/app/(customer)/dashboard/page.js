@@ -7,7 +7,7 @@ import { useAuth } from "@/lib/AuthContext";
 import CustomerHeader from "@/components/dashboard/CustomerHeader";
 import MarketplaceDiscovery from "@/components/dashboard/MarketplaceDiscovery";
 import ProductCard from "@/components/products/ProductCard";
-import { merchantCategories, serviceCategories } from "@/lib/mock/dashboard";
+import { formatCents } from "@/lib/money";
 
 const sections = [
   { key: "shops", title: "Approved shops", kind: "merchant", href: "/marketplace/merchants" },
@@ -23,10 +23,7 @@ const listingApi = {
 
 function price(record) {
   if (record.price_cents == null) return null;
-  const cents = Number(record.price_cents);
-  return Number.isFinite(cents)
-    ? (cents / 100).toLocaleString("en-KE", { style: "currency", currency: "KES", maximumFractionDigits: 2 })
-    : null;
+  return formatCents(record.price_cents);
 }
 
 export default function DashboardPage() {
@@ -80,8 +77,9 @@ export default function DashboardPage() {
       />
 
       <MarketplaceDiscovery
-        merchantCategories={merchantCategories}
-        serviceCategories={serviceCategories}
+        shops={catalog.shops}
+        services={catalog.services}
+        loading={loading}
       />
 
       <div className="grid gap-5 lg:grid-cols-2">

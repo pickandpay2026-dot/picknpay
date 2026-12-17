@@ -28,6 +28,16 @@ export default function AdminDeliveriesPage() {
       setOrders(orderResult.data || []);
       setDeliveries(deliveryResult.data || []);
       setRiders(riderResult.data || []);
+      setSelection((current) => {
+        const next = { ...current };
+        (orderResult.data || []).forEach((order) => {
+          if (!Object.prototype.hasOwnProperty.call(next, order.id)) {
+            const preferred = (riderResult.data || []).find((rider) => rider.id === order.preferred_rider?.id);
+            next[order.id] = preferred ? String(preferred.id) : "";
+          }
+        });
+        return next;
+      });
     } catch (requestError) {
       if (!signal?.aborted) setError(requestError.data?.message || "Delivery operations could not be loaded.");
     } finally {
@@ -62,9 +72,9 @@ export default function AdminDeliveriesPage() {
         <h2 className="text-lg font-semibold">Orders ready for delivery</h2>
         {loading ? <p role="status" className="text-sm text-muted">Loading eligible orders...</p> : orders.length === 0 ? <p className="text-sm text-muted">No eligible orders awaiting assignment.</p> : orders.map((order) => (
           <article key={order.id} className="flex flex-col gap-3 rounded-xl border border-border bg-surface-raised p-3 sm:flex-row sm:items-center sm:justify-between">
-            <div><p className="font-semibold">Order #{order.id} · {order.customer?.name}</p><p className="text-sm text-muted">{order.delivery_address}, {order.delivery_city} · Payment successful · {order.items?.length || 0} item(s)</p></div>
+            <div><p className="font-semibold">Order #{order.id} · {order.customer?.name}</p><p className="text-sm text-muted">{order.delivery_address}, {order.delivery_city} · Payment successful · {order.items?.length || 0} item(s)</p>{order.preferred_rider && <p className="mt-1 text-xs text-brand">Customer preference: {order.preferred_rider.full_name} · rechecked at assignment</p>}</div>
             <div className="flex flex-col gap-2 sm:flex-row">
-              <select aria-label={`Rider for order ${order.id}`} value={selection[order.id] || ""} onChange={(event) => setSelection((old) => ({ ...old, [order.id]: event.target.value }))} className="min-h-11 rounded-lg border border-border bg-surface px-3 text-sm text-ink focus-visible:ring-2 focus-visible:ring-focus">
+              <select aria-label={`Rider for order ${order.id}`} value={selection[order.id] ?? ""} onChange={(event) => setSelection((old) => ({ ...old, [order.id]: event.target.value }))} className="min-h-11 rounded-lg border border-border bg-surface px-3 text-sm text-ink focus-visible:ring-2 focus-visible:ring-focus">
                 <option value="">Choose available rider</option>{riders.map((rider) => <option key={rider.id} value={rider.id}>{rider.full_name} · {rider.vehicle_type}</option>)}
               </select>
               <button type="button" disabled={!selection[order.id]} onClick={() => runAction(() => authApi.assignDelivery(token, order.id, Number(selection[order.id])), `Rider assigned to order #${order.id}.`)} className="min-h-11 rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-hover disabled:opacity-40 focus-visible:ring-2 focus-visible:ring-focus">Assign</button>

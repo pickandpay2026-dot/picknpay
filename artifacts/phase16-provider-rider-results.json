@@ -1,0 +1,23 @@
+{
+  "results": [
+    {
+      "test": "approved provider exact future slot is available",
+      "status": "PASS"
+    },
+    {
+      "test": "customer booking waits for provider confirmation and can be cancelled over 24 hours ahead",
+      "status": "PASS"
+    },
+    {
+      "test": "rider application approved and availability set to available",
+      "status": "PASS"
+    },
+    {
+      "test": "workflow halted at first failed action/assertion",
+      "status": "FAIL",
+      "message": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('article').filter({ hasText: 'Order #1274' }).first().getByRole('button', { name: 'Confirm', exact: true })\u001b[22m\n",
+      "stack": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('article').filter({ hasText: 'Order #1274' }).first().getByRole('button', { name: 'Confirm', exact: true })\u001b[22m\n\n    at C:\\picknpay\\artifacts\\phase16-provider-rider-workflow.mjs:124:77"
+    }
+  ],
+  "runtimeErrors": []
+}

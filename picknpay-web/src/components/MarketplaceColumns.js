@@ -2,342 +2,205 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { useState } from "react";
+import { ArrowRight, BriefcaseBusiness, Package, Store, Wrench } from "lucide-react";
+import { formatCents } from "@/lib/money";
 
-// Card proportions are kept in one place for easy swapping.
-const SHAPE = {
-  tall: "aspect-[4/5]",
-  square: "aspect-square",
-  wide: "aspect-[4/3]",
-  tiny: "aspect-[3/2]",
-};
-
-
-const COLUMNS = [
+const columns = [
   {
-    title: "Local Services",
-    subtitle: "Find trusted people to help.",
-    href: "/services",
-    tiles: [
-      {
-        tag: "Home repairs",
-        category: "Home",
-        title: "Plumbing",
-        img: "/images/plumbing-pnp.jpg",
-        shape: "tall",
-      },
-      {
-        tag: "Personal care",
-        category: "Personal care",
-        title: "Barbers & salons",
-        img: "/images/barber-pnp.jpg",
-        shape: "wide",
-      },
-      {
-        tag: "Home maintenance",
-        category: "Home",
-        title: "Electrical repairs",
-        img: "/images/electrical-pnp.jpg",
-        shape: "wide",
-      },
-      {
-        tag: "Cleaning services",
-        category: "Home",
-        title: "Home cleaning",
-        img: "/images/cleaner-pnp.jpg",
-        shape: "tall",
-      },
-      {
-        tag: "Cleaning services",
-        category: "Garden",
-        title: "Compound cleaning",
-        img: "/images/c-cleaning-pnp.jpg",
-        shape: "tiny",
-      },
-      {
-        tag: "Cleaning services",
-        category: "Garden",
-        title: "Grass cutting",
-        img: "/images/grass-cutter-pnp.jpg",
-        shape: "tiny",
-      },
-    ],
-  },
-  {
-    title: "Delivery & Pickup",
-    subtitle: "Get orders your way.",
-    href: "/delivery",
-    tiles: [
-      {
-        tag: "Convenience",
-        category: "Delivery",
-        title: "Local delivery",
-        img: "/images/local-delivery-pnp.jpg",
-        shape: "tall",
-      },
-      {
-        tag: "At your doorstep",
-        category: "Delivery",
-        title: "Home delivery",
-        img: "/images/grocery-drop-pnp.jpg",
-        shape: "wide",
-      },
-      {
-        tag: "Collect your order",
-        category: "Pickup",
-        title: "Store pickup",
-        img: "/images/pickup-pnp.jpg",
-        shape: "wide",
-      },
-      {
-        tag: "Local logistics",
-        category: "Delivery",
-        title: "Delivery partners",
-        img: "/images/couriers-pnp.jpg",
-        shape: "tall",
-      },
-    ],
-  },
-  {
-    title: "Local Merchants",
-    subtitle: "Shop local businesses.",
+    key: "shops",
+    title: "Local shops",
+    description: "Meet businesses in your community.",
     href: "/shops",
-    tiles: [
-      {
-        tag: "Fresh produce",
-        category: "Groceries",
-        title: "Groceries",
-        img: "/images/groceries-pnp.jpg",
-        shape: "tall",
-      },
-      {
-        tag: "Everyday needs",
-        category: "Household",
-        title: "Household essentials",
-        img: "/images/household-cleaning.jpg",
-        shape: "wide",
-      },
-      {
-        tag: "Health essentials",
-        category: "Health",
-        title: "Pharmacies",
-        img: "/images/pharmacy-pnp.jpg",
-        shape: "wide",
-      },
-      {
-        tag: "Shop nearby",
-        category: "Groceries",
-        title: "Local food shops",
-        img: "/images/fresh-food-pnp.jpg",
-        shape: "tall",
-      },
-    ],
+    kind: "shop",
+    icon: Store,
+  },
+  {
+    key: "products",
+    title: "Products",
+    description: "Browse items currently available to order.",
+    href: "/products",
+    kind: "product",
+    icon: Package,
+  },
+  {
+    key: "services",
+    title: "Local services",
+    description: "Find a service for home and everyday life.",
+    href: "/services",
+    kind: "service",
+    icon: Wrench,
   },
 ];
 
-export default function MarketplaceColumns() {
-  const trackRef = useRef(null);
-  const [active, setActive] = useState(0);
+function recordHref(kind, record) {
+  return `/${kind === "shop" ? "shops" : kind === "product" ? "products" : "services"}/${record.id}`;
+}
+
+function recordOwner(kind, record) {
+  if (kind === "product") return record.shop?.name;
+  if (kind === "service") return record.provider?.display_name;
+  return record.address_line;
+}
+
+function recordPrice(kind, record) {
+  if (kind === "shop" || record.price_cents == null) return null;
+  return formatCents(record.price_cents);
+}
+
+function ListingCard({ kind, record }) {
+  const owner = recordOwner(kind, record);
+  const price = recordPrice(kind, record);
+  const image = kind === "product" ? record.image_url : null;
+
+  return (
+    <Link
+      href={recordHref(kind, record)}
+      className="group flex min-h-28 min-w-0 items-center gap-3 rounded-2xl border border-border bg-shopping-surface p-3 transition hover:border-brand/30 hover:shadow-[0_10px_30px_rgba(35,24,55,0.08)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus sm:p-3.5"
+    >
+      <span className="relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-brand/10 via-shopping-surface-raised to-aqua/10 text-2xl font-black uppercase text-brand/50">
+        {image ? (
+          <Image src={image} alt="" fill unoptimized sizes="64px" className="object-cover" />
+        ) : (
+          record.name.slice(0, 1)
+        )}
+      </span>
+
+      <span className="min-w-0 flex-1">
+        <span className="block truncate text-[10px] font-bold uppercase tracking-[0.12em] text-brand">
+          {record.category || (kind === "shop" ? "Local business" : kind === "product" ? "Product" : "Service")}
+        </span>
+        <span className="mt-1 block line-clamp-2 text-sm font-bold leading-5 text-shopping-ink group-hover:text-brand">
+          {record.name}
+        </span>
+        {owner && <span className="mt-1 block truncate text-xs shopping-muted">{owner}</span>}
+        {price && <span className="mt-1 block text-xs font-bold text-shopping-ink">{price}</span>}
+      </span>
+
+      <ArrowRight size={16} className="shrink-0 text-shopping-ink/35 transition group-hover:translate-x-0.5 group-hover:text-brand" aria-hidden="true" />
+    </Link>
+  );
+}
+
+export default function MarketplaceColumns({ catalog }) {
   const [filters, setFilters] = useState({});
-
-  // Update the category indicator after a mobile swipe.
-  function handleScroll() {
-    const track = trackRef.current;
-    if (!track) return;
-
-    const cards = Array.from(track.children);
-    if (!cards.length) return;
-
-    const nearestIndex = cards.reduce((nearest, card, index) => {
-      const currentDistance = Math.abs(card.offsetLeft - track.scrollLeft);
-      const nearestDistance = Math.abs(
-        cards[nearest].offsetLeft - track.scrollLeft,
-      );
-
-      return currentDistance < nearestDistance ? index : nearest;
-    }, 0);
-
-    setActive(nearestIndex);
-  }
-
-  // Scroll to the tapped category on mobile.
-  function goTo(index) {
-    const track = trackRef.current;
-    const card = track?.children[index];
-
-    if (!track || !card) return;
-
-    track.scrollTo({
-      left: card.offsetLeft,
-      behavior: "smooth",
-    });
-
-    setActive(index);
-  }
+  const hasListings = columns.some(({ key }) => catalog[key]?.length);
+  const hasUnavailableCatalog = columns.some(({ key }) => catalog.unavailable?.[key]);
 
   return (
     <section
       id="marketplace"
       aria-labelledby="marketplace-showcase-title"
-      className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 lg:px-8"
+      className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8"
     >
-      {/* Intro */}
-      <p className="text-xs font-bold uppercase tracking-[0.18em] text-aqua">
-        One local marketplace
-      </p>
+      <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+        <div className="max-w-2xl">
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand">
+            Browse PicknPay
+          </p>
+          <h2 id="marketplace-showcase-title" className="mt-2 text-3xl font-extrabold tracking-tight text-shopping-ink sm:text-4xl">
+            Find what you need, close to home.
+          </h2>
+          <p className="mt-3 text-sm leading-6 shopping-muted sm:text-base">
+            Explore approved shop, product, and service listings from the live marketplace.
+          </p>
+        </div>
 
-      <h2
-        id="marketplace-showcase-title"
-        className="mt-2 text-2xl font-bold tracking-tight text-ink sm:text-3xl"
-      >
-        Everything closer to home
-      </h2>
+        <Link href="/marketplace" className="inline-flex min-h-11 w-fit items-center gap-2 rounded-xl border border-border bg-shopping-surface px-4 text-sm font-bold text-shopping-ink transition hover:border-brand/30 hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
+          Browse all categories <ArrowRight size={16} aria-hidden="true" />
+        </Link>
+      </div>
 
-      <p className="mt-2 max-w-xl text-sm leading-6 text-muted sm:text-base">
-        Discover local services, neighborhood merchants, and convenient delivery
-        or pickup in one place.
-      </p>
+      {!hasListings ? (
+        <div className="mt-7 rounded-3xl border border-dashed border-border bg-shopping-surface p-7 sm:p-10">
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand/10 text-brand">
+            <BriefcaseBusiness size={22} aria-hidden="true" />
+          </div>
+          <h3 className="mt-4 text-lg font-bold text-shopping-ink">
+            {hasUnavailableCatalog ? "Marketplace listings could not be loaded" : "No approved listings yet"}
+          </h3>
+          <p className="mt-2 max-w-xl text-sm leading-6 shopping-muted">
+            {hasUnavailableCatalog
+              ? "Try again to reconnect and see the latest approved shops, products, and services."
+              : "New shops, products, and services will appear here after they are approved. Create an account to join the marketplace."}
+          </p>
+          {hasUnavailableCatalog ? (
+            <a href="/" className="mt-5 inline-flex min-h-11 items-center justify-center rounded-xl bg-shopping-brand px-4 text-sm font-bold text-white transition hover:bg-shopping-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
+              Try again
+            </a>
+          ) : (
+            <Link href="/register" className="mt-5 inline-flex min-h-11 items-center justify-center rounded-xl bg-shopping-brand px-4 text-sm font-bold text-white transition hover:bg-shopping-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
+              Create an account
+            </Link>
+          )}
+        </div>
+      ) : (
+        <div className="mt-7 grid gap-4 lg:grid-cols-3">
+          {columns.map(({ key, title, description, href, kind, icon: Icon }) => {
+            const listings = catalog[key] || [];
+            const categories = [...new Set(listings.map((record) => record.category).filter(Boolean))];
+            const activeFilter = filters[key] || "All";
+            const filteredListings = listings.filter((record) => activeFilter === "All" || record.category === activeFilter);
 
-      <nav
-        className="mt-5 flex gap-2 overflow-x-auto pb-1 md:hidden"
-        aria-label="Marketplace categories"
-      >
-        {COLUMNS.map((column, index) => (
-          <button
-            key={column.title}
-            type="button"
-            aria-current={active === index ? "true" : undefined}
-            onClick={() => goTo(index)}
-            className={`shrink-0 rounded-2xl border px-2 py-1.5 text-xs font-semibold transition ${active === index ? "border-brand bg-brand/20 text-ink" : "border-border bg-surface/70 text-muted"}`}
-          >
-            {column.title === "Local Services"
-              ? "Services"
-              : column.title === "Local Merchants"
-                ? "Merchants"
-                : column.title}
-          </button>
-        ))}
-      </nav>
+            return (
+              <article key={key} className="flex min-w-0 flex-col rounded-3xl border border-border bg-shopping-surface p-4 shadow-[0_12px_35px_rgba(35,24,55,0.05)] sm:p-5">
+                <header className="flex items-start justify-between gap-3">
+                  <div className="flex min-w-0 gap-3">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand">
+                      <Icon size={19} aria-hidden="true" />
+                    </span>
+                    <div className="min-w-0">
+                      <h3 className="font-bold text-shopping-ink">{title}</h3>
+                      <p className="mt-1 text-xs leading-5 shopping-muted">{description}</p>
+                    </div>
+                  </div>
+                  <Link href={href} aria-label={`View all ${title.toLowerCase()}`} className="shrink-0 rounded-lg p-2 text-brand transition hover:bg-brand/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
+                    <ArrowRight size={17} aria-hidden="true" />
+                  </Link>
+                </header>
 
-      {/* On mobile, each column peeks from the next one. */}
-      <div
-        ref={trackRef}
-        onScroll={handleScroll}
-        className="mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:grid md:grid-cols-3 md:gap-5 md:overflow-visible"
-      >
-        {COLUMNS.map((column) => (
-          <article
-            key={column.title}
-            className="glass-panel flex h-[min(38rem,72vh)] min-h-[28rem] w-[88%] shrink-0 snap-center flex-col rounded-2xl border border-border p-4 sm:p-5 md:h-[38rem] md:min-h-0 md:w-auto md:shrink md:snap-none"
-          >
-            <header className="mb-4 flex items-start justify-between gap-2">
-              <div className="min-w-0">
-                <h3 className="text-sm font-bold text-ink">{column.title}</h3>
-                <p className="mt-1 text-xs leading-5 text-muted">
-                  {column.subtitle}
-                </p>
-              </div>
+                {categories.length > 1 && (
+                  <div className="mt-4 flex gap-2 overflow-x-auto pb-1" aria-label={`${title} filters`}>
+                    {["All", ...categories].map((category) => (
+                      <button
+                        key={category}
+                        type="button"
+                        aria-pressed={activeFilter === category}
+                        onClick={() => setFilters((current) => ({ ...current, [key]: category }))}
+                        className={`min-h-8 shrink-0 rounded-full border px-3 text-[11px] font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus ${activeFilter === category ? "border-brand bg-brand/10 text-brand" : "border-border text-shopping-muted hover:border-brand/30 hover:text-brand"}`}
+                      >
+                        {category}
+                      </button>
+                    ))}
+                  </div>
+                )}
 
-              <Link
-                href={column.href}
-                aria-label={`View all ${column.title.toLowerCase()}`}
-                className="inline-flex shrink-0 items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-semibold text-brand transition hover:bg-brand/10"
-              >
-                View all
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </Link>
-            </header>
-
-            {/* Filters stay visible while the cards scroll. */}
-            <div
-              className="mb-3 flex shrink-0 flex-wrap gap-1.5"
-              aria-label={`${column.title} filters`}
-            >
-              {[
-                "All",
-                ...new Set(column.tiles.map((tile) => tile.category)),
-              ].map((filter) => (
-                <button
-                  key={filter}
-                  type="button"
-                  aria-pressed={(filters[column.title] || "All") === filter}
-                  onClick={() =>
-                    setFilters((current) => ({
-                      ...current,
-                      [column.title]: filter,
-                    }))
-                  }
-                  className={`rounded-full border px-2.5 py-1 text-[10px] font-semibold transition ${(filters[column.title] || "All") === filter ? "border-aqua/50 bg-aqua/10 text-aqua" : "border-border text-muted hover:text-ink"}`}
-                >
-                  {filter}
-                </button>
-              ))}
-            </div>
-
-            <div
-              tabIndex={0}
-              aria-label={`${column.title} categories`}
-              className="min-h-0 flex-1 snap-y snap-mandatory overflow-y-auto overscroll-contain pr-1.5 [scrollbar-width:thin] [scrollbar-color:var(--pnp-border)_transparent]"
-            >
-              <div className="columns-2 gap-3 pb-4 sm:gap-4">
-                {column.tiles
-                  .filter(
-                    (tile) =>
-                      (filters[column.title] || "All") === "All" ||
-                      tile.category === filters[column.title],
-                  )
-                  .map((tile) => (
-                    <Link
-                      key={tile.title}
-                      href={column.href}
-                      className="group mb-3 block snap-start break-inside-avoid overflow-hidden rounded-2xl border border-white/10 bg-surface/90 shadow-sm transition-shadow hover:shadow-md sm:mb-4"
-                    >
-                      <div className={`relative w-full ${SHAPE[tile.shape]}`}>
-                        <Image
-                          src={tile.img}
-                          alt={tile.title}
-                          fill
-                          sizes="(min-width: 768px) 20vw, 75vw"
-                          className="object-cover opacity-85 transition duration-300 group-hover:scale-105 group-hover:opacity-100"
-                        />
-                      </div>
-                      <div className="p-2.5 sm:p-3">
-                        <p className="text-[9px] font-semibold uppercase leading-4 tracking-wide text-aqua sm:text-[10px]">
-                          {tile.tag}
-                        </p>
-                        <p className="mt-1 text-xs font-bold leading-4 text-ink sm:text-sm sm:leading-5">
-                          {tile.title}
-                        </p>
-                      </div>
-                    </Link>
+                <div className="mt-4 flex flex-1 flex-col gap-2.5">
+                  {filteredListings.map((record) => (
+                    <ListingCard key={record.id} kind={kind} record={record} />
                   ))}
-              </div>
-            </div>
-          </article>
-        ))}
-      </div>
+                  {!listings.length && (
+                    <p className="rounded-2xl border border-dashed border-border px-4 py-5 text-sm shopping-muted">
+                      {catalog.unavailable?.[key]
+                        ? `Could not load ${title.toLowerCase()} right now.`
+                        : `No approved ${title.toLowerCase()} are available yet.`}
+                    </p>
+                  )}
+                  {listings.length > 0 && !filteredListings.length && (
+                    <p className="rounded-2xl border border-dashed border-border px-4 py-5 text-sm shopping-muted">
+                      No listings in this category.
+                    </p>
+                  )}
+                </div>
 
-      {/* Category dots */}
-      <div
-        className="mt-3 flex justify-center gap-2 md:hidden"
-        aria-label="Marketplace category navigation"
-      >
-        {COLUMNS.map((column, index) => (
-          <button
-            key={column.title}
-            type="button"
-            aria-label={`Show ${column.title}`}
-            aria-current={active === index ? "true" : undefined}
-            onClick={() => goTo(index)}
-            className={`h-2 rounded-full transition-all duration-200 ${
-              active === index
-                ? "w-6 bg-brand"
-                : "w-2 bg-muted/40 hover:bg-muted/70"
-            }`}
-          />
-        ))}
-      </div>
+                <Link href={href} className="mt-4 inline-flex min-h-10 items-center justify-between rounded-xl bg-shopping-canvas px-3.5 text-xs font-bold text-shopping-ink transition hover:bg-brand/10 hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
+                  Explore {title.toLowerCase()} <ArrowRight size={14} aria-hidden="true" />
+                </Link>
+              </article>
+            );
+          })}
+        </div>
+      )}
     </section>
   );
 }

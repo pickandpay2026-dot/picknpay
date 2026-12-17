@@ -9,9 +9,9 @@
   color-scheme: dark;
 
   /* Typography */
-  --font-brand: var(--font-oxanium), "Oxanium", sans-serif;
-  --font-body: var(--font-inter), "Inter", sans-serif;
-  --font-mono: var(--font-ibm-plex-mono), "IBM Plex Mono", monospace;
+  --font-brand: "Arial Narrow", Impact, sans-serif;
+  --font-body: Arial, Helvetica, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Core colors */
   --pnp-pearl: #160b24;
@@ -173,6 +173,22 @@ body {
 
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* The public marketplace uses a friendly display face and a clean, readable body face. */
+.shopping-page {
+  --font-brand: "Trebuchet MS", "Segoe UI", sans-serif;
+  --font-body: "Segoe UI", Arial, sans-serif;
+  font-family: var(--font-body);
+}
+
+.shopping-page h1,
+.shopping-page h2,
+.shopping-page h3,
+.shopping-page h4,
+.shopping-page h5,
+.shopping-page h6 {
+  letter-spacing: -0.025em;
 }
 
 h1,
@@ -694,6 +710,37 @@ body:has(.shopping-page) {
 
 .hide-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+.marketplace-scroll-lane {
+  height: clamp(22rem, 62svh, 44rem);
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.marketplace-scroll-lane::-webkit-scrollbar {
+  display: none;
+}
+
+.marketplace-two-column-masonry {
+  column-count: 2;
+  column-gap: 0.75rem;
+}
+
+.marketplace-masonry-item {
+  display: inline-block;
+  width: 100%;
+  margin-bottom: 0.75rem;
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+}
+
+@media (min-width: 1024px) {
+  .marketplace-scroll-lane {
+    height: clamp(28rem, 70svh, 48rem);
+  }
 }
 
 /* =========================================================

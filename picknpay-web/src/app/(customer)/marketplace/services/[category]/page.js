@@ -9,7 +9,7 @@ export default async function ServiceCategoryPage({ params }) {
       key={category}
       title={title}
       description={`Approved services listed in the ${title.toLowerCase()} category.`}
-      category={category}
+      category={title}
       kind="service"
       searchPlaceholder={`Search ${title}`}
       breadcrumb={[

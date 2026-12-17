@@ -16,7 +16,7 @@ export default function AboutPnp() {
       number: "03",
       title: "Choose convenience",
       description:
-        "Choose delivery or pickup when it is offered by a local business.",
+        "Get purchases delivered from nearby businesses to your door.",
     },
   ];
 
@@ -39,7 +39,7 @@ export default function AboutPnp() {
           <p className="mt-3 text-sm leading-6 text-muted sm:text-base sm:leading-7">
             PicknPay brings nearby merchants and service providers together.
             Browse local options, order everyday items, and arrange delivery
-            or pickup with the businesses that offer it.
+            from nearby businesses.
           </p>
         </div>
 

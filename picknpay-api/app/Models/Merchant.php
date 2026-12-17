@@ -44,4 +44,14 @@ class Merchant extends Model
     {
         return $this->hasMany(Shop::class);
     }
+
+    public function paymentDestinations(): HasMany
+    {
+        return $this->hasMany(MerchantPaymentDestination::class);
+    }
+
+    public function orders(): HasMany
+    {
+        return $this->hasMany(MerchantOrder::class);
+    }
 }

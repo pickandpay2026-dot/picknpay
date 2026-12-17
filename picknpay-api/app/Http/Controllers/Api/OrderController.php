@@ -5,18 +5,33 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\Delivery;
 use App\Models\Order;
-use App\Models\Payment;
+use App\Services\OrderCancellationService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 
 class OrderController extends Controller
 {
     public function index(Request $request): JsonResponse
     {
+        $validated = $request->validate([
+            'search' => ['sometimes', 'nullable', 'string', 'regex:/^#?[0-9]{1,18}$/'],
+        ]);
+        $search = isset($validated['search']) ? ltrim($validated['search'], '#') : '';
+
         $orders = $request->user()->orders()
+            ->when($search !== '', function ($query) use ($search): void {
+                $query->where(function ($query) use ($search): void {
+                    $query->whereKey((int) $search)
+                        ->orWhereHas('merchantOrders', fn ($merchantOrders) => $merchantOrders->whereKey((int) $search));
+                });
+            })
             ->withCount('items')
-            ->with(['latestPayment', 'delivery.rider'])
+            ->with([
+                'latestPayment',
+                'delivery.rider',
+                'merchantOrders:id,order_id,merchant_id,subtotal_cents',
+                'merchantOrders.merchant:id,business_name',
+            ])
             ->latest()
             ->paginate(25);
 
@@ -42,53 +57,42 @@ class OrderController extends Controller
             abort(404);
         }
 
-        $order->load(['items.product.shop', 'payments', 'delivery.rider']);
+        $order->load([
+            'items.product.shop',
+            'payments',
+            'payments.refunds',
+            'merchantOrders.merchant',
+            'paymentObligations.payments.manualReceipt',
+            'paymentObligations.payments.refunds',
+            'delivery.rider',
+            'preferredRider:id,full_name,vehicle_type,status,availability',
+        ]);
+        if ($order->preferredRider) {
+            $order->setAttribute('preferred_rider', [
+                'id' => $order->preferredRider->id,
+                'full_name' => $order->preferredRider->full_name,
+                'vehicle_type' => $order->preferredRider->vehicle_type,
+            ]);
+            $order->unsetRelation('preferredRider');
+        }
         $order->setAttribute('delivery', $this->customerDeliveryData($order->delivery, true));
         $order->unsetRelation('delivery');
 
         return response()->json(['data' => $order]);
     }
 
-    public function cancel(Request $request, Order $order): JsonResponse
+    public function cancel(Request $request, Order $order, OrderCancellationService $cancellation): JsonResponse
     {
         if ((int) $order->user_id !== (int) $request->user()->id) {
             abort(404);
         }
 
-        $order = DB::transaction(function () use ($order) {
-            $order = Order::query()->whereKey($order->id)->lockForUpdate()->firstOrFail();
-
-            if (! in_array($order->status, ['pending', 'confirmed'], true)) {
-                abort(422, 'This order can no longer be cancelled.');
-            }
-            if (Payment::query()
-                ->where('order_id', $order->id)
-                ->whereIn('status', [
-                    Payment::STATUS_PENDING,
-                    Payment::STATUS_PROCESSING,
-                    Payment::STATUS_SUCCESSFUL,
-                ])
-                ->exists()) {
-                abort(409, 'This order cannot be cancelled while a payment is in progress or after payment succeeds.');
-            }
-
-            $items = $order->items()->whereIn('status', ['pending', 'confirmed'])->lockForUpdate()->get();
-
-            foreach ($items as $item) {
-                $product = $item->product()->lockForUpdate()->first();
-                if ($product) {
-                    $product->increment('stock', $item->quantity);
-                }
-                $item->update(['status' => 'cancelled']);
-            }
-
-            $order->update(['status' => 'cancelled']);
-
-            return $order->fresh('items.product.shop');
-        });
+        $order = $cancellation->cancel($order, $request->user());
 
         return response()->json([
-            'message' => 'Order cancelled.',
+            'message' => $order->status === 'cancellation_pending'
+                ? 'Cancellation is pending until an administrator records all merchant refunds.'
+                : 'Order cancelled.',
             'data' => $order,
         ]);
     }

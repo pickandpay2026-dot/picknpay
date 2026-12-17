@@ -1,0 +1,41 @@
+{
+  "results": [
+    {
+      "test": "administrator sign-in and dashboard",
+      "status": "PASS"
+    },
+    {
+      "test": "customer registration and dashboard",
+      "status": "PASS"
+    },
+    {
+      "test": "merchant application submission via customer UI",
+      "status": "PASS"
+    },
+    {
+      "test": "administrator merchant application approval",
+      "status": "PASS"
+    },
+    {
+      "test": "guest route / at 390x844",
+      "status": "PASS"
+    },
+    {
+      "test": "guest route /marketplace at 390x844",
+      "status": "PASS"
+    },
+    {
+      "test": "guest route /shops at 390x844",
+      "status": "PASS"
+    },
+    {
+      "test": "guest route /products at 390x844",
+      "status": "PASS"
+    },
+    {
+      "test": "guest route /services at 390x844",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

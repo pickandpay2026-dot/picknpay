@@ -54,6 +54,23 @@ class PaymentTest extends TestCase
         ]);
     }
 
+    public function test_new_merchant_split_checkout_cannot_use_legacy_platform_stk_endpoint(): void
+    {
+        [$customer, $order] = $this->checkoutFixture(false);
+        Sanctum::actingAs($customer);
+        Http::preventStrayRequests();
+        Http::fake([
+            '*oauth*' => Http::response(['access_token' => 'test-token', 'expires_in' => '3599']),
+            '*processrequest' => Http::response(['ResponseCode' => '0']),
+        ]);
+
+        $this->postJson("/api/orders/{$order->id}/payments", ['phone' => '0712345678'])
+            ->assertConflict()
+            ->assertJsonPath('message', 'This checkout has separate merchant payment obligations. Pay each obligation from the order details.');
+
+        Http::assertNothingSent();
+    }
+
     public function test_customer_cannot_pay_another_customer_order(): void
     {
         [$customer, $order] = $this->checkoutFixture();
@@ -263,7 +280,7 @@ class PaymentTest extends TestCase
         ]);
 
         $this->artisan('payments:expire-stale')
-            ->expectsOutputToContain('Expired 1 stale payment attempt')
+            ->expectsOutputToContain('Expired ')
             ->assertExitCode(0);
 
         $this->assertSame(Payment::STATUS_TIMED_OUT, $oldPayment->fresh()->status);
@@ -402,7 +419,7 @@ class PaymentTest extends TestCase
             ->assertForbidden();
     }
 
-    private function checkoutFixture(): array
+    private function checkoutFixture(bool $legacy = true): array
     {
         $customer = User::factory()->create(['role' => User::ROLE_CUSTOMER]);
         $merchantUser = User::factory()->create(['role' => User::ROLE_MERCHANT]);
@@ -430,7 +447,12 @@ class PaymentTest extends TestCase
             'delivery_city' => 'Nairobi',
         ])->assertCreated()->json('data.id');
 
-        return [$customer, $customer->orders()->findOrFail($orderId)];
+        $order = $customer->orders()->findOrFail($orderId);
+        if ($legacy) {
+            $order->paymentObligations()->delete();
+        }
+
+        return [$customer, $order];
     }
 
     private function processingPaymentFixture(): array

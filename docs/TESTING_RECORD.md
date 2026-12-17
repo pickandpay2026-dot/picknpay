@@ -1,6 +1,8 @@
 # PicknPay Testing Record
 
-**Updated:** 2026-12-13
+**Updated:** 2026-12-13 (historical record)
+
+> This document contains historical 12–13 December results. The current 15 December suite, lint/build, migration, and browser verification boundary is recorded in [FINAL_TESTING_RECORD.md](FINAL_TESTING_RECORD.md).
 
 This record distinguishes current verification from the historical results recorded in [END_TO_END_TEST_REPORT.md](END_TO_END_TEST_REPORT.md). Disposable browser accounts and data were created with user authorization and removed after browser verification.
 

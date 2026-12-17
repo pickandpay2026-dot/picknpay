@@ -47,6 +47,21 @@ class DeliveryController extends Controller
         ]);
     }
 
+    public function customerAvailableRiders(): JsonResponse
+    {
+        $riders = Rider::query()
+            ->where('status', Rider::STATUS_APPROVED)
+            ->where('availability', Rider::AVAILABILITY_AVAILABLE)
+            ->whereHas('user', fn ($user) => $user
+                ->where('role', 'delivery_rider')
+                ->where('account_status', 'active'))
+            ->whereDoesntHave('deliveries', fn ($delivery) => $delivery->whereIn('status', Delivery::ACTIVE_STATUSES))
+            ->orderBy('full_name')
+            ->get(['id', 'full_name', 'vehicle_type']);
+
+        return response()->json(['data' => $riders]);
+    }
+
     public function index(Request $request): JsonResponse
     {
         $validated = $request->validate([
@@ -225,9 +240,12 @@ class DeliveryController extends Controller
                 'merchant_id' => $item->merchant_id,
                 'status' => $item->status,
             ]),
-            'payment_status' => $order->payments()->where('status', Payment::STATUS_SUCCESSFUL)->exists()
-                ? Payment::STATUS_SUCCESSFUL
-                : null,
+            'payment_status' => Payment::STATUS_SUCCESSFUL,
+            'preferred_rider' => $order->preferredRider ? [
+                'id' => $order->preferredRider->id,
+                'full_name' => $order->preferredRider->full_name,
+                'vehicle_type' => $order->preferredRider->vehicle_type,
+            ] : null,
             'previous_delivery' => $order->delivery
                 ? ['id' => $order->delivery->id, 'status' => $order->delivery->status]
                 : null,

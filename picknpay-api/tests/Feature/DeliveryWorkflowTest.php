@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Delivery;
 use App\Models\DeliveryStatusHistory;
 use App\Models\Payment;
+use App\Models\PaymentObligation;
 use App\Models\Rider;
 use App\Models\User;
 use App\Notifications\DeliveryStatusNotification;
@@ -102,6 +103,45 @@ class DeliveryWorkflowTest extends TestCase
         }
 
         $this->assertDatabaseCount('deliveries', 0);
+    }
+
+    public function test_admin_does_not_list_or_assign_a_split_order_with_an_unpaid_obligation(): void
+    {
+        $scenario = $this->scenario();
+        $this->attachPaymentObligations($scenario, [
+            PaymentObligation::STATUS_PAID,
+            PaymentObligation::STATUS_PENDING,
+        ]);
+        Sanctum::actingAs($scenario['admin']);
+
+        $response = $this->getJson('/api/admin/deliveries/eligible-orders')->assertOk();
+        $eligibleOrderIds = collect($response->json('data'))->pluck('id')->all();
+        $this->assertNotContains($scenario['order']->id, $eligibleOrderIds);
+
+        $this->postJson('/api/admin/orders/'.$scenario['order']->id.'/delivery', [
+            'rider_id' => $scenario['rider']->id,
+        ])->assertUnprocessable();
+        $this->assertDatabaseMissing('deliveries', ['order_id' => $scenario['order']->id]);
+    }
+
+    public function test_admin_can_assign_a_split_order_after_every_obligation_is_paid(): void
+    {
+        $scenario = $this->scenario();
+        $scenario['order']->update(['preferred_rider_id' => $scenario['rider']->id]);
+        $this->attachPaymentObligations($scenario, [
+            PaymentObligation::STATUS_PAID,
+            PaymentObligation::STATUS_PAID,
+        ]);
+        Sanctum::actingAs($scenario['admin']);
+
+        $this->getJson('/api/admin/deliveries/eligible-orders')
+            ->assertOk()
+            ->assertJsonPath('data.0.preferred_rider.id', $scenario['rider']->id)
+            ->assertJsonFragment(['id' => $scenario['order']->id, 'payment_status' => Payment::STATUS_SUCCESSFUL]);
+
+        $this->postJson('/api/admin/orders/'.$scenario['order']->id.'/delivery', [
+            'rider_id' => $scenario['rider']->id,
+        ])->assertCreated()->assertJsonPath('data.status', Delivery::STATUS_ASSIGNED);
     }
 
     public function test_rider_can_accept_collect_track_and_complete_only_their_delivery(): void
@@ -291,8 +331,14 @@ class DeliveryWorkflowTest extends TestCase
             'delivery_address' => '12 Test Road',
             'delivery_city' => 'Nairobi',
         ]);
+        $merchantOrder = $order->merchantOrders()->create([
+            'merchant_id' => $merchant->id,
+            'status' => $orderStatus,
+            'subtotal_cents' => 25000,
+        ]);
         $item = $order->items()->create([
             'product_id' => $product->id,
+            'merchant_order_id' => $merchantOrder->id,
             'shop_id' => $shop->id,
             'merchant_id' => $merchant->id,
             'product_name' => $product->name,
@@ -316,10 +362,42 @@ class DeliveryWorkflowTest extends TestCase
 
         $rider = $this->rider();
 
-        return compact('admin', 'customer', 'merchant', 'order', 'item', 'product') + [
+        return compact('admin', 'customer', 'merchant', 'merchantOrder', 'order', 'item', 'product') + [
             'rider' => $rider['rider'],
             'riderUser' => $rider['user'],
         ];
+    }
+
+    private function attachPaymentObligations(array $scenario, array $statuses): void
+    {
+        $merchantOrders = [$scenario['merchantOrder']];
+
+        for ($index = 1; $index < count($statuses); $index++) {
+            $merchantUser = User::factory()->create(['role' => User::ROLE_MERCHANT]);
+            $merchant = $merchantUser->merchant()->create([
+                'business_name' => 'Split Delivery Merchant '.$index,
+                'status' => 'approved',
+            ]);
+            $merchantOrders[] = $scenario['order']->merchantOrders()->create([
+                'merchant_id' => $merchant->id,
+                'status' => 'completed',
+                'subtotal_cents' => 25000,
+            ]);
+        }
+
+        foreach ($statuses as $index => $status) {
+            $merchantOrder = $merchantOrders[$index];
+            $merchantOrder->paymentObligation()->create([
+                'order_id' => $scenario['order']->id,
+                'payee_merchant_id' => $merchantOrder->merchant_id,
+                'kind' => PaymentObligation::KIND_MERCHANT_ORDER,
+                'amount_cents' => 25000,
+                'calculation_base_cents' => 25000,
+                'currency' => 'KES',
+                'status' => $status,
+                'idempotency_key' => (string) Str::uuid(),
+            ]);
+        }
     }
 
     private function rider(): array

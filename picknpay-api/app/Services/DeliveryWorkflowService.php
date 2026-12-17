@@ -6,6 +6,7 @@ use App\Models\Delivery;
 use App\Models\DeliveryStatusHistory;
 use App\Models\Order;
 use App\Models\Payment;
+use App\Models\PaymentObligation;
 use App\Models\Rider;
 use App\Models\User;
 use App\Notifications\DeliveryStatusNotification;
@@ -39,23 +40,59 @@ class DeliveryWorkflowService
     {
         return Order::query()
             ->where('status', 'completed')
-            ->whereHas('items')
-            ->whereDoesntHave('items', fn (Builder $query) => $query->where('status', '!=', 'completed'))
-            ->whereHas('payments', fn (Builder $query) => $query->where('status', Payment::STATUS_SUCCESSFUL))
+            ->whereHas('items', fn (Builder $query) => $query->where('status', '!=', 'cancelled'))
+            ->whereDoesntHave('items', fn (Builder $query) => $query->whereNotIn('status', ['completed', 'cancelled']))
+            ->where(function (Builder $query): void {
+                $query->where(function (Builder $legacyOrders): void {
+                    $legacyOrders
+                        ->whereDoesntHave('paymentObligations')
+                        ->whereHas('payments', fn (Builder $payments) => $payments->where('status', Payment::STATUS_SUCCESSFUL));
+                })->orWhere(function (Builder $ordersWithObligations): void {
+                    $ordersWithObligations
+                        ->whereHas('paymentObligations')
+                        ->whereDoesntHave(
+                            'paymentObligations',
+                            fn (Builder $obligations) => $obligations->whereNotIn('status', [
+                                PaymentObligation::STATUS_PAID,
+                                PaymentObligation::STATUS_REFUNDED,
+                                PaymentObligation::STATUS_CANCELLED,
+                            ]),
+                        );
+                });
+            })
             ->where(function (Builder $query) {
                 $query->whereDoesntHave('delivery')
                     ->orWhereHas('delivery', fn (Builder $delivery) => $delivery->whereIn('status', self::RETRYABLE_STATUSES));
             })
-            ->with(['items', 'delivery.rider.user'])
+            ->with(['items', 'delivery.rider.user', 'preferredRider:id,full_name,vehicle_type'])
             ->latest();
     }
 
     public function isEligible(Order $order): bool
     {
         return $order->status === 'completed'
-            && $order->items()->exists()
-            && ! $order->items()->where('status', '!=', 'completed')->exists()
-            && $order->payments()->where('status', Payment::STATUS_SUCCESSFUL)->exists();
+            && $order->items()->where('status', '!=', 'cancelled')->exists()
+            && ! $order->items()->whereNotIn('status', ['completed', 'cancelled'])->exists()
+            && $this->paymentRequirementsAreSettled($order);
+    }
+
+    private function paymentRequirementsAreSettled(Order $order): bool
+    {
+        $obligations = $order->paymentObligations();
+
+        if ($obligations->exists()) {
+            return ! $order->paymentObligations()
+                ->whereNotIn('status', [
+                    PaymentObligation::STATUS_PAID,
+                    PaymentObligation::STATUS_REFUNDED,
+                    PaymentObligation::STATUS_CANCELLED,
+                ])
+                ->exists();
+        }
+
+        return $order->payments()
+            ->where('status', Payment::STATUS_SUCCESSFUL)
+            ->exists();
     }
 
     public function assign(Order $order, Rider $rider, User $actor): Delivery

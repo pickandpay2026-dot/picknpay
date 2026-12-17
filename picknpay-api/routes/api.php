@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\AdminBusinessController;
 use App\Http\Controllers\Api\AdminCustomerController;
 use App\Http\Controllers\Api\AdminDashboardController;
+use App\Http\Controllers\Api\AdminPaymentOperationsController;
 use App\Http\Controllers\Api\AdminRiderController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\BusinessApplicationController;
@@ -10,11 +11,15 @@ use App\Http\Controllers\Api\CartController;
 use App\Http\Controllers\Api\DeliveryController;
 use App\Http\Controllers\Api\MerchantDashboardController;
 use App\Http\Controllers\Api\MerchantOrderController;
+use App\Http\Controllers\Api\MerchantPaymentDestinationController;
 use App\Http\Controllers\Api\OrderController;
 use App\Http\Controllers\Api\PaymentController;
+use App\Http\Controllers\Api\PaymentObligationController;
 use App\Http\Controllers\Api\PublicCatalogController;
 use App\Http\Controllers\Api\RiderApplicationController;
+use App\Http\Controllers\Api\ServiceBookingController;
 use App\Http\Controllers\Api\ServiceProviderDashboardController;
+use App\Http\Controllers\Api\ServiceSlotController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -25,6 +30,7 @@ Route::prefix('marketplace')->group(function () {
     Route::get('/products/{product}', [PublicCatalogController::class, 'product']);
     Route::get('/services', [PublicCatalogController::class, 'services']);
     Route::get('/services/{service}', [PublicCatalogController::class, 'service']);
+    Route::get('/services/{service}/slots', [ServiceBookingController::class, 'publicSlots']);
 });
 
 Route::post('/payments/callback', [PaymentController::class, 'callback']);
@@ -82,6 +88,20 @@ Route::middleware(['auth:sanctum', 'account.active'])->group(function () {
         Route::post('/{payment}/reconcile', [PaymentController::class, 'reconcile']);
     });
 
+    Route::middleware('role:customer')->get('/delivery/available-riders', [DeliveryController::class, 'customerAvailableRiders']);
+
+    Route::middleware('role:customer')->prefix('service-bookings')->group(function () {
+        Route::get('/', [ServiceBookingController::class, 'customerIndex']);
+        Route::post('/', [ServiceBookingController::class, 'create']);
+        Route::get('/{booking}', [ServiceBookingController::class, 'customerShow']);
+        Route::patch('/{booking}/cancel', [ServiceBookingController::class, 'customerCancel']);
+    });
+
+    Route::middleware('role:customer')->prefix('payment-obligations')->group(function () {
+        Route::post('/{obligation}/manual-receipts', [PaymentObligationController::class, 'submitManualReceipt'])
+            ->middleware('throttle:10,1');
+    });
+
     Route::middleware('role:merchant')->prefix('merchant')->group(function () {
         Route::get('/dashboard', [MerchantDashboardController::class, 'summary']);
         Route::get('/shops', [MerchantDashboardController::class, 'shops']);
@@ -98,8 +118,12 @@ Route::middleware(['auth:sanctum', 'account.active'])->group(function () {
         Route::post('/products/{product}/submit', [MerchantDashboardController::class, 'submitProduct']);
         Route::patch('/products/{product}/availability', [MerchantDashboardController::class, 'updateProductAvailability']);
         Route::get('/orders', [MerchantOrderController::class, 'index']);
-        Route::get('/orders/{order}', [MerchantOrderController::class, 'show']);
+        Route::get('/orders/{merchantOrder}', [MerchantOrderController::class, 'show']);
         Route::patch('/order-items/{item}/status', [MerchantOrderController::class, 'updateItem']);
+        Route::get('/payment-destinations', [MerchantPaymentDestinationController::class, 'index']);
+        Route::post('/payment-destinations', [MerchantPaymentDestinationController::class, 'store'])
+            ->middleware('throttle:10,1');
+        Route::patch('/payment-destinations/{destination}/suspend', [MerchantPaymentDestinationController::class, 'suspend']);
     });
 
     Route::middleware('role:service_provider')->prefix('service-provider')->group(function () {
@@ -111,6 +135,11 @@ Route::middleware(['auth:sanctum', 'account.active'])->group(function () {
         Route::delete('/services/{service}', [ServiceProviderDashboardController::class, 'destroy']);
         Route::post('/services/{service}/submit', [ServiceProviderDashboardController::class, 'submit']);
         Route::patch('/services/{service}/availability', [ServiceProviderDashboardController::class, 'updateAvailability']);
+        Route::get('/bookings', [ServiceBookingController::class, 'providerIndex']);
+        Route::patch('/bookings/{booking}/status', [ServiceBookingController::class, 'providerUpdate']);
+        Route::get('/slots', [ServiceSlotController::class, 'index']);
+        Route::post('/services/{service}/slots', [ServiceSlotController::class, 'store']);
+        Route::patch('/slots/{slot}/availability', [ServiceSlotController::class, 'updateAvailability']);
     });
 
     Route::middleware('role:delivery_rider')->prefix('rider')->group(function () {
@@ -124,6 +153,15 @@ Route::middleware(['auth:sanctum', 'account.active'])->group(function () {
 Route::middleware(['auth:sanctum', 'account.active', 'role:administrator'])
     ->prefix('admin')
     ->group(function () {
+        Route::get('/payment-destinations', [AdminPaymentOperationsController::class, 'destinations']);
+        Route::patch('/payment-destinations/{destination}/verify', [AdminPaymentOperationsController::class, 'verifyDestination']);
+        Route::patch('/payment-destinations/{destination}/reject', [AdminPaymentOperationsController::class, 'rejectDestination']);
+        Route::get('/payment-obligations', [AdminPaymentOperationsController::class, 'obligations']);
+        Route::get('/manual-payments', [AdminPaymentOperationsController::class, 'manualPayments']);
+        Route::patch('/payments/{payment}/manual-resolution', [AdminPaymentOperationsController::class, 'resolveManualPayment']);
+        Route::get('/payment-refunds', [AdminPaymentOperationsController::class, 'refunds']);
+        Route::patch('/payment-refunds/{refund}/resolve', [AdminPaymentOperationsController::class, 'resolveRefund']);
+        Route::get('/service-bookings', [ServiceBookingController::class, 'adminIndex']);
         Route::get('/deliveries/eligible-orders', [DeliveryController::class, 'eligibleOrders']);
         Route::get('/deliveries/available-riders', [DeliveryController::class, 'availableRiders']);
         Route::get('/deliveries', [DeliveryController::class, 'index']);

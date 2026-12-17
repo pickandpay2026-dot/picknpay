@@ -1,42 +1,39 @@
+import Link from "next/link";
+import { ArrowRight, Store } from "lucide-react";
+
 export default function FinalCTA() {
   return (
     <section
       aria-labelledby="final-cta-title"
-      className="final-cta mx-auto my-10 max-w-6xl p-6 sm:p-8 lg:p-10"
+      className="relative mx-auto my-10 max-w-7xl overflow-hidden rounded-[30px] border border-brand/10 bg-shopping-surface px-5 py-8 shadow-[0_18px_55px_rgba(35,24,55,0.08)] sm:my-14 sm:px-8 sm:py-10 lg:px-12"
     >
-      <div className="relative z-10 flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+      <div aria-hidden="true" className="absolute -right-12 -top-20 h-64 w-64 rounded-full bg-brand/10 blur-3xl" />
+      <div aria-hidden="true" className="absolute -bottom-24 left-1/3 h-56 w-56 rounded-full bg-aqua/10 blur-3xl" />
+
+      <div className="relative z-10 flex flex-col items-start justify-between gap-7 md:flex-row md:items-center">
         <div className="max-w-2xl">
-          <span className="mb-3 inline-flex items-center gap-2 rounded-full border border-aqua/20 bg-aqua/5 px-3 py-1 text-xs font-semibold tracking-wider text-aqua">
-            <span aria-hidden="true">✦</span>
-            YOUR NEXT DISCOVERY STARTS HERE
+          <span className="inline-flex items-center gap-2 rounded-full bg-brand/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-brand sm:text-xs">
+            <Store size={14} aria-hidden="true" />
+            Built around local businesses
           </span>
 
-          <h2
-            id="final-cta-title"
-            className="text-2xl font-bold tracking-tight text-ink sm:text-3xl lg:text-4xl"
-          >
-            Everything you need,
-            <span className="block welcome-title-accent">
-              closer than ever.
-            </span>
+          <h2 id="final-cta-title" className="mt-4 text-2xl font-extrabold tracking-tight text-shopping-ink sm:text-3xl lg:text-4xl">
+            Your next local find is closer than you think.
           </h2>
 
-          <p className="mt-3 max-w-xl text-sm leading-7 text-muted sm:text-base">
-            Connect with local merchants and service providers ,alongside your
-            doorstep delivery option or,get to become one and connect with
-            customers.
+          <p className="mt-3 max-w-xl text-sm leading-7 shopping-muted sm:text-base">
+            Discover products, book a local service, or bring your business to
+            the PicknPay marketplace.
           </p>
         </div>
 
-        <div className="flex w-full shrink-0 flex-row flex-wrap gap-3 md:w-auto">
-          <a href="#marketplace" className="final-cta-button">
-            Explore PicknPay
-            <span aria-hidden="true">↗</span>
-          </a>
-
-          <a href="#how-it-works" className="final-cta-secondary">
-            Learn more
-          </a>
+        <div className="flex w-full shrink-0 flex-col gap-3 sm:w-auto sm:flex-row">
+          <Link href="/marketplace" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-shopping-brand px-5 text-sm font-bold text-white transition hover:bg-shopping-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
+            Explore PicknPay <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+          <Link href="/register" className="inline-flex min-h-12 items-center justify-center rounded-xl border border-border bg-shopping-surface px-5 text-sm font-bold text-shopping-ink transition hover:border-brand/35 hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
+            Join as a partner
+          </Link>
         </div>
       </div>
     </section>

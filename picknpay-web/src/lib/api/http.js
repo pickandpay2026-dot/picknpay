@@ -102,11 +102,26 @@ export const authApi = {
   checkoutCart(token, delivery, options = {}) {
     return notifyCartMutation(http.post("/api/cart/checkout", delivery, { ...options, token }));
   },
+  customerAvailableRiders(token, options = {}) {
+    return http.get("/api/delivery/available-riders", { ...options, token });
+  },
   customerOrders(token, options = {}) {
-    return http.get("/api/orders", { ...options, token });
+    const { search, ...requestOptions } = options;
+    return http.get("/api/orders", {
+      ...requestOptions,
+      token,
+      ...(search ? { query: { search } } : {}),
+    });
   },
   customerOrder(token, orderId, options = {}) {
     return http.get(`/api/orders/${orderId}`, { ...options, token });
+  },
+  submitPaymentObligationReceipt(token, obligationId, payload, idempotencyKey, options = {}) {
+    return http.post(`/api/payment-obligations/${obligationId}/manual-receipts`, payload, {
+      ...options,
+      token,
+      headers: { ...(options.headers || {}), "Idempotency-Key": idempotencyKey },
+    });
   },
   initiateOrderPayment(token, orderId, payload, options = {}) {
     return http.post(`/api/orders/${orderId}/payments`, payload, { ...options, token });
@@ -121,10 +136,24 @@ export const authApi = {
     return http.post(`/api/orders/${orderId}/cancel`, undefined, { ...options, token });
   },
   merchantOrders(token, options = {}) {
-    return http.get("/api/merchant/orders", { ...options, token });
+    const { search, ...requestOptions } = options;
+    return http.get("/api/merchant/orders", {
+      ...requestOptions,
+      token,
+      ...(search ? { query: { search } } : {}),
+    });
   },
   merchantOrder(token, orderId, options = {}) {
     return http.get(`/api/merchant/orders/${orderId}`, { ...options, token });
+  },
+  merchantPaymentDestinations(token, options = {}) {
+    return http.get("/api/merchant/payment-destinations", { ...options, token });
+  },
+  createMerchantPaymentDestination(token, payload, options = {}) {
+    return http.post("/api/merchant/payment-destinations", payload, { ...options, token });
+  },
+  suspendMerchantPaymentDestination(token, destinationId, options = {}) {
+    return http.patch(`/api/merchant/payment-destinations/${destinationId}/suspend`, undefined, { ...options, token });
   },
   updateMerchantOrderItem(token, itemId, status, options = {}) {
     return http.patch(`/api/merchant/order-items/${itemId}/status`, { status }, { ...options, token });
@@ -225,6 +254,21 @@ export const authApi = {
   serviceProviderDashboard(token, options = {}) {
     return http.get("/api/service-provider/dashboard", { ...options, token });
   },
+  serviceProviderBookings(token, query = {}, options = {}) {
+    return http.get("/api/service-provider/bookings", { ...options, token, query });
+  },
+  updateServiceProviderBooking(token, bookingId, payload, options = {}) {
+    return http.patch(`/api/service-provider/bookings/${bookingId}/status`, payload, { ...options, token });
+  },
+  serviceProviderSlots(token, query = {}, options = {}) {
+    return http.get("/api/service-provider/slots", { ...options, token, query });
+  },
+  createServiceProviderSlot(token, serviceId, payload, options = {}) {
+    return http.post(`/api/service-provider/services/${serviceId}/slots`, payload, { ...options, token });
+  },
+  updateServiceProviderSlot(token, slotId, status, options = {}) {
+    return http.patch(`/api/service-provider/slots/${slotId}/availability`, { status }, { ...options, token });
+  },
   serviceProviderListings(token, query = {}, options = {}) {
     return http.get("/api/service-provider/services", { ...options, token, query });
   },
@@ -264,6 +308,21 @@ export const authApi = {
   marketplaceService(serviceId, options = {}) {
     return http.get(`/api/marketplace/services/${serviceId}`, options);
   },
+  marketplaceServiceSlots(serviceId, options = {}) {
+    return http.get(`/api/marketplace/services/${serviceId}/slots`, options);
+  },
+  serviceBookings(token, query = {}, options = {}) {
+    return http.get("/api/service-bookings", { ...options, token, query });
+  },
+  createServiceBooking(token, payload, options = {}) {
+    return http.post("/api/service-bookings", payload, { ...options, token });
+  },
+  serviceBooking(token, bookingId, options = {}) {
+    return http.get(`/api/service-bookings/${bookingId}`, { ...options, token });
+  },
+  cancelServiceBooking(token, bookingId, payload = {}, options = {}) {
+    return http.patch(`/api/service-bookings/${bookingId}/cancel`, payload, { ...options, token });
+  },
   adminBusinessOverview(token, options = {}) {
     return http.get("/api/admin/business/overview", { ...options, token });
   },
@@ -281,6 +340,30 @@ export const authApi = {
   },
   adminServices(token, query = {}, options = {}) {
     return http.get("/api/admin/services", { ...options, token, query });
+  },
+  adminPaymentDestinations(token, query = {}, options = {}) {
+    return http.get("/api/admin/payment-destinations", { ...options, token, query });
+  },
+  adminManualPayments(token, query = {}, options = {}) {
+    return http.get("/api/admin/manual-payments", { ...options, token, query });
+  },
+  adminPaymentRefunds(token, query = {}, options = {}) {
+    return http.get("/api/admin/payment-refunds", { ...options, token, query });
+  },
+  adminServiceBookings(token, query = {}, options = {}) {
+    return http.get("/api/admin/service-bookings", { ...options, token, query });
+  },
+  verifyPaymentDestination(token, destinationId, payload, options = {}) {
+    return http.patch(`/api/admin/payment-destinations/${destinationId}/verify`, payload, { ...options, token });
+  },
+  rejectPaymentDestination(token, destinationId, payload, options = {}) {
+    return http.patch(`/api/admin/payment-destinations/${destinationId}/reject`, payload, { ...options, token });
+  },
+  resolveManualPayment(token, paymentId, payload, options = {}) {
+    return http.patch(`/api/admin/payments/${paymentId}/manual-resolution`, payload, { ...options, token });
+  },
+  resolvePaymentRefund(token, refundId, payload, options = {}) {
+    return http.patch(`/api/admin/payment-refunds/${refundId}/resolve`, payload, { ...options, token });
   },
   adminRiders(token, query = {}, options = {}) {
     return http.get("/api/admin/riders", { ...options, token, query });

@@ -3,10 +3,13 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "@/lib/AuthContext";
 import { authApi } from "@/lib/api";
+import { formatCents } from "@/lib/money";
 
 export default function MerchantOrdersPage() {
   const { token } = useAuth();
   const [orders, setOrders] = useState([]);
+  const [searchInput, setSearchInput] = useState("");
+  const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [feedback, setFeedback] = useState("");
@@ -16,7 +19,7 @@ export default function MerchantOrdersPage() {
   useEffect(() => {
     if (!token) return;
     const controller = new AbortController();
-    authApi.merchantOrders(token, { signal: controller.signal })
+    authApi.merchantOrders(token, { signal: controller.signal, search })
       .then((response) => setOrders(response.data || []))
       .catch((requestError) => {
         if (!controller.signal.aborted) {
@@ -27,7 +30,7 @@ export default function MerchantOrdersPage() {
         if (!controller.signal.aborted) setLoading(false);
       });
     return () => controller.abort();
-  }, [token]);
+  }, [search, token]);
 
   async function updateStatus(item, status) {
     setError("");
@@ -35,7 +38,7 @@ export default function MerchantOrdersPage() {
     try {
       await authApi.updateMerchantOrderItem(token, item.id, status);
       setFeedback("Order item updated.");
-      const response = await authApi.merchantOrders(token);
+      const response = await authApi.merchantOrders(token, { search });
       setOrders(response.data || []);
       if (selectedOrder?.id) {
         const detail = await authApi.merchantOrder(token, selectedOrder.id);
@@ -63,23 +66,34 @@ export default function MerchantOrdersPage() {
     }
   }
 
+  function submitSearch(event) {
+    event.preventDefault();
+    setSearch(searchInput.trim().replace(/^#/, ""));
+  }
+
   return (
     <div className="space-y-5">
       <header>
         <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand">Merchant workspace</p>
         <h1 className="mt-2 text-2xl font-bold">Orders</h1>
       </header>
+      <form onSubmit={submitSearch} className="flex flex-wrap gap-2 rounded-2xl border border-border bg-surface p-4">
+        <label className="sr-only" htmlFor="merchant-order-search">Search by parent order or merchant order ID</label>
+        <input id="merchant-order-search" type="search" inputMode="numeric" pattern="#?[0-9]*" value={searchInput} onChange={(event) => setSearchInput(event.target.value)} placeholder="Parent or merchant order ID" className="min-h-11 min-w-0 flex-1 rounded-xl border border-border bg-surface-raised px-3 text-sm text-ink focus-visible:ring-2 focus-visible:ring-focus" />
+        <button type="submit" className="min-h-11 rounded-xl bg-brand px-4 text-sm font-semibold text-white focus-visible:ring-2 focus-visible:ring-focus">Search</button>
+        {search && <button type="button" onClick={() => { setSearchInput(""); setSearch(""); }} className="min-h-11 rounded-xl border border-border px-4 text-sm font-semibold text-ink focus-visible:ring-2 focus-visible:ring-focus">Clear</button>}
+      </form>
       {feedback && <p role="status" className="rounded-xl border border-success/25 bg-success/10 p-3 text-sm text-success">{feedback}</p>}
       {error && <p role="alert" className="rounded-xl border border-danger/30 bg-surface p-3 text-sm text-danger">{error}</p>}
       {loading ? (
         <p className="text-sm text-muted">Loading orders...</p>
       ) : orders.length === 0 ? (
-        <p className="rounded-2xl border border-dashed border-border bg-surface p-8 text-center text-sm text-muted">No orders for this merchant.</p>
+        <p className="rounded-2xl border border-dashed border-border bg-surface p-8 text-center text-sm text-muted">{search ? "No merchant orders match that ID." : "No orders for this merchant."}</p>
       ) : (
         <section className="space-y-4">
           {orders.map((order) => (
             <article key={order.id} className="rounded-2xl border border-border bg-surface p-4">
-              <p className="font-semibold">Order #{order.id} · <span className="capitalize text-muted">{order.status === "completed" ? "Ready for collection" : order.status}</span></p>
+              <p className="font-semibold">Merchant order #{order.id} · Parent order #{order.order_id} · <span className="capitalize text-muted">{order.status === "completed" ? "Ready for delivery" : order.status}</span></p>
               <p className="mt-2 text-xs text-muted">
                 Payment: <span className="capitalize text-ink">{order.latest_payment?.status || "not started"}</span>
               </p>
@@ -88,6 +102,7 @@ export default function MerchantOrdersPage() {
               </button>
               {selectedOrder?.id === order.id && (
                 <section className="mt-3 rounded-xl border border-border bg-surface-raised p-4 text-sm" aria-label={`Delivery details for order ${order.id}`}>
+                  <p className="font-semibold text-ink">Merchant order #{selectedOrder.id} · Parent order #{selectedOrder.order_id}</p>
                   <p className="text-xs uppercase tracking-[0.16em] text-muted">Delivery</p>
                   {selectedLoading ? (
                     <p className="mt-2 text-muted">Loading details...</p>
@@ -109,7 +124,7 @@ export default function MerchantOrdersPage() {
                   <div key={item.id} className="flex flex-col gap-3 rounded-xl border border-border p-3 sm:flex-row sm:items-center sm:justify-between">
                     <div>
                       <p className="text-sm font-semibold">{item.product_name}</p>
-                      <p className="text-xs text-muted">{item.quantity} × KSh {(item.unit_price_cents / 100).toFixed(2)} · {item.status}</p>
+                      <p className="text-xs text-muted">{item.quantity} × {formatCents(item.unit_price_cents)} · {item.status}</p>
                     </div>
                     {item.status === "pending" && (
                       <button type="button" onClick={() => updateStatus(item, "confirmed")} className="min-h-11 rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-hover focus-visible:ring-2 focus-visible:ring-focus">Confirm</button>

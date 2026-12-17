@@ -9,7 +9,7 @@ export default async function MerchantCategoryPage({ params }) {
       key={category}
       title={title}
       description={`Approved shops listed in the ${title.toLowerCase()} category.`}
-      category={category}
+      category={title}
       kind="merchant"
       searchPlaceholder={`Search ${title}`}
       breadcrumb={[

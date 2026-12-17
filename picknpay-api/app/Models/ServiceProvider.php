@@ -9,6 +9,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class ServiceProvider extends Model
 {
+    public const STATUS_APPROVED = 'approved';
+
     use HasFactory;
 
     protected $fillable = [
@@ -43,5 +45,15 @@ class ServiceProvider extends Model
     public function services(): HasMany
     {
         return $this->hasMany(ServiceListing::class);
+    }
+
+    public function slots(): HasMany
+    {
+        return $this->hasMany(ServiceSlot::class);
+    }
+
+    public function bookings(): HasMany
+    {
+        return $this->hasMany(ServiceBooking::class);
     }
 }

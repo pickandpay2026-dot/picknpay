@@ -11,6 +11,7 @@ class Order extends Model
 {
     protected $fillable = [
         'user_id',
+        'preferred_rider_id',
         'status',
         'subtotal_cents',
         'total_cents',
@@ -44,6 +45,16 @@ class Order extends Model
         return $this->hasMany(Payment::class);
     }
 
+    public function merchantOrders(): HasMany
+    {
+        return $this->hasMany(MerchantOrder::class);
+    }
+
+    public function paymentObligations(): HasMany
+    {
+        return $this->hasMany(PaymentObligation::class);
+    }
+
     public function latestPayment(): HasOne
     {
         return $this->hasOne(Payment::class)->latestOfMany();
@@ -52,5 +63,10 @@ class Order extends Model
     public function delivery(): HasOne
     {
         return $this->hasOne(Delivery::class);
+    }
+
+    public function preferredRider(): BelongsTo
+    {
+        return $this->belongsTo(Rider::class, 'preferred_rider_id');
     }
 }

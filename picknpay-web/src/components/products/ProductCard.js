@@ -7,17 +7,10 @@ import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
 import { authApi } from "@/lib/api";
 import { useAuth } from "@/lib/AuthContext";
+import { formatCents } from "@/lib/money";
 
 function formatProductPrice(priceCents) {
-  if (priceCents == null || priceCents === "") return "Price not specified";
-  const cents = Number(priceCents);
-  if (!Number.isFinite(cents)) return "Price not specified";
-
-  const amount = (cents / 100).toLocaleString("en-KE", {
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 2,
-  });
-  return `KSh ${amount}`;
+  return priceCents == null || priceCents === "" ? "Price not specified" : formatCents(priceCents);
 }
 
 export default function ProductCard({ product }) {
@@ -59,7 +52,7 @@ export default function ProductCard({ product }) {
       <Link
         href={`/products/${product.id}`}
         aria-label={`View ${product.name}`}
-        className="relative block aspect-square overflow-hidden bg-shopping-surface-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-focus"
+        className="relative block aspect-[4/3] overflow-hidden bg-shopping-surface-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-focus"
       >
         {product.image_url ? (
           <Image
@@ -67,7 +60,7 @@ export default function ProductCard({ product }) {
             alt={product.name}
             fill
             unoptimized
-            sizes="(max-width: 639px) 100vw, (max-width: 1279px) 50vw, 33vw"
+            sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, (max-width: 1535px) 25vw, 20vw"
             className="object-cover transition-transform duration-300 motion-reduce:transition-none hover:scale-[1.02]"
           />
         ) : (
@@ -77,9 +70,9 @@ export default function ProductCard({ product }) {
         )}
       </Link>
 
-      <div className="flex flex-1 flex-col p-4">
+      <div className="flex flex-1 flex-col p-3">
         <div className="flex min-h-6 items-center justify-between gap-2">
-          <p className="truncate text-xs font-medium uppercase tracking-wide shopping-muted">
+          <p className="truncate text-[11px] font-medium uppercase tracking-wide shopping-muted">
             {product.category || "Product"}
           </p>
           {availabilityLabel && (
@@ -89,20 +82,20 @@ export default function ProductCard({ product }) {
           )}
         </div>
 
-        <Link href={`/products/${product.id}`} className="mt-2 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
-          <h2 className="line-clamp-2 min-h-11 text-base font-semibold leading-5 text-shopping-ink">
+        <Link href={`/products/${product.id}`} className="mt-1 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+          <h2 className="line-clamp-2 min-h-10 text-sm font-semibold leading-5 text-shopping-ink">
             {product.name}
           </h2>
         </Link>
-        {shopName && <p className="mt-1 truncate text-sm shopping-muted">{shopName}</p>}
+        {shopName && <p className="mt-1 truncate text-xs shopping-muted">{shopName}</p>}
         {product.description && (
-          <p className="mt-2 line-clamp-2 text-sm leading-5 shopping-muted">
+          <p className="mt-1 line-clamp-1 text-xs leading-4 shopping-muted">
             {product.description}
           </p>
         )}
 
-        <div className="mt-auto pt-4">
-          <p className="text-lg font-bold text-shopping-ink">
+        <div className="mt-auto pt-3">
+          <p className="text-base font-bold text-shopping-ink">
             {formatProductPrice(product.price_cents)}
           </p>
           {isCustomer && (
@@ -110,7 +103,7 @@ export default function ProductCard({ product }) {
               type="button"
               disabled={!hasAvailability || !isAvailable || adding || !token}
               onClick={addToCart}
-              className="mt-3 w-full"
+              className="mt-2 min-h-10 w-full"
             >
               {adding ? "Adding…" : "Add to cart"}
             </Button>

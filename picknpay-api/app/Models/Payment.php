@@ -4,6 +4,8 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Payment extends Model
 {
@@ -21,6 +23,9 @@ class Payment extends Model
 
     protected $fillable = [
         'order_id',
+        'merchant_order_id',
+        'obligation_id',
+        'destination_snapshot',
         'user_id',
         'provider',
         'amount_cents',
@@ -53,6 +58,7 @@ class Payment extends Model
             'amount_cents' => 'integer',
             'result_code' => 'integer',
             'provider_response' => 'array',
+            'destination_snapshot' => 'array',
             'initiated_at' => 'datetime',
             'completed_at' => 'datetime',
         ];
@@ -71,5 +77,25 @@ class Payment extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function merchantOrder(): BelongsTo
+    {
+        return $this->belongsTo(MerchantOrder::class);
+    }
+
+    public function obligation(): BelongsTo
+    {
+        return $this->belongsTo(PaymentObligation::class, 'obligation_id');
+    }
+
+    public function manualReceipt(): HasOne
+    {
+        return $this->hasOne(ManualPaymentReceipt::class);
+    }
+
+    public function refunds(): HasMany
+    {
+        return $this->hasMany(PaymentRefund::class);
     }
 }
